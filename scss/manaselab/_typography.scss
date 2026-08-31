@@ -1,0 +1,77 @@
+// Typography of the Manas E-Lab theme.
+//
+// The families, the ten size steps and the h1-h6 sizes already reach Bootstrap
+// through the variables in pre.scss. What is left here is what Bootstrap has no
+// variable for: the reading line height, the heading letter spacing, the display
+// weight of h1, the reading measure and the size-step utility classes.
+
+body {
+    line-height: var(--manaselab-lh-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    letter-spacing: var(--manaselab-ls-heading);
+}
+
+h1 {
+    font-weight: var(--manaselab-fw-display);
+    letter-spacing: var(--manaselab-ls-display);
+    line-height: var(--manaselab-lh-tight);
+}
+
+// Reading measure. Applied to prose blocks, never to a whole page: capping the
+// page would shrink tables and lists that need the width.
+.manaselab-prose {
+    max-width: var(--manaselab-measure-prose);
+}
+
+.manaselab-prose-narrow {
+    max-width: var(--manaselab-measure-narrow);
+}
+
+.manaselab-fs-100 {
+    font-size: var(--manaselab-fs-100);
+}
+
+.manaselab-fs-200 {
+    font-size: var(--manaselab-fs-200);
+}
+
+.manaselab-fs-300 {
+    font-size: var(--manaselab-fs-300);
+}
+
+.manaselab-fs-400 {
+    font-size: var(--manaselab-fs-400);
+}
+
+.manaselab-fs-500 {
+    font-size: var(--manaselab-fs-500);
+}
+
+.manaselab-fs-600 {
+    font-size: var(--manaselab-fs-600);
+}
+
+.manaselab-fs-700 {
+    font-size: var(--manaselab-fs-700);
+}
+
+.manaselab-fs-800 {
+    font-size: var(--manaselab-fs-800);
+}
+
+// The two largest steps grow with the viewport, so they are the only ones that
+// are not a fixed pixel value.
+.manaselab-fs-900 {
+    font-size: var(--manaselab-fs-900);
+}
+
+.manaselab-fs-1000 {
+    font-size: var(--manaselab-fs-1000);
+}

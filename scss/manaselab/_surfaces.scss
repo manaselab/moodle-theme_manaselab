@@ -1,0 +1,33 @@
+// Page surface of the Manas E-Lab theme.
+//
+// The prototype paints the page grey and reserves white for cards. In Bootstrap
+// the card, input, dropdown, modal, list group, table and popover backgrounds
+// all resolve to --bs-body-bg, so the grey cannot be set there without turning
+// those surfaces grey too. It is painted here instead, on the two elements that
+// actually are the page: body and the main content wrapper of the Boost
+// drawers layout (theme/boost/templates/drawers.mustache:105).
+
+body {
+    background-color: var(--manaselab-neutral-25) !important;
+}
+
+#topofscroll {
+    background-color: var(--manaselab-neutral-25) !important;
+}
+
+#region-main {
+    background-color: var(--manaselab-neutral-25) !important;
+}
+
+.secondary-navigation .navigation,
+.moremenu .nav-tabs {
+    background-color: var(--manaselab-neutral-25) !important;
+}
+
+body#page-my-index .block_myoverview.block.card {
+    background-color: var(--manaselab-neutral-25) !important;
+}
+
+.course-section .section-item {
+    background-color: #fff !important;
+}

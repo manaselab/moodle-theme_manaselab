@@ -1,2 +1,343 @@
 // Design tokens of the Manas E-Lab theme, as Bootstrap variables and custom properties.
 // Compiled before the Boost preset so that Bootstrap defaults can be overridden.
+//
+// Source of the values: the validated prototype (see the ticket references).
+// Every literal lives here once: the SCSS variables feed Bootstrap, the :root
+// block at the end of the file republishes them for the theme's own components.
+
+// ---------------------------------------------------------------------------
+// Brand blues. Contrast on white is stated because it decides the allowed use.
+// ---------------------------------------------------------------------------
+
+$manaselab-blue-50: #eaf6fb;   // 1.10:1 - surface / border, never text.
+$manaselab-blue-100: #d2edf8;  // 1.22:1 - surface / border, never text.
+$manaselab-blue-200: #a9ddf2;  // 1.47:1 - surface / border, never text.
+$manaselab-blue-300: #6fc8ec;  // 1.88:1 - surface / border, never text.
+$manaselab-blue-400: #24b4e8;  // 2.39:1 - bright brand blue, decorative only.
+$manaselab-blue-500: #1e8ab1;  // 3.94:1 - deep brand blue, large headings only.
+$manaselab-blue-600: #16789c;  // 5.00:1 - action blue: buttons, links, anything pressable.
+$manaselab-blue-700: #10607e;  // 7.01:1 - press blue: response to touch.
+$manaselab-blue-800: #0b4459;  // 10.58:1 - surface / border; active state of the primary button.
+$manaselab-blue-900: #072f3e;  // 14.14:1 - institutional blue: footer and shadow tint.
+
+// ---------------------------------------------------------------------------
+// Neutrals with a slight blue bias.
+// ---------------------------------------------------------------------------
+
+$manaselab-neutral-0: #fff;
+$manaselab-neutral-25: #f7fafc;
+$manaselab-neutral-50: #f1f5f8;
+$manaselab-neutral-100: #e4ebf0;
+$manaselab-neutral-200: #cfd9e1;
+$manaselab-neutral-300: #aebcc7;
+$manaselab-neutral-400: #8496a5;
+$manaselab-neutral-500: #64798a; // 4.52:1 - lightest grey still allowed for text.
+$manaselab-neutral-600: #4b5f6e; // 6.64:1 - muted text.
+$manaselab-neutral-700: #374855;
+$manaselab-neutral-800: #253540;
+$manaselab-neutral-900: #16222b; // 16.18:1 - body text.
+
+// ---------------------------------------------------------------------------
+// Status colours. Never used alone: every state also carries an icon and a word.
+// ---------------------------------------------------------------------------
+
+$manaselab-green-500: #2fa46a;
+$manaselab-green-600: #1b7a4b;
+$manaselab-green-surface: #e8f5ee;
+$manaselab-green-border: #a8d9bf;
+
+$manaselab-amber-500: #e39a17;
+$manaselab-amber-600: #8a5200;
+$manaselab-amber-surface: #fdf3e0;
+$manaselab-amber-border: #f0cb8a;
+
+$manaselab-red-500: #e04b3f;
+$manaselab-red-600: #c0271f;
+$manaselab-red-700: #a11f19;
+$manaselab-red-800: #7e1813;
+$manaselab-red-surface: #fcecea;
+$manaselab-red-border: #f3b9b3;
+
+$manaselab-violet-500: #8c63c4;
+$manaselab-violet-600: #6b3fa0;
+$manaselab-violet-surface: #f1ebf9;
+$manaselab-violet-border: #cbb6e6;
+
+// ---------------------------------------------------------------------------
+// European Union emblem. Outside the brand scale and never restyled.
+// #039 is #003399 and #fc0 is #ffcc00; the short form is what the linter wants.
+// ---------------------------------------------------------------------------
+
+$manaselab-eu-flag-blue: #039;
+$manaselab-eu-flag-yellow: #fc0;
+
+// ---------------------------------------------------------------------------
+// Type. The two families are declared once here so a future swap is one line.
+// ---------------------------------------------------------------------------
+
+$manaselab-font-display: "Montserrat", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$manaselab-font-body: "Open Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+$manaselab-fs-100: 12px;
+$manaselab-fs-200: 13px;
+$manaselab-fs-300: 14px;
+$manaselab-fs-400: 16px; // Base.
+$manaselab-fs-500: 18px;
+$manaselab-fs-600: 20px;
+$manaselab-fs-700: 24px;
+$manaselab-fs-800: 30px;
+$manaselab-fs-900: clamp(32px, 4.4vw, 40px);
+$manaselab-fs-1000: clamp(36px, 6.2vw, 56px);
+
+$manaselab-fw-regular: 400;
+$manaselab-fw-medium: 600;
+$manaselab-fw-bold: 700;
+$manaselab-fw-display: 800;
+
+$manaselab-lh-tight: 1.15;
+$manaselab-lh-snug: 1.3;
+$manaselab-lh-normal: 1.5;
+$manaselab-lh-body: 1.6;
+$manaselab-lh-relaxed: 1.7;
+
+$manaselab-ls-display: -0.02em;
+$manaselab-ls-heading: -0.01em;
+$manaselab-ls-normal: 0;
+$manaselab-ls-caps: 0.06em;
+
+$manaselab-measure-prose: 66ch;
+$manaselab-measure-narrow: 52ch;
+
+// ---------------------------------------------------------------------------
+// Grid: 4px base, fourteen steps.
+// ---------------------------------------------------------------------------
+
+$manaselab-space-0: 0;
+$manaselab-space-1: 2px;
+$manaselab-space-2: 4px;
+$manaselab-space-3: 8px;
+$manaselab-space-4: 12px;
+$manaselab-space-5: 16px;
+$manaselab-space-6: 20px;
+$manaselab-space-7: 24px;
+$manaselab-space-8: 32px;
+$manaselab-space-9: 40px;
+$manaselab-space-10: 48px;
+$manaselab-space-11: 64px;
+$manaselab-space-12: 80px;
+$manaselab-space-13: 96px;
+
+$manaselab-container-max: 1200px;
+$manaselab-container-prose: 720px;
+$manaselab-viewport-min: 320px;
+$manaselab-grid-gap: $manaselab-space-5;
+
+// ---------------------------------------------------------------------------
+// Shape: seven radii, shadows tinted with the institutional blue, never black.
+// ---------------------------------------------------------------------------
+
+$manaselab-radius-xs: 4px;
+$manaselab-radius-sm: 6px;
+$manaselab-radius-md: 10px;
+$manaselab-radius-lg: 14px;
+$manaselab-radius-xl: 20px;
+$manaselab-radius-pill: 999px;
+$manaselab-radius-circle: 50%;
+
+$manaselab-shadow-1: 0 1px 2px rgba(7, 47, 62, .06), 0 1px 1px rgba(7, 47, 62, .04);
+$manaselab-shadow-2: 0 2px 6px rgba(7, 47, 62, .07), 0 1px 2px rgba(7, 47, 62, .05);
+$manaselab-shadow-3: 0 8px 20px rgba(7, 47, 62, .1), 0 2px 6px rgba(7, 47, 62, .06);
+$manaselab-shadow-4: 0 20px 48px rgba(7, 47, 62, .16), 0 4px 12px rgba(7, 47, 62, .08);
+$manaselab-shadow-inset: inset 0 1px 2px rgba(7, 47, 62, .075);
+
+// ---------------------------------------------------------------------------
+// Accessibility floors. Never overridden anywhere else in the theme.
+// ---------------------------------------------------------------------------
+
+$manaselab-focus-width: 3px;
+$manaselab-focus-offset: 2px;
+$manaselab-focus-color: $manaselab-blue-600;
+$manaselab-focus-color-on-dark: $manaselab-neutral-0;
+$manaselab-target-min: 44px;
+$manaselab-control-height: 44px;
+
+// ---------------------------------------------------------------------------
+// Bootstrap variables. Set without !default so they win over the Boost preset,
+// which is concatenated after this file.
+// ---------------------------------------------------------------------------
+
+$primary: $manaselab-blue-600;
+$link-color: $manaselab-blue-600;
+$link-hover-color: $manaselab-blue-700;
+$body-color: $manaselab-neutral-900;
+// White on purpose: Bootstrap derives $card-bg, $input-bg, $dropdown-bg,
+// $modal-content-bg, $list-group-bg, $table-bg and $popover-bg from this one.
+// The grey page surface is painted on body and #topofscroll instead.
+$body-bg: $manaselab-neutral-0;
+$body-secondary-color: $manaselab-neutral-600;
+
+$font-family-sans-serif: $manaselab-font-body;
+$headings-font-family: $manaselab-font-display;
+$font-size-base: 1rem; // 16px, the fs-400 step.
+$h1-font-size: 1.875rem; // fs-800.
+$h2-font-size: 1.5rem; // fs-700.
+$h3-font-size: 1.25rem; // fs-600.
+$h4-font-size: 1.125rem; // fs-500.
+$h5-font-size: 1rem; // fs-400.
+$h6-font-size: .875rem; // fs-300.
+$headings-font-weight: $manaselab-fw-bold;
+$headings-line-height: $manaselab-lh-snug;
+
+$border-radius: $manaselab-radius-md;
+$border-radius-sm: $manaselab-radius-sm;
+$border-radius-lg: $manaselab-radius-lg;
+$border-radius-xl: $manaselab-radius-xl;
+$border-radius-xxl: $manaselab-radius-xl;
+$border-radius-pill: $manaselab-radius-pill;
+
+$box-shadow-sm: $manaselab-shadow-1;
+$box-shadow: $manaselab-shadow-3;
+$box-shadow-lg: $manaselab-shadow-4;
+$box-shadow-inset: $manaselab-shadow-inset;
+
+$focus-ring-width: $manaselab-focus-width;
+$focus-ring-opacity: 1;
+$focus-ring-color: $manaselab-focus-color;
+
+// 44px control height: 9px + 9px padding, 24px line box (1rem x 1.5), 2px border.
+$input-btn-padding-y: .5625rem;
+
+// The map stops at xl on purpose: content caps at 1200px and Bootstrap requires
+// the values to ascend, so an xxl entry would have to be wider than the cap.
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: $manaselab-container-max
+);
+
+// ---------------------------------------------------------------------------
+// The same tokens as custom properties, for the theme's own components.
+// ---------------------------------------------------------------------------
+
+:root {
+    --manaselab-blue-50: #{$manaselab-blue-50};
+    --manaselab-blue-100: #{$manaselab-blue-100};
+    --manaselab-blue-200: #{$manaselab-blue-200};
+    --manaselab-blue-300: #{$manaselab-blue-300};
+    --manaselab-blue-400: #{$manaselab-blue-400};
+    --manaselab-blue-500: #{$manaselab-blue-500};
+    --manaselab-blue-600: #{$manaselab-blue-600};
+    --manaselab-blue-700: #{$manaselab-blue-700};
+    --manaselab-blue-800: #{$manaselab-blue-800};
+    --manaselab-blue-900: #{$manaselab-blue-900};
+
+    --manaselab-neutral-0: #{$manaselab-neutral-0};
+    --manaselab-neutral-25: #{$manaselab-neutral-25};
+    --manaselab-neutral-50: #{$manaselab-neutral-50};
+    --manaselab-neutral-100: #{$manaselab-neutral-100};
+    --manaselab-neutral-200: #{$manaselab-neutral-200};
+    --manaselab-neutral-300: #{$manaselab-neutral-300};
+    --manaselab-neutral-400: #{$manaselab-neutral-400};
+    --manaselab-neutral-500: #{$manaselab-neutral-500};
+    --manaselab-neutral-600: #{$manaselab-neutral-600};
+    --manaselab-neutral-700: #{$manaselab-neutral-700};
+    --manaselab-neutral-800: #{$manaselab-neutral-800};
+    --manaselab-neutral-900: #{$manaselab-neutral-900};
+
+    --manaselab-green-500: #{$manaselab-green-500};
+    --manaselab-green-600: #{$manaselab-green-600};
+    --manaselab-green-surface: #{$manaselab-green-surface};
+    --manaselab-green-border: #{$manaselab-green-border};
+    --manaselab-amber-500: #{$manaselab-amber-500};
+    --manaselab-amber-600: #{$manaselab-amber-600};
+    --manaselab-amber-surface: #{$manaselab-amber-surface};
+    --manaselab-amber-border: #{$manaselab-amber-border};
+    --manaselab-red-500: #{$manaselab-red-500};
+    --manaselab-red-600: #{$manaselab-red-600};
+    --manaselab-red-700: #{$manaselab-red-700};
+    --manaselab-red-800: #{$manaselab-red-800};
+    --manaselab-red-surface: #{$manaselab-red-surface};
+    --manaselab-red-border: #{$manaselab-red-border};
+    --manaselab-violet-500: #{$manaselab-violet-500};
+    --manaselab-violet-600: #{$manaselab-violet-600};
+    --manaselab-violet-surface: #{$manaselab-violet-surface};
+    --manaselab-violet-border: #{$manaselab-violet-border};
+
+    --manaselab-eu-flag-blue: #{$manaselab-eu-flag-blue};
+    --manaselab-eu-flag-yellow: #{$manaselab-eu-flag-yellow};
+
+    // inspect() keeps the quotes that plain interpolation would strip.
+    --manaselab-font-display: #{inspect($manaselab-font-display)};
+    --manaselab-font-body: #{inspect($manaselab-font-body)};
+
+    --manaselab-fs-100: #{$manaselab-fs-100};
+    --manaselab-fs-200: #{$manaselab-fs-200};
+    --manaselab-fs-300: #{$manaselab-fs-300};
+    --manaselab-fs-400: #{$manaselab-fs-400};
+    --manaselab-fs-500: #{$manaselab-fs-500};
+    --manaselab-fs-600: #{$manaselab-fs-600};
+    --manaselab-fs-700: #{$manaselab-fs-700};
+    --manaselab-fs-800: #{$manaselab-fs-800};
+    --manaselab-fs-900: #{$manaselab-fs-900};
+    --manaselab-fs-1000: #{$manaselab-fs-1000};
+
+    --manaselab-fw-regular: #{$manaselab-fw-regular};
+    --manaselab-fw-medium: #{$manaselab-fw-medium};
+    --manaselab-fw-bold: #{$manaselab-fw-bold};
+    --manaselab-fw-display: #{$manaselab-fw-display};
+
+    --manaselab-lh-tight: #{$manaselab-lh-tight};
+    --manaselab-lh-snug: #{$manaselab-lh-snug};
+    --manaselab-lh-normal: #{$manaselab-lh-normal};
+    --manaselab-lh-body: #{$manaselab-lh-body};
+    --manaselab-lh-relaxed: #{$manaselab-lh-relaxed};
+
+    --manaselab-ls-display: #{$manaselab-ls-display};
+    --manaselab-ls-heading: #{$manaselab-ls-heading};
+    --manaselab-ls-normal: #{$manaselab-ls-normal};
+    --manaselab-ls-caps: #{$manaselab-ls-caps};
+
+    --manaselab-measure-prose: #{$manaselab-measure-prose};
+    --manaselab-measure-narrow: #{$manaselab-measure-narrow};
+
+    --manaselab-space-0: #{$manaselab-space-0};
+    --manaselab-space-1: #{$manaselab-space-1};
+    --manaselab-space-2: #{$manaselab-space-2};
+    --manaselab-space-3: #{$manaselab-space-3};
+    --manaselab-space-4: #{$manaselab-space-4};
+    --manaselab-space-5: #{$manaselab-space-5};
+    --manaselab-space-6: #{$manaselab-space-6};
+    --manaselab-space-7: #{$manaselab-space-7};
+    --manaselab-space-8: #{$manaselab-space-8};
+    --manaselab-space-9: #{$manaselab-space-9};
+    --manaselab-space-10: #{$manaselab-space-10};
+    --manaselab-space-11: #{$manaselab-space-11};
+    --manaselab-space-12: #{$manaselab-space-12};
+    --manaselab-space-13: #{$manaselab-space-13};
+
+    --manaselab-container-max: #{$manaselab-container-max};
+    --manaselab-container-prose: #{$manaselab-container-prose};
+    --manaselab-viewport-min: #{$manaselab-viewport-min};
+    --manaselab-grid-gap: #{$manaselab-grid-gap};
+
+    --manaselab-radius-xs: #{$manaselab-radius-xs};
+    --manaselab-radius-sm: #{$manaselab-radius-sm};
+    --manaselab-radius-md: #{$manaselab-radius-md};
+    --manaselab-radius-lg: #{$manaselab-radius-lg};
+    --manaselab-radius-xl: #{$manaselab-radius-xl};
+    --manaselab-radius-pill: #{$manaselab-radius-pill};
+    --manaselab-radius-circle: #{$manaselab-radius-circle};
+
+    --manaselab-shadow-1: #{$manaselab-shadow-1};
+    --manaselab-shadow-2: #{$manaselab-shadow-2};
+    --manaselab-shadow-3: #{$manaselab-shadow-3};
+    --manaselab-shadow-4: #{$manaselab-shadow-4};
+
+    --manaselab-focus-width: #{$manaselab-focus-width};
+    --manaselab-focus-offset: #{$manaselab-focus-offset};
+    --manaselab-focus-color: #{$manaselab-focus-color};
+    --manaselab-focus-color-on-dark: #{$manaselab-focus-color-on-dark};
+    --manaselab-target-min: #{$manaselab-target-min};
+    --manaselab-control-height: #{$manaselab-control-height};
+}

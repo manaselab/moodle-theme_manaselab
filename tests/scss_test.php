@@ -29,15 +29,28 @@ use core\output\theme_config;
  * @covers     ::theme_manaselab_get_main_scss_content
  */
 final class scss_test extends advanced_testcase {
+    /** @var string|null Compiled CSS, kept across tests because compiling it takes seconds. */
+    private static ?string $css = null;
+
+    /**
+     * The compiled, post processed CSS of the theme.
+     *
+     * @return string The CSS.
+     */
+    private function get_theme_css(): string {
+        if (self::$css === null) {
+            self::$css = theme_config::load('manaselab')->get_css_content();
+        }
+        return self::$css;
+    }
+
     /**
      * The theme SCSS compiles and produces CSS.
      */
     public function test_scss_compiles(): void {
         $this->resetAfterTest();
 
-        $css = theme_config::load('manaselab')->get_css_content();
-
-        $this->assertNotEmpty($css);
+        $this->assertNotEmpty($this->get_theme_css());
     }
 
     /**
@@ -46,8 +59,95 @@ final class scss_test extends advanced_testcase {
     public function test_scss_includes_boost_preset(): void {
         $this->resetAfterTest();
 
-        $css = theme_config::load('manaselab')->get_css_content();
+        $this->assertStringContainsString('.btn-primary', $this->get_theme_css());
+    }
 
-        $this->assertStringContainsString('.btn-primary', $css);
+    /**
+     * The ten blues of the visual system reach the compiled CSS as custom properties.
+     */
+    public function test_scss_publishes_the_blue_scale(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $blues = [
+            '50' => '#eaf6fb',
+            '100' => '#d2edf8',
+            '200' => '#a9ddf2',
+            '300' => '#6fc8ec',
+            '400' => '#24b4e8',
+            '500' => '#1e8ab1',
+            '600' => '#16789c',
+            '700' => '#10607e',
+            '800' => '#0b4459',
+            '900' => '#072f3e',
+        ];
+        foreach ($blues as $step => $hex) {
+            $this->assertStringContainsString("--manaselab-blue-$step:$hex", $css);
+        }
+    }
+
+    /**
+     * The tokens are wired onto the Bootstrap variables, so core and the plugins inherit them.
+     */
+    public function test_scss_maps_tokens_onto_bootstrap(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $this->assertStringContainsString('--bs-primary:#16789c', $css);
+        $this->assertStringContainsString('--bs-body-color:#16222b', $css);
+        $this->assertStringContainsString('--bs-border-radius:10px', $css);
+        $this->assertStringContainsString('--bs-border-radius-pill:999px', $css);
+        $this->assertStringContainsString('--bs-focus-ring-width:3px', $css);
+        $this->assertStringContainsString('Open Sans', $css);
+        $this->assertStringContainsString('Montserrat', $css);
+    }
+
+    /**
+     * The eight subset faces are declared and point at the theme's own font files.
+     */
+    public function test_scss_declares_the_self_hosted_faces(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        foreach (self::get_font_filenames() as $filename) {
+            $this->assertStringContainsString($filename, $css, "$filename is not referenced by any @font-face");
+        }
+        // The Boost preset brings faces of its own, so the count is a floor, not an equality.
+        $this->assertGreaterThanOrEqual(8, substr_count($css, '@font-face'));
+        // No external host: the faces must resolve through the Moodle font server.
+        $this->assertStringNotContainsString('fonts.googleapis.com', $css);
+        $this->assertStringNotContainsString('fonts.gstatic.com', $css);
+    }
+
+    /**
+     * Every shipped font file has a name that theme/font.php will serve.
+     *
+     * A file named outside that pattern fails silently with a 404 and the browser
+     * drops to the system font, so the name is worth a test of its own.
+     */
+    public function test_font_files_are_named_so_font_php_serves_them(): void {
+        global $CFG;
+
+        $files = self::get_font_filenames();
+
+        $this->assertCount(8, $files);
+        foreach ($files as $filename) {
+            $this->assertMatchesRegularExpression('/^[a-z0-9_-]+\.woff2$/', $filename);
+            $this->assertFileExists("$CFG->dirroot/theme/manaselab/fonts/$filename");
+        }
+    }
+
+    /**
+     * The names of the woff2 files shipped with the theme.
+     *
+     * @return string[] File names, without the directory.
+     */
+    private static function get_font_filenames(): array {
+        global $CFG;
+
+        return array_map('basename', glob("$CFG->dirroot/theme/manaselab/fonts/*.woff2"));
     }
 }

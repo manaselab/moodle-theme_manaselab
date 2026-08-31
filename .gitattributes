@@ -2,3 +2,6 @@
 *.png binary
 *.ico binary
 *.woff2 binary
+
+# QA helpers, not part of the released package.
+devtools export-ignore

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts/montserrat-latin.woff2</location>
+    <name>Montserrat</name>
+    <description>Variable display typeface, subset to latin, latin-ext, cyrillic and cyrillic-ext. Files: montserrat-latin.woff2, montserrat-latin-ext.woff2, montserrat-cyrillic.woff2, montserrat-cyrillic-ext.woff2.</description>
+    <version>9.000</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/JulietaUla/Montserrat</repository>
+    <copyrights>
+      <copyright>2011 The Montserrat Project Authors</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>fonts/opensans-latin.woff2</location>
+    <name>Open Sans</name>
+    <description>Variable body typeface, subset to latin, latin-ext, cyrillic and cyrillic-ext. Files: opensans-latin.woff2, opensans-latin-ext.woff2, opensans-cyrillic.woff2, opensans-cyrillic-ext.woff2.</description>
+    <version>3.003</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/googlefonts/opensans</repository>
+    <copyrights>
+      <copyright>2020 The Open Sans Project Authors</copyright>
+    </copyrights>
+  </library>
+</libraries>
