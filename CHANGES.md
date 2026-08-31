@@ -81,6 +81,21 @@ into the first release section when 0.1.0 is tagged.
   system, the password rules are shown as a hint block before anything is typed,
   and the notice pages (account pending, recovery email sent, already confirmed)
   are rendered inside the same card.
+- **Front page layout** — the public front page gets its own layout and template:
+  a stack of full width bands, capped at 1200px with the side margins of the
+  visual system, in the validated order — hero, open calls, what Manas E-Lab is,
+  training spaces, project showcase, this month and news, institutional footer.
+- **Three block regions of the theme on the front page** — *Front page: hero*,
+  *Front page: what Manas E-Lab is* and *Front page: this month and news*, so the
+  consortium edits those bands with HTML blocks and the calendar and announcement
+  blocks of Moodle, side by side from 1024px.
+- **Three cards for the front page** — call, training space and project, each
+  with an optional image, a state or a taxonomy label, rows of detail and one
+  action. Grids of three or four columns on a wide screen, one column below
+  600px.
+- **Validated empty states on the front page** — open calls, training spaces and
+  the project showcase each say what will appear there and offer the way to the
+  other two areas, so the page is complete before there is any data.
 
 ### Changed
 
@@ -123,3 +138,12 @@ into the first release section when 0.1.0 is tagged.
   of the layout carries one on every screen of the flow.
 - Multi-factor authentication and age verification also run on this layout and
   get the form on its own, without a context panel.
+- The three data bands of the front page ship with empty arrays: the data layer
+  that fills them is a separate piece of work, so they show their empty state.
+- On the front page the page header of the core — the site name, the welcome
+  message and the front page settings menu — and the secondary navigation are
+  printed only for whoever can edit the page. Whatever *Front page settings* is
+  configured to show is printed for everyone, in a band of its own at the end of
+  the page; leaving those settings empty gives the page of the design.
+- The front page layout does not render the course index drawer: the front page
+  is the site course, where the core never builds one.

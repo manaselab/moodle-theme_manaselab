@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/card_call
+
+    Card of one call of the front page.
+
+    The heading is an h3: the card always sits inside a band, whose heading is an h2.
+
+    Context variables required for this template:
+    * title - Name of the call, as plain text.
+    * summary - What the call is about, as plain text.
+    * hasstate - Whether the call carries a state pill.
+    * state - HTML of the state pill, already rendered.
+    * url - Page of the call, null when there is none.
+    * hasaction - Whether the card offers a link to the call.
+    * actionlabel - Label of that link, already translated.
+    * hasimage - Whether the call has an image.
+    * imageurl - Address of the image.
+    * imagealt - Text alternative of the image, empty when decorative.
+    * hasmeta - Whether the card carries rows of detail.
+    * meta - Rows of detail, each with an icon and a text.
+
+    Example context (json):
+    {
+        "title": "Join the E-Lab programme",
+        "summary": "Applications 2-27 February 2026, the programme starts 9 March 2026.",
+        "hasstate": false,
+        "state": "",
+        "url": "https://example.org/course/view.php?id=2",
+        "hasaction": true,
+        "actionlabel": "Read the call",
+        "hasimage": false,
+        "imageurl": "",
+        "imagealt": "",
+        "hasmeta": true,
+        "meta": [
+            {"icon": "fa-solid fa-users", "text": "Students and graduates · 25 places"}
+        ]
+    }
+}}
+<article class="card manaselab-card manaselab-card--interactive h-100">
+    {{#hasimage}}
+        <div class="manaselab-card__media">
+            <img src="{{imageurl}}" alt="{{imagealt}}" loading="lazy">
+            {{#hasstate}}
+                <div class="manaselab-card__badge">{{{ state }}}</div>
+            {{/hasstate}}
+        </div>
+    {{/hasimage}}
+    <div class="manaselab-card__body">
+        {{^hasimage}}
+            {{#hasstate}}
+                <div>{{{ state }}}</div>
+            {{/hasstate}}
+        {{/hasimage}}
+        <h3 class="manaselab-card__title">
+            {{#url}}<a href="{{ url }}">{{title}}</a>{{/url}}
+            {{^url}}{{title}}{{/url}}
+        </h3>
+        {{#summary}}<p class="manaselab-card__text">{{.}}</p>{{/summary}}
+        {{#hasmeta}}
+            <ul class="manaselab-card__meta list-unstyled">
+                {{#meta}}
+                    <li>
+                        <i class="{{icon}}" aria-hidden="true"></i>
+                        <span>{{text}}</span>
+                    </li>
+                {{/meta}}
+            </ul>
+        {{/hasmeta}}
+    </div>
+    {{#hasaction}}
+        <div class="manaselab-card__footer">
+            <a class="btn btn-outline-primary" href="{{ url }}">{{actionlabel}}</a>
+        </div>
+    {{/hasaction}}
+</article>

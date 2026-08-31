@@ -1,0 +1,230 @@
+// Public front page: the stack of full width bands.
+//
+// The layout is the theme's own (layout/frontpage.php). What is styled here is
+// the frame around the bands: the box Boost draws around the content of the
+// drawers layout, the block regions of the theme and the area that holds
+// whatever the front page of Moodle itself is configured to show. Why each rule
+// is here, and what it deviates from, is in decisions.md (phase 6).
+
+body.pagelayout-frontpage #page.drawers {
+    padding-inline: 0;
+}
+
+// theme/boost/scss/moodle/layout.scss:39-49,56-70 boxes this into a white card
+// of 830px, because the front page carries the limitedwidth body class.
+body.pagelayout-frontpage #page.drawers .main-inner {
+    max-width: 100%;
+    padding: 0;
+    margin-block: 0;
+    border-radius: 0;
+}
+
+body.pagelayout-frontpage #page.drawers div[role="main"] {
+    padding-inline: 0;
+}
+
+.manaselab-frontpage__region .block.card {
+    border-radius: var(--manaselab-radius-lg);
+    box-shadow: var(--manaselab-shadow-1);
+}
+
+.manaselab-frontpage__region--hero {
+    padding-block: var(--manaselab-space-7) var(--manaselab-space-3);
+}
+
+// This band is a full width panel in the validated design, not a card, and the
+// block content has to reach the side margins of the band on its own: the p-3 of
+// core/block.mustache:52 is a Bootstrap utility, so it cannot be unset, and the
+// band gives back exactly those 16px instead.
+.manaselab-frontpage__region--about .block.card {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.manaselab-frontpage__region--about .manaselab-band__inner {
+    padding-inline: 0;
+}
+
+@include media-breakpoint-up(sm) {
+    .manaselab-frontpage__region--about .manaselab-band__inner {
+        padding-inline: var(--manaselab-space-3);
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .manaselab-frontpage__region--about .manaselab-band__inner {
+        padding-inline: var(--manaselab-space-7);
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .manaselab-frontpage__region--news .manaselab-frontpage__blocks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--manaselab-grid-gap);
+    }
+}
+
+.manaselab-frontpage__tools {
+    padding-block: var(--manaselab-space-5) 0;
+}
+
+// Shape of the content of the HTML blocks of the front page. The block carries
+// the text and the theme carries the shape, so what is pasted into a block is
+// markup with classes and no inline style an editor could rewrite. The fragments
+// are in README.md and in the html-blocks.md of the ticket.
+.manaselab-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--manaselab-space-7);
+    align-items: center;
+    padding: var(--manaselab-space-5);
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--manaselab-space-9);
+    }
+}
+
+.manaselab-hero__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-5);
+    min-width: 0;
+}
+
+.manaselab-hero .manaselab-band__eyebrow {
+    margin: 0;
+}
+
+.manaselab-hero__title {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-900);
+    font-weight: var(--manaselab-fw-display);
+    line-height: var(--manaselab-lh-tight);
+    letter-spacing: var(--manaselab-ls-display);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-hero__brand {
+    color: var(--manaselab-blue-600);
+}
+
+.manaselab-hero__lead {
+    max-width: var(--manaselab-measure-narrow);
+    margin: 0;
+    font-size: var(--manaselab-fs-500);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-5);
+    align-items: center;
+}
+
+.manaselab-hero__note {
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-hero__media {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--manaselab-radius-lg);
+}
+
+.manaselab-hero__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.manaselab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-7);
+    padding: var(--manaselab-space-9) var(--manaselab-space-7);
+    border-radius: var(--manaselab-radius-lg);
+}
+
+.manaselab-panel--dark {
+    color: var(--manaselab-text-on-dark);
+    background-color: var(--manaselab-surface-institutional);
+}
+
+.manaselab-panel__title {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-800);
+    font-weight: var(--manaselab-fw-display);
+    line-height: var(--manaselab-lh-tight);
+    letter-spacing: var(--manaselab-ls-display);
+}
+
+.manaselab-panel--dark .manaselab-panel__title {
+    color: var(--manaselab-neutral-0);
+}
+
+.manaselab-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--manaselab-space-4);
+    min-width: 0;
+    text-align: center;
+}
+
+.manaselab-medallion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    font-size: var(--manaselab-fs-700);
+    line-height: 1;
+    color: var(--manaselab-blue-600);
+    background-color: var(--manaselab-neutral-0);
+    border-radius: var(--manaselab-radius-circle);
+}
+
+.manaselab-feature__title {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-400);
+    font-weight: var(--manaselab-fw-bold);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-panel--dark .manaselab-feature__title {
+    color: var(--manaselab-neutral-0);
+}
+
+.manaselab-feature__text {
+    margin: 0;
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-panel--dark .manaselab-feature__text {
+    color: var(--manaselab-text-on-dark-muted);
+}
+
+.manaselab-frontpage__site {
+    padding-block: var(--manaselab-space-9) 0;
+}
+
+// course/renderer.php:1638 closes every section with a line break, including
+// the sections that print nothing.
+.manaselab-frontpage__site [role="main"] > br {
+    display: none;
+}

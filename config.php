@@ -47,6 +47,13 @@ $THEME->layouts = [
         'regions' => [],
         'options' => ['langmenu' => true],
     ],
+    // Public front page.
+    'frontpage' => [
+        'file' => 'frontpage.php',
+        'regions' => ['side-pre', 'manaselab-hero', 'manaselab-about', 'manaselab-news'],
+        'defaultregion' => 'side-pre',
+        'options' => ['nonavbar' => true],
+    ],
 ];
 
 $THEME->enable_dock = false;

@@ -1,0 +1,229 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/frontpage
+
+    Public front page: a stack of full width bands.
+
+    The page follows the drawers layout of Boost (theme_boost/drawers) as far as
+    the shell goes, so the navbar, the block drawer and the popover footer are the
+    partials of Boost, not copies of them. The course index drawer is left out: the
+    front page is the site course, and core_course_drawer() always returns nothing
+    there (course/lib.php:2879-2882).
+
+    The bands sit in a named section rather than in a landmark of their own, because
+    output.main_content already brings a role="main" of the core
+    (lib/classes/output/core_renderer.php:454-462) and a page carries one main only.
+
+    Context variables required for this template:
+    * output - The core renderer, which prints the standard slots and the main content.
+    * bodyattributes - Attributes of the body element.
+    * sitename - Short name of the site, for the navbar of Boost.
+    * heading - Heading of the page and accessible name of the stack of bands, already translated.
+    * sidepreblocks - HTML of the blocks of the side-pre region.
+    * hasblocks - Whether the block drawer has anything to show.
+    * addblockbutton - HTML of the Add a block button, in editing mode.
+    * blockdraweropen - Whether the block drawer opens with the page.
+    * forceblockdraweropen - Whether the drawer is forced open by a fake block.
+    * primarymoremenu - Primary navigation, for the navbar of Boost.
+    * mobileprimarynav - Primary navigation of the mobile drawer of Boost.
+    * usermenu - User menu, for the navbar of Boost.
+    * langmenu - Language menu of the core, emptied by the theme.
+    * hashero - Whether the hero region has anything to show.
+    * heroblocks - HTML of the blocks of the hero region.
+    * calls - HTML of the open calls band, already rendered.
+    * hasabout - Whether the about region has anything to show.
+    * aboutblocks - HTML of the blocks of the about region.
+    * spaces - HTML of the training spaces band, already rendered.
+    * projects - HTML of the project showcase band, already rendered.
+    * hasnews - Whether the news region has anything to show.
+    * newsblocks - HTML of the blocks of the news region.
+    * showsitetools - Whether the page header and the navigation of the core are printed.
+    * secondarymoremenu - Secondary navigation of the core.
+    * overflow - Tertiary navigation selector of the core.
+    * hasregionmainsettingsmenu - Whether there is a settings menu for the main region.
+    * regionmainsettingsmenu - HTML of that menu.
+
+    Example context (json):
+    {
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Manas E-Lab",
+            "favicon": "favicon.ico",
+            "main_content": "<h1>Headers keep HTML validators happy</h1>"
+        },
+        "bodyattributes": "class=\"pagelayout-frontpage\"",
+        "sitename": "Manas E-Lab",
+        "heading": "What the platform offers",
+        "sidepreblocks": "",
+        "hasblocks": false,
+        "addblockbutton": "",
+        "blockdraweropen": false,
+        "forceblockdraweropen": false,
+        "hashero": false,
+        "heroblocks": "",
+        "calls": "<section>Open calls</section>",
+        "hasabout": false,
+        "aboutblocks": "",
+        "spaces": "<section>Training spaces</section>",
+        "projects": "<section>Project showcase</section>",
+        "hasnews": false,
+        "newsblocks": "",
+        "showsitetools": false,
+        "secondarymoremenu": false,
+        "overflow": "",
+        "hasregionmainsettingsmenu": false,
+        "regionmainsettingsmenu": ""
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper" class="d-print-block">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    {{> theme_boost/navbar }}
+    {{#hasblocks}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-blocks{{/id}}
+            {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
+            {{$drawercontent}}
+                <div class="d-print-none">
+                    {{{ addblockbutton }}}
+                    {{{ sidepreblocks }}}
+                </div>
+            {{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+            {{$forceopen}}{{#forceblockdraweropen}}1{{/forceblockdraweropen}}{{/forceopen}}
+            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+            {{$tooltipplacement}}left{{/tooltipplacement}}
+            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+            {{$closebuttonicon}}
+                <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+            {{/closebuttonicon}}
+        {{/ theme_boost/drawer}}
+    {{/hasblocks}}
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
+        <div id="topofscroll" class="main-inner manaselab-frontpage">
+            {{#hasblocks}}
+                <div class="drawer-toggles d-flex">
+                    <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
+                        <button
+                            class="btn btn-icon icon-size-3"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-blocks"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="right"
+                            title="{{#str}}opendrawerblocks, core{{/str}}"
+                        >
+                            <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>
+                            <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                            <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                        </button>
+                    </div>
+                </div>
+            {{/hasblocks}}
+
+            {{#showsitetools}}
+                <div class="manaselab-frontpage__tools">
+                    <div class="manaselab-band__inner">
+                        {{{ output.full_header }}}
+                        {{#secondarymoremenu}}
+                            <div class="secondary-navigation d-print-none">
+                                {{> core/moremenu}}
+                            </div>
+                        {{/secondarymoremenu}}
+                    </div>
+                </div>
+            {{/showsitetools}}
+
+            <section class="manaselab-frontpage__bands" aria-labelledby="manaselab-frontpage-heading">
+                <h1 id="manaselab-frontpage-heading" class="visually-hidden">{{heading}}</h1>
+
+                {{#hashero}}
+                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--hero">
+                        <div class="manaselab-band__inner">{{{ heroblocks }}}</div>
+                    </div>
+                {{/hashero}}
+
+                {{{ calls }}}
+
+                {{#hasabout}}
+                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--about">
+                        <div class="manaselab-band__inner">{{{ aboutblocks }}}</div>
+                    </div>
+                {{/hasabout}}
+
+                {{{ spaces }}}
+
+                {{{ projects }}}
+
+                {{#hasnews}}
+                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--news">
+                        <div class="manaselab-band__inner">{{{ newsblocks }}}</div>
+                    </div>
+                {{/hasnews}}
+            </section>
+
+            <div class="manaselab-frontpage__site">
+                <div class="manaselab-band__inner">
+                    <div id="page-content" class="pb-3 d-print-block">
+                        <div id="region-main-box">
+                            {{#hasregionmainsettingsmenu}}
+                                <div id="region-main-settings-menu" class="d-print-none">
+                                    <div> {{{ regionmainsettingsmenu }}} </div>
+                                </div>
+                            {{/hasregionmainsettingsmenu}}
+                            <div id="region-main">
+                                {{#hasregionmainsettingsmenu}}
+                                    <div class="region_main_settings_menu_proxy"></div>
+                                {{/hasregionmainsettingsmenu}}
+                                {{{ output.course_content_header }}}
+                                {{#overflow}}
+                                    <div class="container-fluid tertiary-navigation">
+                                        <div class="navitem">
+                                            {{> core/tertiary_navigation_selector}}
+                                        </div>
+                                    </div>
+                                {{/overflow}}
+                                {{{ output.main_content }}}
+                                {{{ output.course_content_footer }}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{> theme_boost/footer }}
+    </div>
+    {{{ output.standard_after_main_region_html }}}
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

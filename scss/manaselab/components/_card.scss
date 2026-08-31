@@ -18,6 +18,30 @@
     border-top: 4px solid var(--manaselab-blue-500);
 }
 
+.manaselab-card__media {
+    position: relative;
+    overflow: hidden;
+    border-top-left-radius: var(--manaselab-radius-md);
+    border-top-right-radius: var(--manaselab-radius-md);
+}
+
+.manaselab-card__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.manaselab-card__media--short img {
+    aspect-ratio: 16 / 7;
+}
+
+.manaselab-card__badge {
+    position: absolute;
+    inset-block-start: var(--manaselab-space-4);
+    inset-inline-start: var(--manaselab-space-4);
+}
+
 .manaselab-card__body {
     display: flex;
     flex-direction: column;
@@ -88,7 +112,8 @@
 
 @include media-breakpoint-up(sm) {
     .manaselab-card-grid--2,
-    .manaselab-card-grid--3 {
+    .manaselab-card-grid--3,
+    .manaselab-card-grid--4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -96,5 +121,9 @@
 @include media-breakpoint-up(lg) {
     .manaselab-card-grid--3 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .manaselab-card-grid--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

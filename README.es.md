@@ -22,8 +22,8 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 ## ✨ Qué hace
 
 > **La versión 0.1.0 está a medio construir.** El sistema visual, las
-> tipografías, los componentes base, la cabecera, el pie institucional y la
-> disposición de acceso ya están; las disposiciones de portada y escritorio y el
+> tipografías, los componentes base, la cabecera, el pie institucional y las
+> disposiciones de acceso y portada ya están; la disposición de escritorio y el
 > reestilado de reservas, todavía no. Todo lo que aparece abajo es el objetivo;
 > este aviso desaparece cuando la lista sea cierta.
 
@@ -174,6 +174,114 @@ idioma, Acceder y Crear cuenta, y ni los elementos de menú personalizado ni los
 del núcleo pueden limitarse a usuarios con sesión, así que el tema oculta por CSS
 el menú primario entero (y su hamburguesa móvil) mientras no hay sesión.
 
+### Las bandas de la portada son regiones de bloques
+
+Cuatro de las siete bandas de la portada las edita el sitio, no el tema. Tres de
+ellas son regiones de bloques del tema, que se rellenan desde **Inicio del sitio
+› Modo de edición › Añadir un bloque** y moviendo después el bloque a la región:
+
+| Región | Qué va en ella |
+|---|---|
+| *Portada: héroe* | Un Bloque HTML: qué es la plataforma, para quién y una sola acción. |
+| *Portada: qué es Manas E-Lab* | Un Bloque HTML con las tres frases que mantiene el consorcio. |
+| *Portada: este mes y noticias* | El bloque Calendario y el bloque Últimos anuncios, uno al lado del otro desde 1024 px. |
+
+La cuarta es lo que la propia portada de Moodle tenga configurado
+(**Administración del sitio › Apariencia › Ajustes de portada**), que el tema
+pinta en una banda propia al final de la página. Dejar vacíos *Elementos de la
+portada* y *Elementos de la portada cuando se ha iniciado sesión* da la página
+del diseño; cualquier elemento que quede activo se ve ahí, no entre las bandas.
+
+Las tres bandas con datos —convocatorias abiertas, espacios de formación y
+vitrina de proyectos— las construye el tema y muestran su estado vacío hasta que
+exista la capa de datos. El estado vacío de convocatorias y de la vitrina enlaza
+al ajuste **URL de convocatorias**, y el de espacios de formación al ajuste **URL
+de formación**; con el ajuste vacío el enlace lleva a la lista de espacios del
+sitio (`/course/`).
+#### Antes de nada, activa el filtro de contenido multiidioma
+
+**Es un requisito, no una preferencia.** Las cuatro bandas de arriba son Bloques
+HTML, y la única forma de que un bloque hable cuatro idiomas es el filtro
+*Contenido multiidioma* del núcleo, con `<span lang="xx" class="multilang">…</span>`
+alrededor de cada versión. Ese filtro viene **desactivado en un Moodle recién
+instalado**: se activa en *Administración del sitio › Plugins › Filtros ›
+Gestionar filtros*.
+
+Si está desactivado no falla nada ni avisa nadie: el bloque pinta **todas** las
+versiones seguidas, así que el titular del héroe de la portada pública se lee
+cinco veces del tirón. Es un fallo silencioso y muy visible a la vez.
+
+Las cadenas del tema (`lang/`) y los elementos de menú personalizados de la
+cabecera no dependen de este filtro: tienen su propio mecanismo de idioma.
+
+#### Los dos Bloques HTML, listos para pegar
+
+Pégalos en la **vista de código fuente** del editor (botón `<>`), no en la
+visual: TinyMCE reescribe los estilos en línea y se come los `span` de
+`multilang`. Deja el **título del bloque vacío** en los dos: la banda ya lleva su
+propio encabezado. Los dos usan los tokens del tema (`--manaselab-*`), así que un
+cambio del sistema visual les llega también.
+
+**Héroe** — región *Portada: héroe*. La imagen se lee de `pix/hero-image.jpg` del
+tema, así que viaja con el código y no hay que subirla; se sustituye el fichero y
+la URL se queda igual. Si Moodle no está en la raíz del dominio, prefija
+`/login/…` y `/theme/image.php` con el subdirectorio.
+```html
+<div class="manaselab-hero">
+  <div class="manaselab-hero__body">
+
+    <p class="manaselab-band__eyebrow"><span lang="en" class="multilang">Erasmus+ · Kyrgyz-Turkish Manas University</span><span lang="ru" class="multilang">Erasmus+ · Кыргызско-Турецкий университет «Манас»</span><span lang="ky" class="multilang">Erasmus+ · Кыргыз-Түрк «Манас» университети</span><span lang="tr" class="multilang">Erasmus+ · Kırgız-Türk Manas Üniversitesi</span><span lang="es" class="multilang">Erasmus+ · Universidad Kirguís-Turca de Manas</span></p>
+
+    <h2 class="manaselab-hero__title"><span lang="en" class="multilang">Build your idea at</span><span lang="ru" class="multilang">Создай свою идею в</span><span lang="ky" class="multilang">Идеяңды ушул жерде кур:</span><span lang="tr" class="multilang">Fikrini burada geliştir:</span><span lang="es" class="multilang">Construye tu idea en</span> <span class="manaselab-hero__brand">Manas E-Lab</span></h2>
+
+    <p class="manaselab-hero__lead"><span lang="en" class="multilang">Free learning spaces, mentoring and a Makerspace for students and graduates in Kyrgyzstan. Apply to an open call.</span><span lang="ru" class="multilang">Бесплатные учебные пространства, менторство и Makerspace для студентов и выпускников Кыргызстана. Подайте заявку на открытый конкурс.</span><span lang="ky" class="multilang">Кыргызстандын студенттери жана бүтүрүүчүлөрү үчүн бекер окуу мейкиндиктери, насаатчылык жана Makerspace. Ачык конкурска арыз бериңиз.</span><span lang="tr" class="multilang">Kırgızistan'daki öğrenciler ve mezunlar için ücretsiz eğitim alanları, mentorluk ve bir Makerspace. Açık bir çağrıya başvurun.</span><span lang="es" class="multilang">Espacios de formación gratuitos, mentoría y un Makerspace para estudiantes y titulados de Kirguistán. Presenta tu candidatura a una convocatoria abierta.</span></p>
+
+    <div class="manaselab-hero__actions">
+      <a class="btn btn-primary" href="/login/signup.php"><span lang="en" class="multilang">Create account</span><span lang="ru" class="multilang">Создать аккаунт</span><span lang="ky" class="multilang">Каттоо эсебин түзүү</span><span lang="tr" class="multilang">Hesap oluştur</span><span lang="es" class="multilang">Crear cuenta</span></a>
+      <span class="manaselab-hero__note"><span lang="en" class="multilang">Already registered?</span><span lang="ru" class="multilang">Уже зарегистрированы?</span><span lang="ky" class="multilang">Мурун катталдыңыз беле?</span><span lang="tr" class="multilang">Zaten kayıtlı mısınız?</span><span lang="es" class="multilang">¿Ya tienes cuenta?</span> <a href="/login/index.php"><span lang="en" class="multilang">Log in</span><span lang="ru" class="multilang">Войти</span><span lang="ky" class="multilang">Кирүү</span><span lang="tr" class="multilang">Giriş yap</span><span lang="es" class="multilang">Acceder</span></a></span>
+    </div>
+  </div>
+
+  <div class="manaselab-hero__media">
+    <img src="/theme/image.php?theme=manaselab&amp;component=theme&amp;image=hero-image&amp;rev=-1" alt="Students working together at the Manas E-Lab Makerspace" loading="lazy">
+  </div>
+</div>
+```
+
+**Qué es Manas E-Lab** — región *Portada: qué es Manas E-Lab*. Un panel oscuro
+sobre el azul institucional con tres columnas. El panel no lleva ningún margen negativo:
+el tema retira el marco de tarjeta de esta región y devuelve los 16 px que añade
+el cuerpo del bloque, así que el panel cae solo sobre los márgenes laterales de la
+banda. Los iconos son clases de Font Awesome, que el tema ya carga: el SVG en
+línea no sobrevive al editor.
+```html
+<div class="manaselab-panel manaselab-panel--dark">
+
+  <h2 class="manaselab-panel__title"><span lang="en" class="multilang">What is Manas E-Lab</span><span lang="ru" class="multilang">Что такое Manas E-Lab</span><span lang="ky" class="multilang">Manas E-Lab эмне</span><span lang="tr" class="multilang">Manas E-Lab nedir</span><span lang="es" class="multilang">Qué es Manas E-Lab</span></h2>
+
+  <div class="manaselab-card-grid manaselab-card-grid--3">
+
+    <div class="manaselab-feature">
+      <span class="manaselab-medallion"><i class="fa-solid fa-list" aria-hidden="true">&#8203;</i></span>
+      <p class="manaselab-feature__title"><span lang="en" class="multilang">Learn at your pace</span><span lang="ru" class="multilang">Учитесь в своём темпе</span><span lang="ky" class="multilang">Өз ылдамдыгыңызда окуңуз</span><span lang="tr" class="multilang">Kendi hızınızda öğrenin</span><span lang="es" class="multilang">Aprende a tu ritmo</span></p>
+      <p class="manaselab-feature__text"><span lang="en" class="multilang">Open learning spaces in English, Russian and Kyrgyz.</span><span lang="ru" class="multilang">Открытые учебные пространства на английском, русском и кыргызском языках.</span><span lang="ky" class="multilang">Англис, орус жана кыргыз тилдериндеги ачык окуу мейкиндиктери.</span><span lang="tr" class="multilang">İngilizce, Rusça ve Kırgızca açık eğitim alanları.</span><span lang="es" class="multilang">Espacios de formación abiertos en inglés, ruso y kirguís.</span></p>
+    </div>
+
+    <div class="manaselab-feature">
+      <span class="manaselab-medallion"><i class="fa-solid fa-cube" aria-hidden="true">&#8203;</i></span>
+      <p class="manaselab-feature__title"><span lang="en" class="multilang">Build it for real</span><span lang="ru" class="multilang">Создавайте по-настоящему</span><span lang="ky" class="multilang">Чындап курууга башта</span><span lang="tr" class="multilang">Gerçekten üretin</span><span lang="es" class="multilang">Constrúyelo de verdad</span></p>
+      <p class="manaselab-feature__text"><span lang="en" class="multilang">Makerspace access, equipment and supervised sessions.</span><span lang="ru" class="multilang">Доступ к Makerspace, оборудование и занятия под руководством наставника.</span><span lang="ky" class="multilang">Makerspace'ке жетүү, жабдуулар жана көзөмөлдөнгөн сессиялар.</span><span lang="tr" class="multilang">Makerspace erişimi, ekipman ve gözetimli oturumlar.</span><span lang="es" class="multilang">Acceso al Makerspace, equipos y sesiones supervisadas.</span></p>
+    </div>
+
+    <div class="manaselab-feature">
+      <span class="manaselab-medallion"><i class="fa-solid fa-user-group" aria-hidden="true">&#8203;</i></span>
+      <p class="manaselab-feature__title"><span lang="en" class="multilang">Get guidance</span><span lang="ru" class="multilang">Получите поддержку</span><span lang="ky" class="multilang">Жетекчилик алыңыз</span><span lang="tr" class="multilang">Yol gösterilsin</span><span lang="es" class="multilang">Recibe acompañamiento</span></p>
+      <p class="manaselab-feature__text"><span lang="en" class="multilang">Mentors from the university and from local industry.</span><span lang="ru" class="multilang">Менторы из университета и местной индустрии.</span><span lang="ky" class="multilang">Университеттен жана жергиликтүү тармактан насаатчылар.</span><span lang="tr" class="multilang">Üniversiteden ve yerel sanayiden mentorlar.</span><span lang="es" class="multilang">Mentores de la universidad y de la industria local.</span></p>
+    </div>
+  </div>
+</div>
+```
+
 ## 🗑️ Desinstalación
 
 Seleccionar otro tema en el selector y desinstalar el plugin desde
@@ -260,6 +368,31 @@ ajustes se borran con el plugin.
 - **El selector de idioma que el núcleo pinta dentro del formulario se oculta por
   CSS.** La cabecera de la disposición lleva otro en las cinco pantallas; se
   conserva el que está en todas.
+- **La disposición de portada es una copia corta de la de cajones de Boost.**
+  `layout/frontpage.php` pinta `theme_manaselab/frontpage`, que **incluye** los
+  parciales de Boost de la cabecera del documento, la barra de navegación, el
+  cajón de bloques y el pie emergente en lugar de copiarlos, y deja fuera el
+  cajón del índice de curso: la portada es el curso del sitio, donde
+  `core_course_drawer()` siempre devuelve vacío. Una actualización de Boost que
+  cambie el armazón de esa disposición no llega a esta página: es la deuda que
+  arrastran las disposiciones propias.
+- **La cabecera de página del núcleo se pinta solo para quien puede editar.**
+  `output.full_header` lleva el nombre del sitio, el mensaje de bienvenida y el
+  menú de ajustes de la portada, y el diseño validado abre la página con el
+  héroe. Así que el tema la pinta —y con ella la navegación secundaria— solo
+  cuando `$PAGE->user_allowed_editing()` es cierto, que conserva la entrada a
+  esos ajustes sin dejar un titular suelto en la página pública. Lo que la
+  portada de Moodle tenga configurado se pinta siempre, para todo el mundo.
+- **Las bandas son una sección con nombre, no el punto de referencia `main`.**
+  `output.main_content` trae consigo un `role="main"` del núcleo, y una página
+  lleva un solo `main`, así que la pila de bandas es un `section` con un `h1`
+  oculto a la vista y el punto de referencia principal se queda en la zona que
+  contiene el contenido de la portada de Moodle.
+- **El tema declara tres regiones de bloques.** `manaselab-hero`,
+  `manaselab-about` y `manaselab-news` se declaran en la disposición de portada y
+  se nombran con las cadenas `region-manaselab-*`. Un tema que sustituya a este
+  tiene que conservar esos nombres o los bloques colocados en ellas quedan
+  huérfanos.
 - **Un `!important` en `scss/manaselab/_navbar.scss`.** La marca de Boost lleva la
   utilidad `d-none` por debajo de 768 px, cuyo `display: none` es `!important`,
   así que mostrar el logotipo en pantalla estrecha no se puede hacer sin él. Va
