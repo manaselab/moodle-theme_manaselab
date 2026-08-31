@@ -1,0 +1,52 @@
+// Status pill.
+//
+// One shape, six tones, three vocabularies. A pill always carries colour, icon
+// and word: the icon and the word are what tell two states apart, so the whole
+// component keeps working in greyscale.
+//
+// It is a label, not a control, so the 44px touch floor does not apply to it.
+
+$manaselab-pill-tones: (
+    "neutral": (var(--manaselab-neutral-100), var(--manaselab-neutral-300), var(--manaselab-neutral-700)),
+    "info": (var(--manaselab-blue-50), var(--manaselab-blue-200), var(--manaselab-blue-700)),
+    "progress": (var(--manaselab-amber-surface), var(--manaselab-amber-border), var(--manaselab-amber-600)),
+    "review": (var(--manaselab-violet-surface), var(--manaselab-violet-border), var(--manaselab-violet-600)),
+    "success": (var(--manaselab-green-surface), var(--manaselab-green-border), var(--manaselab-green-600)),
+    "danger": (var(--manaselab-red-surface), var(--manaselab-red-border), var(--manaselab-red-600))
+);
+
+.manaselab-pill {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--manaselab-space-2);
+    max-width: 100%;
+    min-height: 28px;
+    padding: 4px var(--manaselab-space-4) 4px var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-medium);
+    line-height: 1.35;
+    text-align: start;
+    overflow-wrap: break-word;
+    border: 1px solid;
+    border-radius: var(--manaselab-radius-pill);
+}
+
+.manaselab-pill__icon {
+    flex: none;
+    margin-top: 1px;
+}
+
+// Full width, square cornered: the same status as a banner inside a card.
+.manaselab-pill--block {
+    display: flex;
+    width: 100%;
+    border-radius: var(--manaselab-radius-sm);
+}
+
+@each $tone, $colours in $manaselab-pill-tones {
+    .manaselab-pill--#{$tone} {
+        background-color: nth($colours, 1);
+        border-color: nth($colours, 2);
+        color: nth($colours, 3);
+    }
+}

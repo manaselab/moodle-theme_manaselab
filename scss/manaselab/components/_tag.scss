@@ -1,0 +1,53 @@
+// Taxonomy tag: a sector, a skill or a need. Never a status, so it is never
+// coloured semantically. Square cornered, to read differently from a pill.
+
+.manaselab-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-2);
+    max-width: 100%;
+    padding: 3px var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-200);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    color: var(--manaselab-neutral-700);
+    background-color: var(--manaselab-neutral-50);
+    border: 1px solid var(--manaselab-neutral-200);
+    border-radius: var(--manaselab-radius-xs);
+}
+
+.manaselab-tag--brand {
+    color: var(--manaselab-blue-700);
+    background-color: var(--manaselab-blue-50);
+    border-color: var(--manaselab-blue-200);
+}
+
+.manaselab-tag--needs {
+    color: var(--manaselab-amber-600);
+    background-color: var(--manaselab-amber-surface);
+    border-color: var(--manaselab-amber-border);
+}
+
+// A tag that links is a control, so it takes the touch target floor.
+a.manaselab-tag {
+    min-height: var(--manaselab-target-min);
+    padding-inline: var(--manaselab-space-4);
+    text-decoration: none;
+}
+
+a.manaselab-tag:hover {
+    color: var(--manaselab-blue-700);
+    background-color: var(--manaselab-blue-50);
+    border-color: var(--manaselab-blue-300);
+}
+
+a.manaselab-tag:active {
+    color: var(--manaselab-blue-800);
+    background-color: var(--manaselab-blue-100);
+}
+
+.manaselab-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-2);
+}

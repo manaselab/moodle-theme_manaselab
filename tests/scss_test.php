@@ -105,6 +105,29 @@ final class scss_test extends advanced_testcase {
     }
 
     /**
+     * The base components of the visual system reach the compiled CSS.
+     */
+    public function test_scss_publishes_the_base_components(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $selectors = [
+            '.manaselab-pill--success',
+            '.manaselab-pill--danger',
+            '.manaselab-tag--brand',
+            '.manaselab-card__title',
+            '.manaselab-empty__title',
+            '.manaselab-spinner',
+            '.manaselab-band__inner',
+            '.manaselab-navbar-signup',
+        ];
+        foreach ($selectors as $selector) {
+            $this->assertStringContainsString($selector, $css, "$selector is missing from the compiled CSS");
+        }
+    }
+
+    /**
      * The eight subset faces are declared and point at the theme's own font files.
      */
     public function test_scss_declares_the_self_hosted_faces(): void {

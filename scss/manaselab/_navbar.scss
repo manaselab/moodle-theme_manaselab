@@ -1,0 +1,143 @@
+// Header.
+//
+// The bar itself is Boost's; this restyles it and fixes the order of the mobile
+// bar, which Boost lays out as burger first and hides the logo below 768px.
+// The order of the desktop menu items is set in PHP, by the primary navigation
+// hook, not here.
+
+.navbar.fixed-top {
+    background-color: var(--manaselab-neutral-0);
+    border-bottom: 1px solid var(--manaselab-neutral-200);
+}
+
+.navbar.fixed-top .divider {
+    background-color: var(--manaselab-neutral-200);
+}
+
+.navbar-brand {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-500);
+    font-weight: var(--manaselab-fw-display);
+    color: var(--manaselab-blue-900);
+}
+
+.navbar-brand:hover {
+    color: var(--manaselab-blue-900);
+}
+
+// The bar is taller than Boost's default, and .moremenu carries a height of its
+// own (60px, shared with the secondary navigation), so the primary navigation has
+// to be told to fill the bar.
+.navbar.fixed-top .primary-navigation .moremenu,
+.navbar.fixed-top .primary-navigation .nav-link {
+    height: var(--navbar-height);
+}
+
+// Everything on the right of the bar sits on the same centre line. Without this
+// the flex items stretch and the edit switch rides at the top.
+.navbar.fixed-top #usernavigation {
+    align-items: center;
+}
+
+// The 44px touch floor of _a11y.scss applies to forms, not to the switch that
+// the core drops into the bar: here it would push the label out of the row.
+.navbar.fixed-top .form-check {
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.primary-navigation .navigation .nav-link {
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-700);
+    border-top-color: transparent;
+    border-bottom: 3px solid transparent;
+}
+
+.primary-navigation .navigation .nav-link:hover {
+    color: var(--manaselab-blue-700);
+    background-color: var(--manaselab-alpha-hover);
+}
+
+.primary-navigation .navigation .nav-link:active {
+    color: var(--manaselab-blue-800);
+    background-color: var(--manaselab-alpha-press);
+}
+
+// The active item is marked by colour, by a background tint and by a rule under
+// the label, so it does not depend on the colour alone.
+.primary-navigation .navigation .nav-link.active {
+    color: var(--manaselab-blue-800);
+    background-color: var(--manaselab-blue-50);
+    border-bottom-color: var(--manaselab-blue-600);
+}
+
+#usernavigation .langmenu .dropdown-toggle,
+#usernavigation .usermenu .dropdown-toggle {
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-700);
+}
+
+// Create an account sits to the right of Log in, which is where the validated
+// header order puts it; Boost prints the plugin slot before the user menu.
+.manaselab-navbar-signup {
+    display: flex;
+    align-items: center;
+    order: 1;
+    padding-inline: var(--manaselab-space-2);
+}
+
+// The divider Boost prints after the plugin slot would double the one after the
+// language menu once the button has moved past the user menu.
+.manaselab-navbar-signup + .divider {
+    display: none;
+}
+
+.manaselab-navbar-signup .btn {
+    white-space: nowrap;
+}
+
+// Mobile bar: logo, language, then the three bar menu on the right. Boost hides
+// the brand below md and puts the burger first.
+@include media-breakpoint-down(md) {
+    // .navbar-brand carries Boost's .d-none, whose display:none is !important.
+    .navbar.fixed-top .navbar-brand {
+        // stylelint-disable-next-line declaration-no-important
+        display: flex !important;
+        margin-inline-end: 0;
+        // The bar does not wrap, so at 320px something has to give: the site
+        // name shrinks and truncates, never the controls.
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .navbar.fixed-top .navbar-toggler,
+    .navbar.fixed-top #usernavigation {
+        flex: none;
+    }
+
+    .navbar.fixed-top .navbar-toggler {
+        order: 1;
+    }
+
+    .manaselab-navbar-signup {
+        display: none;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .navbar-brand {
+        font-size: var(--manaselab-fs-300);
+    }
+
+    // A shorter logo leaves more of the row to the controls.
+    .navbar.fixed-top .navbar-brand .logo {
+        max-height: 32px;
+        width: auto;
+    }
+}

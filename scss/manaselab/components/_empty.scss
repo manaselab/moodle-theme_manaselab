@@ -1,0 +1,68 @@
+// Empty state.
+//
+// For the first months of the platform this is the normal state of most bands,
+// so it is a first class component and it always names the next action.
+
+.manaselab-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--manaselab-space-4);
+    padding: var(--manaselab-space-9) var(--manaselab-space-5);
+    text-align: center;
+    background-color: var(--manaselab-neutral-0);
+    border: 1px dashed var(--manaselab-neutral-300);
+    border-radius: var(--manaselab-radius-md);
+}
+
+// Inside a card or a band that already draws its own frame.
+.manaselab-empty--plain {
+    padding-inline: 0;
+    background-color: transparent;
+    border: 0;
+}
+
+.manaselab-empty__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    font-size: var(--manaselab-fs-700);
+    color: var(--manaselab-blue-600);
+    background-color: var(--manaselab-blue-50);
+    border-radius: var(--manaselab-radius-circle);
+}
+
+.manaselab-empty__title {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-500);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-empty__text {
+    max-width: 44ch;
+    margin: 0;
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    justify-content: center;
+}
+
+.manaselab-empty--error {
+    border-color: var(--manaselab-red-border);
+}
+
+.manaselab-empty--error .manaselab-empty__icon {
+    color: var(--manaselab-red-600);
+    background-color: var(--manaselab-red-surface);
+}

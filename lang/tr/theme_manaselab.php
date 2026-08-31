@@ -24,9 +24,31 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Pending translation: the strings below are kept in English on purpose.
 
-$string['choosereadme'] = 'Manas E-Lab is a child theme of Boost for the Manas E-Lab entrepreneurship hub. It applies the platform visual system and adds its own front page, sign-in and dashboard layouts.';
+$string['choosereadme'] = 'Manas E-Lab, Manas E-Lab girişimcilik merkezi için hazırlanmış bir Boost alt temasıdır. Platformun görsel sistemini uygular ve kendi ana sayfa, giriş ve kontrol paneli düzenlerini ekler.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['nav_booking'] = 'Alan rezervasyonları';
+$string['nav_booking_url'] = 'Alan rezervasyonları URL adresi';
+$string['nav_booking_url_desc'] = 'Üst menüdeki Alan rezervasyonları öğesinin hedefi; genellikle Manas Makers Lab rezervasyon etkinliği. Öğeyi gizlemek için boş bırakın.';
+$string['nav_calls'] = 'Çağrılar';
+$string['nav_calls_url'] = 'Çağrılar URL adresi';
+$string['nav_calls_url_desc'] = 'Üst menüdeki Çağrılar öğesinin hedefi. Öğeyi gizlemek için boş bırakın.';
+$string['nav_community'] = 'Topluluk';
+$string['nav_community_url'] = 'Topluluk URL adresi';
+$string['nav_community_url_desc'] = 'Üst menüdeki Topluluk öğesinin hedefi. Öğeyi gizlemek için boş bırakın.';
+$string['nav_training'] = 'Eğitim';
+$string['nav_training_url'] = 'Eğitim URL adresi';
+$string['nav_training_url_desc'] = 'Üst menüdeki Eğitim öğesinin hedefi. Öğeyi gizlemek için boş bırakın.';
+$string['navigationsettings'] = 'Gezinme';
 $string['pluginname'] = 'Manas E-Lab';
-$string['privacy:metadata'] = 'The Manas E-Lab theme does not store any personal data about any user.';
+$string['privacy:metadata'] = 'Manas E-Lab teması hiçbir kullanıcıya ait kişisel veri saklamaz.';
+$string['state_call_archived'] = 'Arşivlendi';
+$string['state_call_closed'] = 'Kapandı';
+$string['state_call_draft'] = 'Taslak';
+$string['state_call_open'] = 'Açık';
+$string['state_call_resolved'] = 'Sonuçlandı';
+$string['state_call_soon'] = 'Yakında';
+$string['state_equipment_available'] = 'Kullanılabilir';
+$string['state_equipment_blocked'] = 'Etkinlik nedeniyle kapalı';
+$string['state_equipment_booked'] = 'Rezerve edildi';
+$string['state_equipment_maintenance'] = 'Bakımda';

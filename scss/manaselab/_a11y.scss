@@ -1,0 +1,49 @@
+// Accessibility floors of the Manas E-Lab theme.
+//
+// Bootstrap and Moodle already give their own components a focus ring; the rules
+// here are the guarantee for everything they do not cover, above all the theme's
+// own components. Nothing in this file is ever switched off by a later rule.
+
+// Every focusable element, custom ones included. Moodle's own button rule is
+// more specific, so buttons keep their higher contrast outline.
+:focus-visible {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
+// Touch target floor. Text buttons and inputs already reach 44px through
+// $input-btn-padding-y; these are the controls that do not.
+.btn-icon {
+    min-height: var(--manaselab-target-min);
+    min-width: var(--manaselab-target-min);
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--manaselab-target-min);
+}
+
+// The box stays at 20px and the row grows to 44px, so the label is the tap area.
+.form-check {
+    min-height: var(--manaselab-target-min);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+// Long labels wrap: Russian runs about 20% longer than English and Kyrgyz
+// compound words longer still.
+.btn {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+// The theme's own animations. Bootstrap already covers its own transitions.
+@media (prefers-reduced-motion: reduce) {
+    .manaselab-spinner,
+    .manaselab-skeleton {
+        animation: none;
+    }
+}

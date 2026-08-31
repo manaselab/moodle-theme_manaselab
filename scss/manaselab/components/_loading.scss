@@ -1,0 +1,77 @@
+// Loading state. Never a bare spinner: the wait always carries visible text as
+// well, and the region that is waiting is marked with aria-busy.
+
+@keyframes manaselab-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes manaselab-shimmer {
+    from {
+        background-position: 100% 50%;
+    }
+
+    to {
+        background-position: 0 50%;
+    }
+}
+
+.manaselab-spinner {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--manaselab-blue-200);
+    border-top-color: var(--manaselab-blue-600);
+    border-radius: var(--manaselab-radius-circle);
+    animation: manaselab-spin 800ms linear infinite;
+}
+
+.manaselab-spinner--lg {
+    width: 36px;
+    height: 36px;
+    border-width: 3px;
+}
+
+.manaselab-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--manaselab-space-4);
+    padding: var(--manaselab-space-9) var(--manaselab-space-5);
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-600);
+    text-align: center;
+}
+
+.manaselab-loading--inline {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: var(--manaselab-space-4);
+}
+
+// Placeholder block for content whose shape is known before its data arrives.
+.manaselab-skeleton {
+    background-image:
+        linear-gradient(
+            90deg,
+            var(--manaselab-neutral-100) 25%,
+            var(--manaselab-neutral-50) 37%,
+            var(--manaselab-neutral-100) 63%
+        );
+    background-size: 400% 100%;
+    border-radius: var(--manaselab-radius-xs);
+    animation: manaselab-shimmer 1400ms ease infinite;
+}
+
+.manaselab-skeleton--line {
+    height: 12px;
+    margin-bottom: var(--manaselab-space-3);
+}
+
+.manaselab-skeleton--title {
+    width: 60%;
+    height: 20px;
+    margin-bottom: var(--manaselab-space-4);
+}

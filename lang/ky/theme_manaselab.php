@@ -24,9 +24,31 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Pending translation: the strings below are kept in English on purpose.
 
-$string['choosereadme'] = 'Manas E-Lab is a child theme of Boost for the Manas E-Lab entrepreneurship hub. It applies the platform visual system and adds its own front page, sign-in and dashboard layouts.';
+$string['choosereadme'] = 'Manas E-Lab — Manas E-Lab ишкердик борбору үчүн Boost темасынын туунду темасы. Ал платформанын визуалдык системасын колдонот жана өзүнүн башкы баракча, кирүү жана жеке кабинет калыптарын кошот.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['nav_booking'] = 'Жайларды брондоо';
+$string['nav_booking_url'] = 'Жайларды брондоо URL дареги';
+$string['nav_booking_url_desc'] = 'Баш баракчадагы «Жайларды брондоо» пунктунун дареги, адатта Manas Makers Lab брондоо элементи. Пунктту жашыруу үчүн бош калтырыңыз.';
+$string['nav_calls'] = 'Конкурстар';
+$string['nav_calls_url'] = 'Конкурстар URL дареги';
+$string['nav_calls_url_desc'] = 'Баш баракчадагы «Конкурстар» пунктунун дареги. Пунктту жашыруу үчүн бош калтырыңыз.';
+$string['nav_community'] = 'Коомчулук';
+$string['nav_community_url'] = 'Коомчулук URL дареги';
+$string['nav_community_url_desc'] = 'Баш баракчадагы «Коомчулук» пунктунун дареги. Пунктту жашыруу үчүн бош калтырыңыз.';
+$string['nav_training'] = 'Окутуу';
+$string['nav_training_url'] = 'Окутуу URL дареги';
+$string['nav_training_url_desc'] = 'Баш баракчадагы «Окутуу» пунктунун дареги. Пунктту жашыруу үчүн бош калтырыңыз.';
+$string['navigationsettings'] = 'Навигация';
 $string['pluginname'] = 'Manas E-Lab';
-$string['privacy:metadata'] = 'The Manas E-Lab theme does not store any personal data about any user.';
+$string['privacy:metadata'] = 'Manas E-Lab темасы эч бир колдонуучунун жеке маалыматын сактабайт.';
+$string['state_call_archived'] = 'Архивделген';
+$string['state_call_closed'] = 'Жабык';
+$string['state_call_draft'] = 'Каралама';
+$string['state_call_open'] = 'Ачык';
+$string['state_call_resolved'] = 'Жыйынтыкталды';
+$string['state_call_soon'] = 'Жакында';
+$string['state_equipment_available'] = 'Жеткиликтүү';
+$string['state_equipment_blocked'] = 'Иш-чарага байланыштуу бөгөттөлгөн';
+$string['state_equipment_booked'] = 'Брондолгон';
+$string['state_equipment_maintenance'] = 'Тейлөөдө';

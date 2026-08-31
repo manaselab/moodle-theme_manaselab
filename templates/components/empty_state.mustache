@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/empty_state
+
+    Empty state: what a band or a section shows before it has any data.
+
+    Context variables required for this template:
+    * title - Heading of the empty state, already translated.
+    * text - What the reader can expect, already translated.
+    * icon - Font Awesome classes of the icon.
+    * plain - Whether the frame is dropped, for use inside a card.
+    * error - Whether the state reports a failure rather than no data.
+    * hasaction - Whether there is an alternative action.
+    * actionlabel - Label of the alternative action, already translated.
+    * actionurl - Target of the alternative action.
+
+    Example context (json):
+    {
+        "title": "No open calls yet",
+        "text": "We will publish the next ones here.",
+        "icon": "fa-solid fa-inbox",
+        "plain": false,
+        "error": false,
+        "hasaction": true,
+        "actionlabel": "Browse training spaces",
+        "actionurl": "https://example.com/course/"
+    }
+}}
+<div class="manaselab-empty{{#plain}} manaselab-empty--plain{{/plain}}{{#error}} manaselab-empty--error{{/error}}">
+    <span class="manaselab-empty__icon">
+        <i class="{{icon}}" aria-hidden="true"></i>
+    </span>
+    <p class="manaselab-empty__title">{{title}}</p>
+    <p class="manaselab-empty__text">{{text}}</p>
+    {{#hasaction}}
+        <div class="manaselab-empty__actions">
+            <a class="btn btn-outline-primary" href="{{ actionurl }}">{{actionlabel}}</a>
+        </div>
+    {{/hasaction}}
+</div>

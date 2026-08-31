@@ -1,0 +1,88 @@
+// Alerts.
+//
+// Bootstrap's own state colours stay as the Moodle design system leaves them;
+// the four alerts of the visual system are retinted here, which is where the
+// result can be checked against "colour, icon and word".
+
+.alert {
+    border-inline-start-width: 4px;
+}
+
+.alert-info {
+    --#{$prefix}alert-bg: var(--manaselab-blue-50);
+    --#{$prefix}alert-border-color: var(--manaselab-blue-300);
+    --#{$prefix}alert-color: var(--manaselab-blue-700);
+    --#{$prefix}alert-link-color: var(--manaselab-blue-800);
+}
+
+.alert-success {
+    --#{$prefix}alert-bg: var(--manaselab-green-surface);
+    --#{$prefix}alert-border-color: var(--manaselab-green-500);
+    --#{$prefix}alert-color: var(--manaselab-green-600);
+    --#{$prefix}alert-link-color: var(--manaselab-green-600);
+}
+
+.alert-warning {
+    --#{$prefix}alert-bg: var(--manaselab-amber-surface);
+    --#{$prefix}alert-border-color: var(--manaselab-amber-500);
+    --#{$prefix}alert-color: var(--manaselab-amber-600);
+    --#{$prefix}alert-link-color: var(--manaselab-amber-600);
+}
+
+.alert-danger {
+    --#{$prefix}alert-bg: var(--manaselab-red-surface);
+    --#{$prefix}alert-border-color: var(--manaselab-red-500);
+    --#{$prefix}alert-color: var(--manaselab-red-600);
+    --#{$prefix}alert-link-color: var(--manaselab-red-700);
+}
+
+// Moodle prints its notifications without an icon, so the state would be left
+// to colour alone. One icon per tone, in the alert's own text colour.
+.alert-info,
+.alert-success,
+.alert-warning,
+.alert-danger {
+    padding-inline-start: var(--manaselab-space-11);
+}
+
+.alert-info::before,
+.alert-success::before,
+.alert-warning::before,
+.alert-danger::before {
+    position: absolute;
+    inset-inline-start: var(--manaselab-space-5);
+    top: var(--#{$prefix}alert-padding-y);
+    font: var(--fa-font-solid);
+    font-size: var(--manaselab-fs-500);
+    line-height: var(--manaselab-lh-body);
+}
+
+.alert-info::before {
+    content: fa-content($fa-var-circle-info);
+}
+
+.alert-success::before {
+    content: fa-content($fa-var-circle-check);
+}
+
+.alert-warning::before {
+    content: fa-content($fa-var-triangle-exclamation);
+}
+
+.alert-danger::before {
+    content: fa-content($fa-var-circle-exclamation);
+}
+
+.manaselab-alert__title {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-400);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+}
+
+.manaselab-alert__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    margin-top: var(--manaselab-space-3);
+}

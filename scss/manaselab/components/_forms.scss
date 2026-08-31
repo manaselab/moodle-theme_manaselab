@@ -1,0 +1,74 @@
+// Form fields.
+//
+// The height, the radius and the border colour already come from the Bootstrap
+// variables in pre.scss. What is left is the invalid state, which Bootstrap
+// signals with colour and text: the visual system also demands an icon.
+
+.form-control:hover:not(:disabled),
+.form-select:hover:not(:disabled) {
+    border-color: var(--manaselab-neutral-400);
+}
+
+.form-control[readonly] {
+    background-color: var(--manaselab-neutral-50);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    color: var(--manaselab-neutral-400);
+    background-color: var(--manaselab-neutral-100);
+}
+
+// A two pixel border, so the error is not carried by the red alone.
+.form-control.is-invalid,
+.form-select.is-invalid,
+[aria-invalid="true"].form-control {
+    border-width: 2px;
+    border-color: var(--manaselab-red-600);
+}
+
+.invalid-feedback,
+.form-control-feedback {
+    display: block;
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-medium);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-red-600);
+}
+
+.invalid-feedback::before,
+.form-control-feedback::before {
+    margin-inline-end: var(--manaselab-space-2);
+    font: var(--fa-font-solid);
+    content: fa-content($fa-var-circle-exclamation);
+}
+
+.form-text {
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-600);
+}
+
+.form-check-input:checked {
+    background-color: var(--manaselab-blue-600);
+    border-color: var(--manaselab-blue-600);
+}
+
+// A required field is marked with a word for screen readers and a red mark for
+// everyone else, never with the mark alone.
+.manaselab-field__required {
+    margin-inline-start: 2px;
+    color: var(--manaselab-red-600);
+}
+
+.manaselab-field__optional {
+    font-weight: var(--manaselab-fw-regular);
+    color: var(--manaselab-neutral-500);
+}
+
+.manaselab-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    padding-top: var(--manaselab-space-5);
+    border-top: 1px solid var(--manaselab-neutral-100);
+}

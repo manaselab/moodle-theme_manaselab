@@ -21,10 +21,11 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 
 ## ✨ Qué hace
 
-> **La versión 0.1.0 es el andamiaje instalable.** El tema se instala, se puede
-> seleccionar y se ve exactamente igual que Boost. Todo lo que aparece abajo es
-> el objetivo y se va añadiendo por fases; este aviso desaparece cuando la lista
-> sea cierta.
+> **La versión 0.1.0 está a medio construir.** El sistema visual, las
+> tipografías, los componentes base y la cabecera ya están; las disposiciones de
+> portada, acceso y escritorio, el pie institucional y el reestilado de reservas,
+> todavía no. Todo lo que aparece abajo es el objetivo; este aviso desaparece
+> cuando la lista sea cierta.
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -97,7 +98,27 @@ que la cobertura de glifos no depende de una red externa.
 
 ## 🔧 Ajustes
 
-Esta versión todavía no tiene página de ajustes.
+**Administración del sitio › Apariencia › Ajustes personalizados del tema ›
+Manas E-Lab**
+
+### Navegación
+
+El destino de cada uno de los cuatro elementos de plataforma de la cabecera. Un
+elemento con la URL vacía no se muestra, así que la cabecera se puede ir
+montando a medida que las áreas de la plataforma entran en servicio.
+
+| Ajuste | A dónde apunta |
+|---|---|
+| URL de comunidad | El área de comunidad (foros, grupos). |
+| URL de convocatorias | El listado de convocatorias. |
+| URL de formación | El listado de espacios de formación. |
+| URL de reserva de espacios | La actividad de reservas del Manas Makers Lab. |
+
+Se acepta tanto una dirección absoluta como una relativa a la raíz del sitio
+(por ejemplo `/mod/booking/view.php?id=12`).
+
+No hay ningún ajuste de color ni de tipografía a propósito: el sistema visual
+está cerrado por contraste y un ajuste permitiría romperlo.
 
 ## 🗑️ Desinstalación
 
@@ -116,6 +137,25 @@ ajustes se borran con el plugin.
 - Las carpetas de idioma distintas de `en`, `es` y `ca` contienen por ahora el
   texto en inglés como relleno hasta que lleguen las traducciones. Ninguna
   cadena visible se escribe nunca en una plantilla.
+- **El tema añade elementos, nunca los oculta.** Qué elementos del núcleo
+  aparecen (Inicio del sitio, Escritorio, Mis cursos) es decisión del
+  administrador, en *Administración del sitio → Apariencia → Navegación*. El tema
+  deja a propósito `$THEME->removedprimarynavitems` vacío en lugar de imponer su
+  criterio.
+- **La navegación vive en el tema.** `db/hooks.php` registra un callback en
+  `\core\hook\navigation\primary_extend` que inserta los cuatro elementos de la
+  plataforma en el orden exigido. Es atípico que un tema lleve lógica de
+  navegación; es la única vía para colocar un elemento *antes* del nodo
+  Escritorio del núcleo, porque `$CFG->custommenuitems` siempre añade al final.
+  El callback sale inmediatamente si el tema en uso es otro.
+- **La cabecera extiende el renderer de Boost.** `theme_manaselab\output\core_renderer`
+  extiende `theme_boost\output\core_renderer`, no `\core_renderer`, para que los
+  cinco métodos que sobrescribe Boost sigan funcionando. Añade el botón «Crear
+  cuenta» mediante `navbar_plugin_output()`.
+- **Un `!important` en `scss/manaselab/_navbar.scss`.** La marca de Boost lleva la
+  utilidad `d-none` por debajo de 768 px, cuyo `display: none` es `!important`,
+  así que mostrar el logotipo en pantalla estrecha no se puede hacer sin él. Va
+  marcado con un comentario.
 
 ```bash
 # Tests unitarios

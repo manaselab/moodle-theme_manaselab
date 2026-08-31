@@ -63,6 +63,10 @@ $manaselab-violet-600: #6b3fa0;
 $manaselab-violet-surface: #f1ebf9;
 $manaselab-violet-border: #cbb6e6;
 
+// Translucent tints of the action blue, for hover and press on flat surfaces.
+$manaselab-alpha-hover: rgba($manaselab-blue-600, .08);
+$manaselab-alpha-press: rgba($manaselab-blue-600, .16);
+
 // ---------------------------------------------------------------------------
 // European Union emblem. Outside the brand scale and never restyled.
 // #039 is #003399 and #fc0 is #ffcc00; the short form is what the linter wants.
@@ -216,6 +220,46 @@ $container-max-widths: (
     xl: $manaselab-container-max
 );
 
+// Component variables of Bootstrap. Set here rather than as CSS overrides so
+// core, Boost and the plugins inherit the shapes of the visual system.
+$btn-font-weight: $manaselab-fw-medium;
+$btn-border-radius: $manaselab-radius-sm;
+$btn-border-radius-sm: $manaselab-radius-sm;
+$btn-border-radius-lg: $manaselab-radius-sm;
+
+$input-border-color: $manaselab-neutral-300;
+$input-focus-border-color: $manaselab-blue-600;
+$input-placeholder-color: $manaselab-neutral-500;
+$input-border-radius: $manaselab-radius-sm;
+$input-border-radius-sm: $manaselab-radius-sm;
+$input-border-radius-lg: $manaselab-radius-sm;
+$form-label-color: $manaselab-neutral-800;
+$form-label-font-weight: $manaselab-fw-medium;
+// 20px box: bigger than Bootstrap's 16px without breaking its float layout.
+$form-check-input-width: 1.25em;
+$form-check-input-border: 2px solid $manaselab-neutral-300;
+
+$card-border-color: $manaselab-neutral-200;
+$card-box-shadow: $manaselab-shadow-1;
+$card-spacer-y: $manaselab-space-5;
+$card-spacer-x: $manaselab-space-5;
+
+$alert-border-radius: $manaselab-radius-sm;
+
+$dropdown-border-color: $manaselab-neutral-200;
+$dropdown-border-radius: $manaselab-radius-md;
+// 12px + 12px + a 21px line box clears the 44px touch target of a menu item.
+$dropdown-item-padding-y: $manaselab-space-4;
+$dropdown-link-hover-bg: $manaselab-blue-50;
+$dropdown-link-hover-color: $manaselab-blue-700;
+$dropdown-link-active-bg: $manaselab-blue-50;
+$dropdown-link-active-color: $manaselab-blue-800;
+
+// Moodle variable, not a Bootstrap one. Everything that offsets the fixed header
+// derives from it (page margin, drawers, sticky course index, TinyMCE), so this
+// is the only place the height of the bar is written.
+$navbar-height: 80px;
+
 // ---------------------------------------------------------------------------
 // The same tokens as custom properties, for the theme's own components.
 // ---------------------------------------------------------------------------
@@ -263,6 +307,9 @@ $container-max-widths: (
     --manaselab-violet-600: #{$manaselab-violet-600};
     --manaselab-violet-surface: #{$manaselab-violet-surface};
     --manaselab-violet-border: #{$manaselab-violet-border};
+
+    --manaselab-alpha-hover: #{$manaselab-alpha-hover};
+    --manaselab-alpha-press: #{$manaselab-alpha-press};
 
     --manaselab-eu-flag-blue: #{$manaselab-eu-flag-blue};
     --manaselab-eu-flag-yellow: #{$manaselab-eu-flag-yellow};

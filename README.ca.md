@@ -21,10 +21,11 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 
 ## ✨ Què fa
 
-> **La versió 0.1.0 és l'estructura instal·lable.** El tema s'instal·la, es pot
-> seleccionar i es veu exactament igual que Boost. Tot el que apareix a sota és
-> l'objectiu i s'afegeix per fases; aquest avís desapareix quan la llista sigui
-> certa.
+> **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
+> els components base i la capçalera ja hi són; les disposicions de portada,
+> accés i escriptori, el peu institucional i el reestilat de reserves, encara no.
+> Tot el que apareix a sota és l'objectiu; aquest avís desapareix quan la llista
+> sigui certa.
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
   declarats una sola vegada com a variables de Bootstrap i propietats
@@ -97,7 +98,27 @@ cobertura de glifs no depèn d'una xarxa externa.
 
 ## 🔧 Ajustos
 
-Aquesta versió encara no té pàgina d'ajustos.
+**Administració del lloc › Aparença › Configuració personalitzada del tema ›
+Manas E-Lab**
+
+### Navegació
+
+La destinació de cadascun dels quatre elements de plataforma de la capçalera. Un
+element amb la URL buida no es mostra, així que la capçalera es pot anar muntant
+a mesura que les àrees de la plataforma entren en servei.
+
+| Ajust | On apunta |
+|---|---|
+| URL de comunitat | L'àrea de comunitat (fòrums, grups). |
+| URL de convocatòries | El llistat de convocatòries. |
+| URL de formació | El llistat d'espais de formació. |
+| URL de reserva d'espais | L'activitat de reserves del Manas Makers Lab. |
+
+S'accepta tant una adreça absoluta com una relativa a l'arrel del lloc (per
+exemple `/mod/booking/view.php?id=12`).
+
+No hi ha cap ajust de color ni de tipografia a propòsit: el sistema visual està
+tancat per contrast i un ajust permetria trencar-lo.
 
 ## 🗑️ Desinstal·lació
 
@@ -116,6 +137,25 @@ seus ajustos s'esborren amb el plugin.
 - Les carpetes d'idioma diferents de `en`, `es` i `ca` contenen ara mateix el
   text en anglès com a farciment fins que arribin les traduccions. Cap cadena
   visible no s'escriu mai en una plantilla.
+- **El tema afegeix elements, mai no els amaga.** Quins elements del nucli
+  apareixen (Inici del lloc, Escriptori, Els meus cursos) és decisió de
+  l'administrador, a *Administració del lloc → Aparença → Navegació*. El tema
+  deixa a propòsit `$THEME->removedprimarynavitems` buit en lloc d'imposar el seu
+  criteri.
+- **La navegació viu dins el tema.** `db/hooks.php` registra un callback a
+  `\core\hook\navigation\primary_extend` que insereix els quatre elements de la
+  plataforma en l'ordre exigit. És atípic que un tema porti lògica de navegació;
+  és l'única via per col·locar un element *abans* del node Escriptori del nucli,
+  perquè `$CFG->custommenuitems` sempre afegeix al final. El callback surt de
+  seguida si el tema en ús és un altre.
+- **La capçalera estén el renderer de Boost.** `theme_manaselab\output\core_renderer`
+  estén `theme_boost\output\core_renderer`, no `\core_renderer`, perquè els cinc
+  mètodes que sobreescriu Boost continuïn funcionant. Hi afegeix el botó «Crea un
+  compte» mitjançant `navbar_plugin_output()`.
+- **Un `!important` a `scss/manaselab/_navbar.scss`.** La marca de Boost porta la
+  utilitat `d-none` per sota de 768 px, el `display: none` de la qual és
+  `!important`, així que mostrar el logotip en pantalla estreta no es pot fer
+  sense ell. Va marcat amb un comentari.
 
 ```bash
 # Tests unitaris

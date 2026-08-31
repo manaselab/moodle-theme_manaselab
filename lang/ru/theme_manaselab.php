@@ -24,9 +24,31 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Pending translation: the strings below are kept in English on purpose.
 
-$string['choosereadme'] = 'Manas E-Lab is a child theme of Boost for the Manas E-Lab entrepreneurship hub. It applies the platform visual system and adds its own front page, sign-in and dashboard layouts.';
+$string['choosereadme'] = 'Manas E-Lab — дочерняя тема Boost для центра предпринимательства Manas E-Lab. Она применяет визуальную систему платформы и добавляет собственные макеты главной страницы, входа и личного кабинета.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['nav_booking'] = 'Бронирование пространств';
+$string['nav_booking_url'] = 'URL бронирования пространств';
+$string['nav_booking_url_desc'] = 'Куда ведёт пункт «Бронирование пространств» в шапке, обычно — элемент бронирования Manas Makers Lab. Оставьте пустым, чтобы скрыть пункт.';
+$string['nav_calls'] = 'Конкурсы';
+$string['nav_calls_url'] = 'URL конкурсов';
+$string['nav_calls_url_desc'] = 'Куда ведёт пункт «Конкурсы» в шапке. Оставьте пустым, чтобы скрыть пункт.';
+$string['nav_community'] = 'Сообщество';
+$string['nav_community_url'] = 'URL сообщества';
+$string['nav_community_url_desc'] = 'Куда ведёт пункт «Сообщество» в шапке. Оставьте пустым, чтобы скрыть пункт.';
+$string['nav_training'] = 'Обучение';
+$string['nav_training_url'] = 'URL обучения';
+$string['nav_training_url_desc'] = 'Куда ведёт пункт «Обучение» в шапке. Оставьте пустым, чтобы скрыть пункт.';
+$string['navigationsettings'] = 'Навигация';
 $string['pluginname'] = 'Manas E-Lab';
-$string['privacy:metadata'] = 'The Manas E-Lab theme does not store any personal data about any user.';
+$string['privacy:metadata'] = 'Тема Manas E-Lab не хранит никаких персональных данных пользователей.';
+$string['state_call_archived'] = 'В архиве';
+$string['state_call_closed'] = 'Закрыт';
+$string['state_call_draft'] = 'Черновик';
+$string['state_call_open'] = 'Открыт';
+$string['state_call_resolved'] = 'Итоги подведены';
+$string['state_call_soon'] = 'Скоро';
+$string['state_equipment_available'] = 'Доступно';
+$string['state_equipment_blocked'] = 'Заблокировано из-за мероприятия';
+$string['state_equipment_booked'] = 'Забронировано';
+$string['state_equipment_maintenance'] = 'На обслуживании';
