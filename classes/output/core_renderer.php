@@ -18,6 +18,8 @@ namespace theme_manaselab\output;
 
 use core\url;
 use theme_boost\output\core_renderer as boost_core_renderer;
+use theme_manaselab\manaselab;
+use theme_manaselab\output\components\footer_institutional;
 
 /**
  * Core renderer of the Manas E-Lab theme.
@@ -52,5 +54,38 @@ class core_renderer extends boost_core_renderer {
         return $output . $this->render_from_template('theme_manaselab/components/navbar_signup', [
             'url' => (new url('/login/signup.php'))->out(false),
         ]);
+    }
+
+    /**
+     * Adds the institutional footer below the page, where the funding body requires it.
+     *
+     * Boost prints this slot outside #page in the drawers, columns1 and columns2
+     * layouts, which covers every navigation page. The sign-in layout of the
+     * theme includes the footer itself; embedded, secure and maintenance pages
+     * are not navigation pages and do not print this slot at all.
+     *
+     * The front page gets the full variant, every other page the compact one.
+     *
+     * @return string HTML of the standard slot plus the footer.
+     */
+    public function standard_after_main_region_html() {
+        global $SITE;
+
+        $output = parent::standard_after_main_region_html();
+        $isfrontpage = $this->page->pagelayout === 'frontpage';
+
+        $footer = new footer_institutional(
+            variant: $isfrontpage ? footer_institutional::VARIANT_FULL : footer_institutional::VARIANT_COMPACT,
+            emblemurl: manaselab::get_eu_emblem_url($this->page->theme),
+            contactemail: manaselab::get_contact_email(),
+            logourl: $isfrontpage ? manaselab::get_footer_logo_url($this->page->theme) : null,
+            logoalt: $isfrontpage ? format_string($SITE->fullname) : '',
+            tagline: $isfrontpage ? get_string('footer_tagline', manaselab::COMPONENT) : '',
+            sociallinks: $isfrontpage ? manaselab::get_social_links() : [],
+            platformlinks: $isfrontpage ? manaselab::get_platform_links() : [],
+            legallinks: $isfrontpage ? manaselab::get_legal_links() : [],
+        );
+
+        return $output . $this->render($footer);
     }
 }

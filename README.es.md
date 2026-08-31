@@ -22,10 +22,10 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 ## ✨ Qué hace
 
 > **La versión 0.1.0 está a medio construir.** El sistema visual, las
-> tipografías, los componentes base y la cabecera ya están; las disposiciones de
-> portada, acceso y escritorio, el pie institucional y el reestilado de reservas,
-> todavía no. Todo lo que aparece abajo es el objetivo; este aviso desaparece
-> cuando la lista sea cierta.
+> tipografías, los componentes base, la cabecera y el pie institucional ya
+> están; las disposiciones de portada, acceso y escritorio y el reestilado de
+> reservas, todavía no. Todo lo que aparece abajo es el objetivo; este aviso
+> desaparece cuando la lista sea cierta.
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -101,6 +101,38 @@ que la cobertura de glifos no depende de una red externa.
 **Administración del sitio › Apariencia › Ajustes personalizados del tema ›
 Manas E-Lab**
 
+### Pie institucional
+
+Lo que muestra el pie de todas las páginas del sitio, bajo el contenido.
+
+| Ajuste | Qué hace |
+|---|---|
+| Emblema de la Unión Europea | Imagen que se muestra en el pie. Sube el archivo en negativo (texto en blanco): la superficie del pie es oscura. Mientras no haya archivo, el pie se pinta solo con texto. |
+| Dirección de correo de contacto | Dirección a la que el pie invita a escribir. Vacía quita la línea de contacto, no el pie. |
+
+El número de subvención, la frase de financiación y el descargo no son ajustes:
+son cadenas de idioma, así que siguen el idioma de quien lee y no se pueden
+editar para decir algo que el organismo financiador no ha aprobado.
+
+### Pie de portada
+
+La portada lleva un pie más largo, que añade marca, dos columnas de enlaces y una
+fila legal por encima del bloque de financiación. Cada una de esas piezas se
+oculta mientras esté vacía, así que en una instalación nueva el pie de la portada
+se reduce al institucional.
+
+| Ajuste | Qué hace |
+|---|---|
+| Logotipo del pie de la portada | Logotipo sobre un panel blanco. Vacío significa que no hay bloque de marca. |
+| Facebook, Instagram, LinkedIn, YouTube | Dirección de cada perfil. La columna entera desaparece si no hay ninguno. |
+| URL de la política de privacidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
+| URL de la declaración de accesibilidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
+| URL de la página de contacto | Enlazada desde la fila legal. Vacía hace que el enlace escriba a la dirección de correo de contacto. |
+
+La columna *Plataforma* reutiliza las cuatro URL de navegación de la cabecera,
+así que cada área se configura una sola vez, y añade un enlace de acceso solo
+para quien no ha iniciado sesión.
+
 ### Navegación
 
 El destino de cada uno de los cuatro elementos de plataforma de la cabecera. Un
@@ -152,6 +184,25 @@ ajustes se borran con el plugin.
   extiende `theme_boost\output\core_renderer`, no `\core_renderer`, para que los
   cinco métodos que sobrescribe Boost sigan funcionando. Añade el botón «Crear
   cuenta» mediante `navbar_plugin_output()`.
+- **El pie institucional lo pinta un método del renderer.**
+  `core_renderer::standard_after_main_region_html()` llama al padre y añade el
+  pie, que Boost pinta debajo de `#page` en las disposiciones drawers, columns1 y
+  columns2: todas las páginas de navegación. La alternativa, sobrescribir
+  `theme_boost/footer.mustache`, obligaría a fusionar un parcial de Boost en cada
+  actualización. Las páginas incrustada, segura y de mantenimiento no pintan ese
+  hueco y se quedan a propósito sin pie; la disposición de acceso lo incluye ella
+  misma.
+- **El pie es una sección con nombre, no un elemento `footer`.** La disposición
+  drawers de Boost ya pinta un punto de referencia `contentinfo`, el pie
+  emergente, y un segundo sería un duplicado.
+- **Cuál de los dos pies se usa depende de la página, no de la sesión.**
+  `pagelayout === 'frontpage'` recibe el completo; todo lo demás, incluidas las
+  pantallas de acceso, recibe el compacto. Los dos llevan el bloque de
+  financiación entero: el descargo es obligatorio en todas las páginas, así que el
+  compacto no lo acorta.
+- **Los dos textos del organismo financiador se quedan en inglés en todos los
+  ficheros de idioma.** La agencia solo publica la redacción inglesa y traducirla
+  no le corresponde al tema. El resto del pie sigue el idioma de quien lee.
 - **Un `!important` en `scss/manaselab/_navbar.scss`.** La marca de Boost lleva la
   utilidad `d-none` por debajo de 768 px, cuyo `display: none` es `!important`,
   así que mostrar el logotipo en pantalla estrecha no se puede hacer sin él. Va

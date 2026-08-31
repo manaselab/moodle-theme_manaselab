@@ -17,6 +17,7 @@
 namespace theme_manaselab;
 
 use coding_exception;
+use core\output\theme_config;
 use core\url;
 
 /**
@@ -33,6 +34,27 @@ class manaselab {
     /** @var string[] Navigation items the theme adds to the primary navigation, in display order. */
     public const NAVIGATION_ITEMS = ['community', 'calls', 'training', 'booking'];
 
+    /** @var string Erasmus+ CBHE grant agreement number of the project, shown in the footer. */
+    public const EU_GRANT_NUMBER = '101236593';
+
+    /** @var string Setting and file area of the theme that hold the European Union emblem. */
+    public const EMBLEM_FILEAREA = 'euemblem';
+
+    /** @var string Setting and file area of the theme that hold the logo of the front page footer. */
+    public const FOOTER_LOGO_FILEAREA = 'footerlogo';
+
+    /** @var string[] File areas the theme serves through pluginfile.php. */
+    public const FILEAREAS = [self::EMBLEM_FILEAREA, self::FOOTER_LOGO_FILEAREA];
+
+    /** @var string Address the institutional footer offers when the setting is left alone. */
+    public const DEFAULT_CONTACT_EMAIL = 'elab@manas.edu.kg';
+
+    /** @var string[] Social networks the front page footer can link to, in display order. */
+    public const SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'youtube'];
+
+    /** @var string[] Legal pages the front page footer links to, in display order. */
+    public const LEGAL_LINKS = ['privacy', 'accessibility', 'contact'];
+
     /**
      * The configured target of one of the navigation items.
      *
@@ -48,5 +70,119 @@ class manaselab {
         $value = trim((string) get_config(self::COMPONENT, "nav_{$item}_url"));
 
         return $value === '' ? null : new url($value);
+    }
+
+    /**
+     * The address of the European Union emblem uploaded to the settings of the theme.
+     *
+     * The setting and the file area share the name, which is why it is passed twice.
+     *
+     * @param  theme_config $theme The theme in use, which is this theme or a child of it.
+     * @return string|null         The address of the file, or null when none is uploaded.
+     */
+    public static function get_eu_emblem_url(theme_config $theme): ?string {
+        return $theme->setting_file_url(self::EMBLEM_FILEAREA, self::EMBLEM_FILEAREA);
+    }
+
+    /**
+     * The address of the logo uploaded for the front page footer.
+     *
+     * @param  theme_config $theme The theme in use, which is this theme or a child of it.
+     * @return string|null         The address of the file, or null when none is uploaded.
+     */
+    public static function get_footer_logo_url(theme_config $theme): ?string {
+        return $theme->setting_file_url(self::FOOTER_LOGO_FILEAREA, self::FOOTER_LOGO_FILEAREA);
+    }
+
+    /**
+     * The social networks of the project that have an address configured.
+     *
+     * @return array[] One entry per configured network, with its label and its address.
+     */
+    public static function get_social_links(): array {
+        $links = [];
+        foreach (self::SOCIAL_NETWORKS as $network) {
+            $value = trim((string) get_config(self::COMPONENT, "social_{$network}_url"));
+            if ($value === '') {
+                continue;
+            }
+            $links[] = [
+                'label' => get_string("social_{$network}", self::COMPONENT),
+                'url' => (new url($value))->out(false),
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
+     * The areas of the platform the front page footer links to.
+     *
+     * The addresses are the ones of the header, so an area is configured once. Signing
+     * in closes the list, since a member has no use for a link to the sign-in form.
+     *
+     * @return array[] One entry per configured area, with its label and its address.
+     */
+    public static function get_platform_links(): array {
+        $links = [];
+        foreach (self::NAVIGATION_ITEMS as $item) {
+            $target = self::get_navigation_url($item);
+            if ($target === null) {
+                continue;
+            }
+            $links[] = [
+                'label' => get_string("nav_{$item}", self::COMPONENT),
+                'url' => $target->out(false),
+            ];
+        }
+
+        if (!isloggedin() || isguestuser()) {
+            $links[] = [
+                'label' => get_string('login'),
+                'url' => (new url('/login/index.php'))->out(false),
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
+     * The legal pages the front page footer links to.
+     *
+     * Contact falls back to the address of the institutional footer, so a site with no
+     * contact page still offers a way to write.
+     *
+     * @return array[] One entry per configured page, with its label and its address.
+     */
+    public static function get_legal_links(): array {
+        $links = [];
+        foreach (self::LEGAL_LINKS as $page) {
+            $value = trim((string) get_config(self::COMPONENT, "{$page}_url"));
+            if ($value === '') {
+                if ($page !== 'contact' || self::get_contact_email() === '') {
+                    continue;
+                }
+                $value = 'mailto:' . self::get_contact_email();
+            } else {
+                $value = (new url($value))->out(false);
+            }
+            $links[] = [
+                'label' => get_string("footer_{$page}", self::COMPONENT),
+                'url' => $value,
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
+     * The address the institutional footer offers to write to.
+     *
+     * @return string The configured address, or the empty string when it has been cleared.
+     */
+    public static function get_contact_email(): string {
+        $value = get_config(self::COMPONENT, 'contact_email');
+
+        return $value === false ? self::DEFAULT_CONTACT_EMAIL : trim((string) $value);
     }
 }

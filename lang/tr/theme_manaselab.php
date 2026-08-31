@@ -17,6 +17,11 @@
 /**
  * Strings for the Manas E-Lab theme.
  *
+ * Draft translation, pending validation by a native reviewer.
+ *
+ * footer_funding and footer_disclaimer stay in English on purpose: the wording
+ * of the funding body is only published in English.
+ *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,9 +29,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-
+$string['accessibility_url'] = 'Erişilebilirlik beyanı URL adresi';
+$string['accessibility_url_desc'] = 'Sitenin erişilebilirlik beyanı sayfası; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
 $string['choosereadme'] = 'Manas E-Lab, Manas E-Lab girişimcilik merkezi için hazırlanmış bir Boost alt temasıdır. Platformun görsel sistemini uygular ve kendi ana sayfa, giriş ve kontrol paneli düzenlerini ekler.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['contact_email'] = 'İletişim e-posta adresi';
+$string['contact_email_desc'] = 'Kurumsal alt bilginin yazmaya davet ettiği adres. Alt bilgideki iletişim satırını kaldırmak için boş bırakın.';
+$string['contact_url'] = 'İletişim sayfası URL adresi';
+$string['contact_url_desc'] = 'Ana sayfanın alt bilgisinden bağlantı verilen iletişim sayfası. Boş bırakırsanız bağlantı iletişim e-posta adresine yazar.';
+$string['euemblem'] = 'Avrupa Birliği amblemi';
+$string['euemblem_desc'] = 'Her sayfanın alt bilgisinde gösterilen amblem. Konsorsiyumun sağladığı negatif (beyaz metinli) dosyayı yükleyin: alt bilgi yüzeyi koyudur ve amblemin rengi hiçbir zaman değiştirilmez, kırpılmaz veya filtrelenmez. Dosya yüklenene kadar alt bilgi, hibe numarasını ve sorumluluk reddini yalnızca metin olarak gösterir.';
+$string['footer_accessibility'] = 'Erişilebilirlik beyanı';
+$string['footer_contact'] = 'İletişim';
+$string['footer_disclaimer'] = 'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.';
+$string['footer_emblem_alt'] = 'Avrupa Birliği tarafından ortak finanse edilmektedir';
+$string['footer_follow'] = 'Projeyi takip edin';
+$string['footer_funding'] = 'This project has received funding from the European Education and Culture Executive Agency Erasmus+ Programme under Grant Agreement no {$a}.';
+$string['footer_grant'] = 'Hibe Sözleşmesi Numarası {$a}, MANAS E-LAB';
+$string['footer_heading'] = 'Finansman ve kurumsal bilgiler';
+$string['footer_legal'] = 'Manas E-Lab · Erasmus+ CBHE · Kırgızistan-Türkiye Manas Üniversitesi · Moodle ile çalışır';
+$string['footer_legal_label'] = 'Yasal bilgiler';
+$string['footer_platform'] = 'Platform';
+$string['footer_privacy'] = 'Gizlilik';
+$string['footer_tagline'] = 'Kırgızistan-Türkiye Manas Üniversitesi\'nde girişimcilik, inovasyon ve sürdürülebilirlik.';
+$string['footerlogo'] = 'Ana sayfa alt bilgi logosu';
+$string['footerlogo_desc'] = 'Ana sayfanın alt bilgisinde beyaz bir panel üzerinde gösterilen logo. Boş bırakırsanız alt bilgide marka görünmez.';
+$string['footersettings'] = 'Kurumsal alt bilgi';
+$string['frontpagefootersettings'] = 'Ana sayfa alt bilgisi';
 $string['nav_booking'] = 'Alan rezervasyonları';
 $string['nav_booking_url'] = 'Alan rezervasyonları URL adresi';
 $string['nav_booking_url_desc'] = 'Üst menüdeki Alan rezervasyonları öğesinin hedefi; genellikle Manas Makers Lab rezervasyon etkinliği. Öğeyi gizlemek için boş bırakın.';
@@ -42,6 +71,13 @@ $string['nav_training_url_desc'] = 'Üst menüdeki Eğitim öğesinin hedefi. Ö
 $string['navigationsettings'] = 'Gezinme';
 $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'Manas E-Lab teması hiçbir kullanıcıya ait kişisel veri saklamaz.';
+$string['privacy_url'] = 'Gizlilik politikası URL adresi';
+$string['privacy_url_desc'] = 'Sitenin gizlilik politikası sayfası; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
+$string['social_facebook'] = 'Facebook';
+$string['social_instagram'] = 'Instagram';
+$string['social_linkedin'] = 'LinkedIn';
+$string['social_url_desc'] = 'Projenin {$a} profilinin adresi; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
+$string['social_youtube'] = 'YouTube';
 $string['state_call_archived'] = 'Arşivlendi';
 $string['state_call_closed'] = 'Kapandı';
 $string['state_call_draft'] = 'Taslak';

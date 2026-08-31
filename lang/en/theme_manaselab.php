@@ -24,8 +24,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['accessibility_url'] = 'Accessibility statement URL';
+$string['accessibility_url_desc'] = 'Page with the accessibility statement of the site, linked from the front page footer. Leave empty to hide the link.';
 $string['choosereadme'] = 'Manas E-Lab is a child theme of Boost for the Manas E-Lab entrepreneurship hub. It applies the platform visual system and adds its own front page, sign-in and dashboard layouts.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['contact_email'] = 'Contact email address';
+$string['contact_email_desc'] = 'Address the institutional footer invites the reader to write to. Leave it empty to drop the contact line from the footer.';
+$string['contact_url'] = 'Contact page URL';
+$string['contact_url_desc'] = 'Contact page linked from the front page footer. Leave it empty and the link writes to the contact email address instead.';
+$string['euemblem'] = 'European Union emblem';
+$string['euemblem_desc'] = 'Emblem shown in the footer of every page. Upload the negative (white text) file supplied by the consortium: the footer surface is dark, and the emblem is never recoloured, cropped or filtered. Until a file is uploaded the footer shows the grant number and the disclaimer as text only.';
+$string['footer_accessibility'] = 'Accessibility statement';
+$string['footer_contact'] = 'Contact';
+$string['footer_disclaimer'] = 'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.';
+$string['footer_emblem_alt'] = 'Co-funded by the European Union';
+$string['footer_follow'] = 'Follow the project';
+$string['footer_funding'] = 'This project has received funding from the European Education and Culture Executive Agency Erasmus+ Programme under Grant Agreement no {$a}.';
+$string['footer_grant'] = 'Grant Agreement Number {$a}, MANAS E-LAB';
+$string['footer_heading'] = 'Funding and institutional information';
+$string['footer_legal'] = 'Manas E-Lab · Erasmus+ CBHE · Kyrgyz-Turkish Manas University · Powered by Moodle';
+$string['footer_legal_label'] = 'Legal information';
+$string['footer_platform'] = 'Platform';
+$string['footer_privacy'] = 'Privacy';
+$string['footer_tagline'] = 'Entrepreneurship, innovation and sustainability at Kyrgyz-Turkish Manas University.';
+$string['footerlogo'] = 'Front page footer logo';
+$string['footerlogo_desc'] = 'Logo shown in the footer of the front page, on a white panel. Leave it empty and the footer shows no brand.';
+$string['footersettings'] = 'Institutional footer';
+$string['frontpagefootersettings'] = 'Front page footer';
 $string['nav_booking'] = 'Space bookings';
 $string['nav_booking_url'] = 'Space bookings URL';
 $string['nav_booking_url_desc'] = 'Target of the Space bookings item of the header, normally the booking activity of the Manas Makers Lab. Leave empty to hide the item.';
@@ -41,6 +66,13 @@ $string['nav_training_url_desc'] = 'Target of the Training item of the header. L
 $string['navigationsettings'] = 'Navigation';
 $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'The Manas E-Lab theme does not store any personal data about any user.';
+$string['privacy_url'] = 'Privacy policy URL';
+$string['privacy_url_desc'] = 'Page with the privacy policy of the site, linked from the front page footer. Leave empty to hide the link.';
+$string['social_facebook'] = 'Facebook';
+$string['social_instagram'] = 'Instagram';
+$string['social_linkedin'] = 'LinkedIn';
+$string['social_url_desc'] = 'Address of the {$a} profile of the project, linked from the front page footer. Leave empty to hide the link.';
+$string['social_youtube'] = 'YouTube';
 $string['state_call_archived'] = 'Archived';
 $string['state_call_closed'] = 'Closed';
 $string['state_call_draft'] = 'Draft';

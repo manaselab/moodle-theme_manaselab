@@ -17,6 +17,9 @@
 /**
  * Strings for the Manas E-Lab theme.
  *
+ * footer_funding and footer_disclaimer stay in English on purpose: the wording
+ * of the funding body is only published in English.
+ *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,8 +27,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['accessibility_url'] = 'URL de la declaración de accesibilidad';
+$string['accessibility_url_desc'] = 'Página con la declaración de accesibilidad del sitio, enlazada desde el pie de la portada. Déjala vacía para ocultar el enlace.';
 $string['choosereadme'] = 'Manas E-Lab es un tema hijo de Boost para el hub de emprendimiento Manas E-Lab. Aplica el sistema visual de la plataforma y añade sus propias disposiciones de portada, acceso y escritorio.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['contact_email'] = 'Dirección de correo de contacto';
+$string['contact_email_desc'] = 'Dirección a la que el pie institucional invita a escribir. Déjala vacía para quitar la línea de contacto del pie.';
+$string['contact_url'] = 'URL de la página de contacto';
+$string['contact_url_desc'] = 'Página de contacto enlazada desde el pie de la portada. Si la dejas vacía, el enlace escribe a la dirección de correo de contacto.';
+$string['euemblem'] = 'Emblema de la Unión Europea';
+$string['euemblem_desc'] = 'Emblema que se muestra en el pie de todas las páginas. Sube el archivo en negativo (texto en blanco) que facilita el consorcio: la superficie del pie es oscura y el emblema no se recolorea, ni se recorta, ni se filtra nunca. Mientras no haya archivo, el pie muestra el número de subvención y el descargo solo como texto.';
+$string['footer_accessibility'] = 'Declaración de accesibilidad';
+$string['footer_contact'] = 'Contacto';
+$string['footer_disclaimer'] = 'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.';
+$string['footer_emblem_alt'] = 'Cofinanciado por la Unión Europea';
+$string['footer_follow'] = 'Sigue el proyecto';
+$string['footer_funding'] = 'This project has received funding from the European Education and Culture Executive Agency Erasmus+ Programme under Grant Agreement no {$a}.';
+$string['footer_grant'] = 'Número de acuerdo de subvención {$a}, MANAS E-LAB';
+$string['footer_heading'] = 'Financiación e información institucional';
+$string['footer_legal'] = 'Manas E-Lab · Erasmus+ CBHE · Universidad Kirguís-Turca Manas · Funciona con Moodle';
+$string['footer_legal_label'] = 'Información legal';
+$string['footer_platform'] = 'Plataforma';
+$string['footer_privacy'] = 'Privacidad';
+$string['footer_tagline'] = 'Emprendimiento, innovación y sostenibilidad en la Universidad Kirguís-Turca Manas.';
+$string['footerlogo'] = 'Logotipo del pie de la portada';
+$string['footerlogo_desc'] = 'Logotipo que se muestra en el pie de la portada, sobre un panel blanco. Si lo dejas vacío, el pie no muestra marca.';
+$string['footersettings'] = 'Pie institucional';
+$string['frontpagefootersettings'] = 'Pie de portada';
 $string['nav_booking'] = 'Reserva de espacios';
 $string['nav_booking_url'] = 'URL de reserva de espacios';
 $string['nav_booking_url_desc'] = 'Destino del elemento «Reserva de espacios» de la cabecera, normalmente la actividad de reservas del Manas Makers Lab. Déjalo vacío para ocultar el elemento.';
@@ -41,6 +69,13 @@ $string['nav_training_url_desc'] = 'Destino del elemento «Formación» de la ca
 $string['navigationsettings'] = 'Navegación';
 $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'El tema Manas E-Lab no almacena ningún dato personal de ningún usuario.';
+$string['privacy_url'] = 'URL de la política de privacidad';
+$string['privacy_url_desc'] = 'Página con la política de privacidad del sitio, enlazada desde el pie de la portada. Déjala vacía para ocultar el enlace.';
+$string['social_facebook'] = 'Facebook';
+$string['social_instagram'] = 'Instagram';
+$string['social_linkedin'] = 'LinkedIn';
+$string['social_url_desc'] = 'Dirección del perfil de {$a} del proyecto, enlazada desde el pie de la portada. Déjala vacía para ocultar el enlace.';
+$string['social_youtube'] = 'YouTube';
 $string['state_call_archived'] = 'Archivada';
 $string['state_call_closed'] = 'Cerrada';
 $string['state_call_draft'] = 'Borrador';

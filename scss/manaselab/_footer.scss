@@ -1,0 +1,239 @@
+// Institutional footer of the Manas E-Lab theme.
+//
+// The band is printed by the theme renderer after the main region, so it lands
+// below #page in every Boost layout that prints output.standard_after_main_region_html
+// (drawers, columns1 and columns2). The Boost footer popover is a fixed button
+// that keeps working untouched; the only concession to it is the bottom padding.
+//
+// The EU emblem the project publishes is the negative version, so the surface is
+// always dark. The emblem itself is never recoloured, filtered or cropped.
+
+.manaselab-footer {
+    background-color: var(--manaselab-surface-institutional);
+    color: var(--manaselab-text-on-dark);
+    // 80px at the bottom clears the Boost popover button, fixed at 2rem.
+    padding-block: var(--manaselab-space-10) var(--manaselab-space-12);
+}
+
+.manaselab-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-7);
+    width: 100%;
+    max-width: var(--manaselab-container-max);
+    margin-inline: auto;
+    padding-inline: var(--manaselab-space-5);
+}
+
+// The side margin of the visual system: 16px, 24px from 600px, 40px from 1024px.
+@include media-breakpoint-up(sm) {
+    .manaselab-footer__inner {
+        padding-inline: var(--manaselab-space-7);
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .manaselab-footer__inner {
+        padding-inline: var(--manaselab-space-9);
+    }
+}
+
+// Brand and link columns. Only the front page carries them.
+.manaselab-footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-7);
+}
+
+.manaselab-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-4);
+    max-width: 36ch;
+}
+
+// The logo sits on a white chip: it is a colour mark on an institutional blue ground.
+.manaselab-footer__logo {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: var(--manaselab-space-4) var(--manaselab-space-5);
+    background-color: var(--manaselab-neutral-0);
+    border-radius: var(--manaselab-radius-md);
+}
+
+.manaselab-footer__logo img {
+    width: auto;
+    height: 64px;
+    max-width: 100%;
+}
+
+.manaselab-footer__tagline {
+    margin: 0;
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-text-on-dark-muted);
+}
+
+.manaselab-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-5);
+}
+
+.manaselab-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-2);
+}
+
+.manaselab-footer__coltitle {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-bold);
+    letter-spacing: var(--manaselab-ls-caps);
+    text-transform: uppercase;
+    color: var(--manaselab-blue-200);
+}
+
+.manaselab-footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--manaselab-target-min);
+    font-size: var(--manaselab-fs-300);
+    text-decoration: none;
+}
+
+.manaselab-footer__col a:hover {
+    text-decoration: underline;
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-footer__top {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: var(--manaselab-space-11);
+    }
+
+    .manaselab-footer__links {
+        flex-direction: row;
+        gap: var(--manaselab-space-11);
+    }
+}
+
+.manaselab-footer__eu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-5);
+}
+
+// The funding block is separated from the brand only when there is a brand above it.
+.manaselab-footer--full .manaselab-footer__eu {
+    padding-top: var(--manaselab-space-7);
+    border-top: 1px solid var(--manaselab-border-on-dark);
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-footer__eu {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--manaselab-space-8);
+    }
+}
+
+// Never below 100px wide, which is the floor of the EU visual identity manual.
+.manaselab-footer__emblem {
+    flex: none;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+}
+
+.manaselab-footer__statement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-3);
+    min-width: 0;
+}
+
+.manaselab-footer__grant {
+    margin: 0;
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-bold);
+    color: var(--manaselab-text-on-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+// 14px, never the 10px grey of a small print: it is a funding requirement.
+.manaselab-footer__note {
+    max-width: 76ch;
+    margin: 0;
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-text-on-dark-muted);
+}
+
+.manaselab-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--manaselab-space-2) var(--manaselab-space-3);
+    margin: 0;
+    padding-top: var(--manaselab-space-5);
+    border-top: 1px solid var(--manaselab-border-on-dark);
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-text-on-dark-muted);
+}
+
+// Links on a dark surface: white with an underline, and the white focus ring,
+// because the action blue does not reach 3:1 against blue-900.
+.manaselab-footer a {
+    color: var(--manaselab-text-on-dark);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.manaselab-footer a:hover {
+    color: var(--manaselab-blue-200);
+}
+
+.manaselab-footer a:focus-visible {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color-on-dark);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
+.manaselab-footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--manaselab-target-min);
+}
+
+.manaselab-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--manaselab-space-3) var(--manaselab-space-7);
+    padding-top: var(--manaselab-space-5);
+    border-top: 1px solid var(--manaselab-border-on-dark);
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-text-on-dark-muted);
+}
+
+.manaselab-footer__legal nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3) var(--manaselab-space-5);
+}
+
+.manaselab-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--manaselab-target-min);
+    font-size: var(--manaselab-fs-200);
+    text-decoration: none;
+}
+
+.manaselab-footer__legal a:hover {
+    text-decoration: underline;
+}

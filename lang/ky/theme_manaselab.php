@@ -17,6 +17,11 @@
 /**
  * Strings for the Manas E-Lab theme.
  *
+ * Draft translation, pending validation by a native reviewer.
+ *
+ * footer_funding and footer_disclaimer stay in English on purpose: the wording
+ * of the funding body is only published in English.
+ *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,9 +29,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-
+$string['accessibility_url'] = 'Жеткиликтүүлүк жөнүндө билдирүүнүн URL дареги';
+$string['accessibility_url_desc'] = 'Сайттын жеткиликтүүлүгү жөнүндө билдирүү барагы; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
 $string['choosereadme'] = 'Manas E-Lab — Manas E-Lab ишкердик борбору үчүн Boost темасынын туунду темасы. Ал платформанын визуалдык системасын колдонот жана өзүнүн башкы баракча, кирүү жана жеке кабинет калыптарын кошот.';
 $string['configtitle'] = 'Manas E-Lab';
+$string['contact_email'] = 'Байланыш үчүн электрондук почта дареги';
+$string['contact_email_desc'] = 'Институционалдык футер жазууну сунуштаган дарек. Футерден байланыш сабын алып салуу үчүн бош калтырыңыз.';
+$string['contact_url'] = 'Байланыш барагынын URL дареги';
+$string['contact_url_desc'] = 'Башкы беттин футеринен шилтеме берилген байланыш барагы. Бош калтырсаңыз, шилтеме байланыш электрондук почтасына жазат.';
+$string['euemblem'] = 'Европа Биримдигинин эмблемасы';
+$string['euemblem_desc'] = 'Ар бир беттин футеринде көрсөтүлүүчү эмблема. Консорциум берген негатив (ак тексттүү) файлды жүктөңүз: футердин фону караңгы, эмблеманын түсү эч качан өзгөртүлбөйт, кыркылбайт жана чыпкаланбайт. Файл жүктөлмөйүнчө футерде грант номери менен эскертүү текст түрүндө гана көрсөтүлөт.';
+$string['footer_accessibility'] = 'Жеткиликтүүлүк жөнүндө билдирүү';
+$string['footer_contact'] = 'Байланыш';
+$string['footer_disclaimer'] = 'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.';
+$string['footer_emblem_alt'] = 'Европа Биримдиги тарабынан кошо каржыланат';
+$string['footer_follow'] = 'Долбоорду ээрчиңиз';
+$string['footer_funding'] = 'This project has received funding from the European Education and Culture Executive Agency Erasmus+ Programme under Grant Agreement no {$a}.';
+$string['footer_grant'] = 'Грант келишиминин номери {$a}, MANAS E-LAB';
+$string['footer_heading'] = 'Каржылоо жана институционалдык маалымат';
+$string['footer_legal'] = 'Manas E-Lab · Erasmus+ CBHE · Кыргыз-Түрк «Манас» университети · Moodle менен иштейт';
+$string['footer_legal_label'] = 'Укуктук маалымат';
+$string['footer_platform'] = 'Платформа';
+$string['footer_privacy'] = 'Купуялык';
+$string['footer_tagline'] = 'Кыргыз-Түрк «Манас» университетинде ишкердик, инновация жана туруктуу өнүгүү.';
+$string['footerlogo'] = 'Башкы беттин футериндеги логотип';
+$string['footerlogo_desc'] = 'Башкы беттин футеринде ак панелдин үстүндө көрсөтүлүүчү логотип. Бош калтырсаңыз, футерде логотип чыкпайт.';
+$string['footersettings'] = 'Институционалдык футер';
+$string['frontpagefootersettings'] = 'Башкы беттин футери';
 $string['nav_booking'] = 'Жайларды брондоо';
 $string['nav_booking_url'] = 'Жайларды брондоо URL дареги';
 $string['nav_booking_url_desc'] = 'Баш баракчадагы «Жайларды брондоо» пунктунун дареги, адатта Manas Makers Lab брондоо элементи. Пунктту жашыруу үчүн бош калтырыңыз.';
@@ -42,6 +71,13 @@ $string['nav_training_url_desc'] = 'Баш баракчадагы «Окутуу
 $string['navigationsettings'] = 'Навигация';
 $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'Manas E-Lab темасы эч бир колдонуучунун жеке маалыматын сактабайт.';
+$string['privacy_url'] = 'Купуялык саясатынын URL дареги';
+$string['privacy_url_desc'] = 'Сайттын купуялык саясаты барагы; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
+$string['social_facebook'] = 'Facebook';
+$string['social_instagram'] = 'Instagram';
+$string['social_linkedin'] = 'LinkedIn';
+$string['social_url_desc'] = 'Долбоордун {$a} тармагындагы профилинин дареги; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
+$string['social_youtube'] = 'YouTube';
 $string['state_call_archived'] = 'Архивделген';
 $string['state_call_closed'] = 'Жабык';
 $string['state_call_draft'] = 'Каралама';

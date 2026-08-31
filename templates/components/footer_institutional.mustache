@@ -1,0 +1,159 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/footer_institutional
+
+    Institutional footer: emblem, grant number, funding statement and disclaimer.
+
+    The front page carries the full variant, which adds the brand, the link columns
+    and the legal line; every other page carries the compact one. The funding block
+    is the same in both: the disclaimer is required on every page.
+
+    It is a labelled section and not a footer element on purpose: the Boost
+    drawers layout already prints one contentinfo landmark, the footer popover.
+
+    Context variables required for this template:
+    * variant - compact or full, used as the modifier of the block class.
+    * isfull - Whether the extra parts of the front page footer are rendered.
+    * heading - Accessible name of the section, already translated.
+    * hasemblem - Whether an emblem has been uploaded in the theme settings.
+    * emblemurl - Address of the uploaded emblem.
+    * emblemalt - Text alternative of the emblem, already translated.
+    * grant - Grant number line, already translated.
+    * funding - Funding statement, already translated.
+    * disclaimer - Disclaimer of the funding body, already translated.
+    * hascontact - Whether the compact footer shows a contact line.
+    * contactlabel - Label of the contact line, already translated.
+    * contactemail - Address the reader writes to.
+    * haslogo - Whether a footer logo has been uploaded.
+    * logourl - Address of the uploaded logo.
+    * logoalt - Text alternative of the logo.
+    * hastagline - Whether the brand carries a tagline.
+    * tagline - One line on what the platform is, already translated.
+    * hassocial - Whether any social network has an address configured.
+    * sociallabel - Heading of the social column, already translated.
+    * sociallinks - List of label and url of each social network.
+    * hasplatform - Whether any area of the platform has an address configured.
+    * platformlabel - Heading of the platform column, already translated.
+    * platformlinks - List of label and url of each area of the platform.
+    * haslegal - Whether the legal row is rendered.
+    * legal - Legal line, already translated.
+    * legallabel - Accessible name of the legal links, already translated.
+    * legallinks - List of label and url of each legal page.
+
+    Example context (json):
+    {
+        "variant": "full",
+        "isfull": true,
+        "heading": "Funding and institutional information",
+        "hasemblem": true,
+        "emblemurl": "https://example.org/emblem.png",
+        "emblemalt": "Co-funded by the European Union",
+        "grant": "Grant Agreement Number 101236593, MANAS E-LAB",
+        "funding": "This project has received funding from the European Education and Culture Executive Agency Erasmus+ Programme under Grant Agreement no 101236593.",
+        "disclaimer": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.",
+        "hascontact": false,
+        "contactlabel": "Contact",
+        "contactemail": "elab@manas.edu.kg",
+        "haslogo": true,
+        "logourl": "https://example.org/logo.png",
+        "logoalt": "Manas E-Lab",
+        "hastagline": true,
+        "tagline": "Entrepreneurship, innovation and sustainability at Kyrgyz-Turkish Manas University.",
+        "hassocial": true,
+        "sociallabel": "Follow the project",
+        "sociallinks": [
+            {"label": "Facebook", "url": "https://example.org/facebook"},
+            {"label": "Instagram", "url": "https://example.org/instagram"}
+        ],
+        "hasplatform": true,
+        "platformlabel": "Platform",
+        "platformlinks": [
+            {"label": "Calls", "url": "https://example.org/calls"},
+            {"label": "Log in", "url": "https://example.org/login"}
+        ],
+        "haslegal": true,
+        "legal": "Manas E-Lab · Erasmus+ CBHE · Kyrgyz-Turkish Manas University · Powered by Moodle",
+        "legallabel": "Legal information",
+        "legallinks": [
+            {"label": "Privacy", "url": "https://example.org/privacy"}
+        ]
+    }
+}}
+<section class="manaselab-footer manaselab-footer--{{variant}}" aria-labelledby="{{uniqid}}-manaselab-footer-heading">
+    <div class="manaselab-footer__inner">
+        <h2 class="visually-hidden" id="{{uniqid}}-manaselab-footer-heading">{{heading}}</h2>
+        {{#isfull}}
+            <div class="manaselab-footer__top">
+                <div class="manaselab-footer__brand">
+                    {{#haslogo}}
+                        <span class="manaselab-footer__logo">
+                            <img src="{{logourl}}" alt="{{logoalt}}">
+                        </span>
+                    {{/haslogo}}
+                    {{#hastagline}}<p class="manaselab-footer__tagline">{{tagline}}</p>{{/hastagline}}
+                </div>
+                <div class="manaselab-footer__links">
+                    {{#hassocial}}
+                        <nav class="manaselab-footer__col" aria-label="{{sociallabel}}">
+                            <p class="manaselab-footer__coltitle">{{sociallabel}}</p>
+                            {{#sociallinks}}
+                                <a href="{{url}}">{{label}}</a>
+                            {{/sociallinks}}
+                        </nav>
+                    {{/hassocial}}
+                    {{#hasplatform}}
+                        <nav class="manaselab-footer__col" aria-label="{{platformlabel}}">
+                            <p class="manaselab-footer__coltitle">{{platformlabel}}</p>
+                            {{#platformlinks}}
+                                <a href="{{url}}">{{label}}</a>
+                            {{/platformlinks}}
+                        </nav>
+                    {{/hasplatform}}
+                </div>
+            </div>
+        {{/isfull}}
+        <div class="manaselab-footer__eu">
+            {{#hasemblem}}
+                <img class="manaselab-footer__emblem" src="{{emblemurl}}" alt="{{emblemalt}}">
+            {{/hasemblem}}
+            <div class="manaselab-footer__statement">
+                <p class="manaselab-footer__grant">{{grant}}</p>
+                <p class="manaselab-footer__note">{{funding}}</p>
+                <p class="manaselab-footer__note">{{disclaimer}}</p>
+            </div>
+        </div>
+        {{#hascontact}}
+            <p class="manaselab-footer__contact">
+                <span>{{contactlabel}}</span>
+                <a href="mailto:{{contactemail}}">{{contactemail}}</a>
+            </p>
+        {{/hascontact}}
+        {{#haslegal}}
+            <div class="manaselab-footer__legal">
+                <span>{{legal}}</span>
+                {{#legallinks.0}}
+                    <nav aria-label="{{legallabel}}">
+                        {{#legallinks}}
+                            <a href="{{url}}">{{label}}</a>
+                        {{/legallinks}}
+                    </nav>
+                {{/legallinks.0}}
+            </div>
+        {{/haslegal}}
+    </div>
+</section>

@@ -23,6 +23,7 @@
  */
 
 use core\output\theme_config;
+use theme_manaselab\manaselab;
 
 /**
  * Returns the main SCSS content: theme tokens, the Boost default preset and theme components.
@@ -35,4 +36,29 @@ function theme_manaselab_get_main_scss_content(theme_config $theme): string {
     return file_get_contents($CFG->dirroot . '/theme/manaselab/scss/pre.scss')
         . file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss')
         . file_get_contents($CFG->dirroot . '/theme/manaselab/scss/post.scss');
+}
+
+/**
+ * Serves the files uploaded to the settings of the theme.
+ *
+ * @param  stdClass $course        The course the file belongs to.
+ * @param  stdClass $cm            The course module the file belongs to.
+ * @param  context  $context       The context of the file.
+ * @param  string   $filearea      The file area, one of the two image settings of the theme.
+ * @param  array    $args          The remaining path of the file, revision first.
+ * @param  bool     $forcedownload Whether the file is sent as a download.
+ * @param  array    $options       Options for sending the file.
+ * @return bool                    False when the file cannot be served.
+ */
+function theme_manaselab_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, manaselab::FILEAREAS, true)) {
+        send_file_not_found();
+    }
+
+    // Theme files are cacheable by browsers and proxies unless told otherwise.
+    if (!array_key_exists('cacheability', $options)) {
+        $options['cacheability'] = 'public';
+    }
+
+    return theme_config::load('manaselab')->setting_file_serve($filearea, $args, $forcedownload, $options);
 }

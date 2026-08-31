@@ -23,8 +23,8 @@ CSS only.
 ## ✨ What it does
 
 > **Release 0.1.0 is still being built.** The visual system, the typefaces, the
-> base components and the header are in place; the front page, sign-in and
-> dashboard layouts, the institutional footer and the booking restyle are not.
+> base components, the header and the institutional footer are in place; the
+> front page, sign-in and dashboard layouts and the booking restyle are not.
 > Everything listed below is the target; this note disappears when the list is
 > true.
 
@@ -99,6 +99,37 @@ not depend on an external network.
 
 **Site administration › Appearance › Custom theme settings › Manas E-Lab**
 
+### Institutional footer
+
+What every page of the site shows below the content.
+
+| Setting | What it does |
+|---|---|
+| European Union emblem | Image shown in the footer. Upload the negative (white text) file: the footer surface is dark. Until a file is uploaded the footer renders the text only. |
+| Contact email address | Address the footer invites the reader to write to. Empty removes the contact line, not the footer. |
+
+The grant number, the funding statement and the disclaimer are not settings:
+they are language strings, so they follow the language of the reader and cannot
+be edited into something the funding body did not approve.
+
+### Front page footer
+
+The front page carries a longer footer, which adds a brand, two columns of links
+and a legal row above the funding block. Every one of these is hidden while it is
+empty, so the front page footer degrades to the institutional one on a fresh
+install.
+
+| Setting | What it does |
+|---|---|
+| Front page footer logo | Logo shown on a white panel. Empty means no brand block. |
+| Facebook, Instagram, LinkedIn, YouTube | Address of each profile. The whole column disappears when none is set. |
+| Privacy policy URL | Linked from the legal row. Empty hides the link. |
+| Accessibility statement URL | Linked from the legal row. Empty hides the link. |
+| Contact page URL | Linked from the legal row. Empty falls back to writing to the contact email address. |
+
+The *Platform* column reuses the four navigation URLs of the header, so an area
+of the platform is configured once, and adds a sign-in link for visitors only.
+
 ### Navigation
 
 The target of each of the four platform items of the header. An item with an
@@ -148,6 +179,23 @@ the plugin.
   extends `theme_boost\output\core_renderer`, not `\core_renderer`, so the five
   methods Boost overrides keep working. It adds the Create account button through
   `navbar_plugin_output()`.
+- **The institutional footer is printed by a renderer method.**
+  `core_renderer::standard_after_main_region_html()` calls its parent and appends
+  the footer, which Boost prints below `#page` in the drawers, columns1 and
+  columns2 layouts — every navigation page. The alternative, overriding
+  `theme_boost/footer.mustache`, would mean merging a Boost partial on every
+  update. Embedded, secure and maintenance pages do not print that slot and are
+  deliberately left without a footer; the sign-in layout includes it itself.
+- **The footer is a labelled section, not a `footer` element.** The Boost drawers
+  layout already prints one `contentinfo` landmark, the footer popover, and a
+  second one is a landmark duplicate.
+- **Which of the two footers is used depends on the page, not on the session.**
+  `pagelayout === 'frontpage'` gets the full one; everything else, including the
+  sign-in screens, gets the compact one. Both carry the funding block whole: the
+  disclaimer is required on every page, so the compact footer does not shorten it.
+- **The two texts of the funding body stay in English in every language file.**
+  Only the English wording is published by the agency; translating it is not the
+  theme's call. The rest of the footer follows the language of the reader.
 - **One `!important` in `scss/manaselab/_navbar.scss`.** Boost's brand carries the
   `d-none` utility below 768px, whose `display: none` is `!important`, so showing
   the logo on a narrow screen cannot be done without it. Marked with a comment.

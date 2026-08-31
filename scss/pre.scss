@@ -68,6 +68,17 @@ $manaselab-alpha-hover: rgba($manaselab-blue-600, .08);
 $manaselab-alpha-press: rgba($manaselab-blue-600, .16);
 
 // ---------------------------------------------------------------------------
+// Dark surface. The institutional footer is the only one in the hito, and the
+// EU emblem the project publishes is the negative version, so it always sits
+// on a dark ground. Ratios are stated against blue-900.
+// ---------------------------------------------------------------------------
+
+$manaselab-surface-institutional: $manaselab-blue-900;
+$manaselab-text-on-dark: $manaselab-neutral-0;  // 14.14:1 - body text on blue-900.
+$manaselab-text-on-dark-muted: #c4d6df;         // 9.45:1 - long legal text on blue-900.
+$manaselab-border-on-dark: rgba(255, 255, 255, .22);
+
+// ---------------------------------------------------------------------------
 // European Union emblem. Outside the brand scale and never restyled.
 // #039 is #003399 and #fc0 is #ffcc00; the short form is what the linter wants.
 // ---------------------------------------------------------------------------
@@ -310,6 +321,11 @@ $navbar-height: 80px;
 
     --manaselab-alpha-hover: #{$manaselab-alpha-hover};
     --manaselab-alpha-press: #{$manaselab-alpha-press};
+
+    --manaselab-surface-institutional: #{$manaselab-surface-institutional};
+    --manaselab-text-on-dark: #{$manaselab-text-on-dark};
+    --manaselab-text-on-dark-muted: #{$manaselab-text-on-dark-muted};
+    --manaselab-border-on-dark: #{$manaselab-border-on-dark};
 
     --manaselab-eu-flag-blue: #{$manaselab-eu-flag-blue};
     --manaselab-eu-flag-yellow: #{$manaselab-eu-flag-yellow};

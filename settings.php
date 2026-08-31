@@ -32,6 +32,74 @@ if ($ADMIN->fulltree) {
         get_string('configtitle', 'theme_manaselab')
     );
 
+    // Institutional footer: what every page of the site shows below the content.
+    $page = new admin_settingpage('theme_manaselab_footer', get_string('footersettings', 'theme_manaselab'));
+
+    $setting = new admin_setting_configstoredfile(
+        'theme_manaselab/euemblem',
+        get_string('euemblem', 'theme_manaselab'),
+        get_string('euemblem_desc', 'theme_manaselab'),
+        manaselab::EMBLEM_FILEAREA,
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['web_image']]
+    );
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $page->add($setting);
+
+    $setting = new admin_setting_configtext(
+        'theme_manaselab/contact_email',
+        get_string('contact_email', 'theme_manaselab'),
+        get_string('contact_email_desc', 'theme_manaselab'),
+        manaselab::DEFAULT_CONTACT_EMAIL,
+        PARAM_EMAIL
+    );
+    $page->add($setting);
+
+    $settings->add($page);
+
+    // Front page footer: the extra parts the public front page adds to the
+    // institutional footer. Every one of them is hidden while it is empty.
+    $page = new admin_settingpage(
+        'theme_manaselab_frontpagefooter',
+        get_string('frontpagefootersettings', 'theme_manaselab')
+    );
+
+    $setting = new admin_setting_configstoredfile(
+        'theme_manaselab/footerlogo',
+        get_string('footerlogo', 'theme_manaselab'),
+        get_string('footerlogo_desc', 'theme_manaselab'),
+        manaselab::FOOTER_LOGO_FILEAREA,
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['web_image']]
+    );
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $page->add($setting);
+
+    foreach (manaselab::SOCIAL_NETWORKS as $network) {
+        $label = get_string('social_' . $network, 'theme_manaselab');
+        $setting = new admin_setting_configtext(
+            'theme_manaselab/social_' . $network . '_url',
+            $label,
+            get_string('social_url_desc', 'theme_manaselab', $label),
+            '',
+            PARAM_URL
+        );
+        $page->add($setting);
+    }
+
+    foreach (manaselab::LEGAL_LINKS as $legal) {
+        $setting = new admin_setting_configtext(
+            'theme_manaselab/' . $legal . '_url',
+            get_string($legal . '_url', 'theme_manaselab'),
+            get_string($legal . '_url_desc', 'theme_manaselab'),
+            '',
+            PARAM_URL
+        );
+        $page->add($setting);
+    }
+
+    $settings->add($page);
+
     // Navigation: the target of each item of the platform header. An item
     // without a URL is not shown, so the header can be built up bit by bit.
     $page = new admin_settingpage('theme_manaselab_navigation', get_string('navigationsettings', 'theme_manaselab'));

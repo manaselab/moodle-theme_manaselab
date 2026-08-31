@@ -22,10 +22,10 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 ## ✨ Què fa
 
 > **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
-> els components base i la capçalera ja hi són; les disposicions de portada,
-> accés i escriptori, el peu institucional i el reestilat de reserves, encara no.
-> Tot el que apareix a sota és l'objectiu; aquest avís desapareix quan la llista
-> sigui certa.
+> els components base, la capçalera i el peu institucional ja hi són; les
+> disposicions de portada, accés i escriptori i el reestilat de reserves, encara
+> no. Tot el que apareix a sota és l'objectiu; aquest avís desapareix quan la
+> llista sigui certa.
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
   declarats una sola vegada com a variables de Bootstrap i propietats
@@ -101,6 +101,38 @@ cobertura de glifs no depèn d'una xarxa externa.
 **Administració del lloc › Aparença › Configuració personalitzada del tema ›
 Manas E-Lab**
 
+### Peu institucional
+
+El que mostra el peu de totes les pàgines del lloc, sota el contingut.
+
+| Ajust | Què fa |
+|---|---|
+| Emblema de la Unió Europea | Imatge que es mostra al peu. Puja el fitxer en negatiu (text en blanc): la superfície del peu és fosca. Mentre no hi hagi fitxer, el peu es pinta només amb text. |
+| Adreça de correu de contacte | Adreça a la qual el peu convida a escriure. Buida treu la línia de contacte, no el peu. |
+
+El número de subvenció, la frase de finançament i el descàrrec no són ajustos:
+són cadenes d'idioma, de manera que segueixen l'idioma de qui llegeix i no es
+poden editar per dir alguna cosa que l'organisme finançador no ha aprovat.
+
+### Peu de portada
+
+La portada porta un peu més llarg, que afegeix marca, dues columnes d'enllaços i
+una fila legal per sobre del bloc de finançament. Cadascuna d'aquestes peces
+s'amaga mentre estigui buida, així que en una instal·lació nova el peu de la
+portada es redueix a l'institucional.
+
+| Ajust | Què fa |
+|---|---|
+| Logotip del peu de la portada | Logotip sobre un plafó blanc. Buit vol dir que no hi ha bloc de marca. |
+| Facebook, Instagram, LinkedIn, YouTube | Adreça de cada perfil. La columna sencera desapareix si no n'hi ha cap. |
+| URL de la política de privacitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
+| URL de la declaració d'accessibilitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
+| URL de la pàgina de contacte | Enllaçada des de la fila legal. Buida fa que l'enllaç escrigui a l'adreça de correu de contacte. |
+
+La columna *Plataforma* reutilitza les quatre URL de navegació de la capçalera,
+de manera que cada àrea es configura una sola vegada, i afegeix un enllaç d'accés
+només per a qui no ha iniciat sessió.
+
 ### Navegació
 
 La destinació de cadascun dels quatre elements de plataforma de la capçalera. Un
@@ -152,6 +184,25 @@ seus ajustos s'esborren amb el plugin.
   estén `theme_boost\output\core_renderer`, no `\core_renderer`, perquè els cinc
   mètodes que sobreescriu Boost continuïn funcionant. Hi afegeix el botó «Crea un
   compte» mitjançant `navbar_plugin_output()`.
+- **El peu institucional el pinta un mètode del renderer.**
+  `core_renderer::standard_after_main_region_html()` crida el pare i afegeix el
+  peu, que Boost pinta sota `#page` a les disposicions drawers, columns1 i
+  columns2: totes les pàgines de navegació. L'alternativa, sobreescriure
+  `theme_boost/footer.mustache`, obligaria a fusionar un parcial de Boost a cada
+  actualització. Les pàgines incrustada, segura i de manteniment no pinten aquest
+  forat i es queden expressament sense peu; la disposició d'accés l'inclou ella
+  mateixa.
+- **El peu és una secció amb nom, no un element `footer`.** La disposició drawers
+  de Boost ja pinta un punt de referència `contentinfo`, el peu emergent, i un
+  segon seria un duplicat.
+- **Quin dels dos peus s'utilitza depèn de la pàgina, no de la sessió.**
+  `pagelayout === 'frontpage'` rep el complet; tota la resta, incloses les
+  pantalles d'accés, rep el compacte. Tots dos porten el bloc de finançament
+  sencer: el descàrrec és obligatori a totes les pàgines, així que el compacte no
+  l'escurça.
+- **Els dos textos de l'organisme finançador es queden en anglès a tots els
+  fitxers d'idioma.** L'agència només publica la redacció anglesa i traduir-la no
+  correspon al tema. La resta del peu segueix l'idioma de qui llegeix.
 - **Un `!important` a `scss/manaselab/_navbar.scss`.** La marca de Boost porta la
   utilitat `d-none` per sota de 768 px, el `display: none` de la qual és
   `!important`, així que mostrar el logotip en pantalla estreta no es pot fer

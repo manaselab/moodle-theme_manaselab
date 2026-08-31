@@ -128,6 +128,34 @@ final class scss_test extends advanced_testcase {
     }
 
     /**
+     * The institutional footer and the tokens of its dark surface reach the compiled CSS.
+     */
+    public function test_scss_publishes_the_institutional_footer(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $selectors = [
+            '.manaselab-footer__inner',
+            '.manaselab-footer__emblem',
+            '.manaselab-footer__grant',
+            '.manaselab-footer__note',
+            '.manaselab-footer__contact',
+            '.manaselab-footer__brand',
+            '.manaselab-footer__coltitle',
+            '.manaselab-footer__legal',
+        ];
+        foreach ($selectors as $selector) {
+            $this->assertStringContainsString($selector, $css, "$selector is missing from the compiled CSS");
+        }
+
+        // White is 14.14:1 and the muted tone 9.45:1 against the institutional blue.
+        $this->assertStringContainsString('--manaselab-surface-institutional:#072f3e', $css);
+        $this->assertStringContainsString('--manaselab-text-on-dark:#fff', $css);
+        $this->assertStringContainsString('--manaselab-text-on-dark-muted:#c4d6df', $css);
+    }
+
+    /**
      * The eight subset faces are declared and point at the theme's own font files.
      */
     public function test_scss_declares_the_self_hosted_faces(): void {
