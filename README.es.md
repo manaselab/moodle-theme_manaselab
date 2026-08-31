@@ -134,8 +134,8 @@ ajustes se borran con el plugin.
   mientras se trabaja.
 - `scss/pre.scss` se compila **antes** del preajuste de Boost (ahí se
   sobrescriben las variables de Bootstrap) y `scss/post.scss` **después**.
-- Las carpetas de idioma distintas de `en`, `es` y `ca` contienen por ahora el
-  texto en inglés como relleno hasta que lleguen las traducciones. Ninguna
+- Las seis carpetas de idioma están traducidas. `ru`, `ky` y `tr` son
+  borradores de traducción pendientes de validar por un revisor nativo. Ninguna
   cadena visible se escribe nunca en una plantilla.
 - **El tema añade elementos, nunca los oculta.** Qué elementos del núcleo
   aparecen (Inicio del sitio, Escritorio, Mis cursos) es decisión del

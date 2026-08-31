@@ -134,9 +134,9 @@ seus ajustos s'esborren amb el plugin.
   `$CFG->themedesignermode = 1` mentre s'hi treballa.
 - `scss/pre.scss` es compila **abans** del preajust de Boost (allà se
   sobreescriuen les variables de Bootstrap) i `scss/post.scss` **després**.
-- Les carpetes d'idioma diferents de `en`, `es` i `ca` contenen ara mateix el
-  text en anglès com a farciment fins que arribin les traduccions. Cap cadena
-  visible no s'escriu mai en una plantilla.
+- Les sis carpetes d'idioma estan traduïdes. `ru`, `ky` i `tr` són esborranys
+  de traducció pendents de validar per un revisor nadiu. Cap cadena visible no
+  s'escriu mai en una plantilla.
 - **El tema afegeix elements, mai no els amaga.** Quins elements del nucli
   apareixen (Inici del lloc, Escriptori, Els meus cursos) és decisió de
   l'administrador, a *Administració del lloc → Aparença → Navegació*. El tema

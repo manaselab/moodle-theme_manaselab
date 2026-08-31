@@ -131,8 +131,8 @@ the plugin.
   `scss/` requires a cache purge, or `$CFG->themedesignermode = 1` while working.
 - `scss/pre.scss` is compiled **before** the Boost preset (that is where
   Bootstrap variables are overridden) and `scss/post.scss` **after** it.
-- Language folders other than `en`, `es` and `ca` currently hold the English
-  text as a placeholder until the translations arrive. No visible string is ever
+- The six language folders are translated. `ru`, `ky` and `tr` are draft
+  translations pending validation by a native reviewer. No visible string is ever
   written in a template.
 - **Navigation lives in the theme.** `db/hooks.php` registers a callback on
   `\core\hook\navigation\primary_extend` that inserts the four platform items in
