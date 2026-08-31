@@ -22,10 +22,10 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 ## ✨ Què fa
 
 > **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
-> els components base, la capçalera i el peu institucional ja hi són; les
-> disposicions de portada, accés i escriptori i el reestilat de reserves, encara
-> no. Tot el que apareix a sota és l'objectiu; aquest avís desapareix quan la
-> llista sigui certa.
+> els components base, la capçalera, el peu institucional i la disposició d'accés
+> ja hi són; les disposicions de portada i escriptori i el reestilat de reserves,
+> encara no. Tot el que apareix a sota és l'objectiu; aquest avís desapareix quan
+> la llista sigui certa.
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
   declarats una sola vegada com a variables de Bootstrap i propietats
@@ -203,6 +203,20 @@ seus ajustos s'esborren amb el plugin.
 - **Els dos textos de l'organisme finançador es queden en anglès a tots els
   fitxers d'idioma.** L'agència només publica la redacció anglesa i traduir-la no
   correspon al tema. La resta del peu segueix l'idioma de qui llegeix.
+- **La disposició d'accés substitueix la pantalla dividida de Boost.**
+  `layout/login.php` pinta `theme_manaselab/login`: capçalera fina, formulari del
+  nucli, panell de context i peu institucional, en una sola columna. El panell
+  decoratiu de Boost i les seves xifres comercials simplement no es pinten; no se
+  sobreescriu cap de les seves plantilles. `login/confirm.php` va amb la disposició
+  heretada i es reestila només amb CSS.
+- **El panell de context es tria pel tipus de pàgina.** `login-index`,
+  `login-signup` i `login-forgot_password` tenen cadascun el seu text i la seva
+  acció; qualsevol altra pàgina d'aquesta disposició (segon factor, verificació
+  d'edat) es queda només amb el formulari. A la pàgina d'accés l'acció desapareix
+  si el registre està tancat, i l'explicació de la plataforma es manté.
+- **El selector d'idioma que el nucli pinta dins del formulari s'amaga per CSS.**
+  La capçalera de la disposició en porta un altre a les cinc pantalles; es conserva
+  el que hi és a totes.
 - **Un `!important` a `scss/manaselab/_navbar.scss`.** La marca de Boost porta la
   utilitat `d-none` per sota de 768 px, el `display: none` de la qual és
   `!important`, així que mostrar el logotip en pantalla estreta no es pot fer

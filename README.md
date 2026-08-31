@@ -23,10 +23,10 @@ CSS only.
 ## ✨ What it does
 
 > **Release 0.1.0 is still being built.** The visual system, the typefaces, the
-> base components, the header and the institutional footer are in place; the
-> front page, sign-in and dashboard layouts and the booking restyle are not.
-> Everything listed below is the target; this note disappears when the list is
-> true.
+> base components, the header, the institutional footer and the sign-in layout
+> are in place; the front page and dashboard layouts and the booking restyle are
+> not. Everything listed below is the target; this note disappears when the list
+> is true.
 
 - **Mobile-first visual system** — colour, typography, spacing, shape and focus
   tokens declared once as Bootstrap variables and CSS custom properties, so a
@@ -196,6 +196,20 @@ the plugin.
 - **The two texts of the funding body stay in English in every language file.**
   Only the English wording is published by the agency; translating it is not the
   theme's call. The rest of the footer follows the language of the reader.
+- **The sign-in layout replaces the split screen of Boost.** `layout/login.php`
+  renders `theme_manaselab/login`: a slim header, the form of the core, a context
+  panel and the institutional footer, in one column. Boost's decorative left panel
+  and its marketing figures are simply not rendered; none of its templates is
+  overridden. `login/confirm.php` runs on the inherited layout and is restyled by
+  CSS alone.
+- **The context panel is chosen by page type.** `login-index`, `login-signup` and
+  `login-forgot_password` each get their own text and action; any other page on
+  this layout (multi-factor authentication, age verification) gets the form on its
+  own. On the sign-in page the action disappears when self registration is closed,
+  and the explanation of the platform stays.
+- **The language menu inside the sign-in form is hidden by CSS.** The core prints
+  one there and the header of the layout carries another on all five screens; the
+  one that is kept is the one that is present on every screen.
 - **One `!important` in `scss/manaselab/_navbar.scss`.** Boost's brand carries the
   `d-none` utility below 768px, whose `display: none` is `!important`, so showing
   the logo on a narrow screen cannot be done without it. Marked with a comment.

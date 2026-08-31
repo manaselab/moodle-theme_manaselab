@@ -22,10 +22,10 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 ## ✨ Qué hace
 
 > **La versión 0.1.0 está a medio construir.** El sistema visual, las
-> tipografías, los componentes base, la cabecera y el pie institucional ya
-> están; las disposiciones de portada, acceso y escritorio y el reestilado de
-> reservas, todavía no. Todo lo que aparece abajo es el objetivo; este aviso
-> desaparece cuando la lista sea cierta.
+> tipografías, los componentes base, la cabecera, el pie institucional y la
+> disposición de acceso ya están; las disposiciones de portada y escritorio y el
+> reestilado de reservas, todavía no. Todo lo que aparece abajo es el objetivo;
+> este aviso desaparece cuando la lista sea cierta.
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -203,6 +203,20 @@ ajustes se borran con el plugin.
 - **Los dos textos del organismo financiador se quedan en inglés en todos los
   ficheros de idioma.** La agencia solo publica la redacción inglesa y traducirla
   no le corresponde al tema. El resto del pie sigue el idioma de quien lee.
+- **La disposición de acceso sustituye la pantalla dividida de Boost.**
+  `layout/login.php` pinta `theme_manaselab/login`: cabecera fina, formulario del
+  núcleo, panel de contexto y pie institucional, en una sola columna. El panel
+  decorativo de Boost y sus cifras comerciales simplemente no se pintan; no se
+  sobrescribe ninguna de sus plantillas. `login/confirm.php` va con la disposición
+  heredada y se reestila solo con CSS.
+- **El panel de contexto se elige por tipo de página.** `login-index`,
+  `login-signup` y `login-forgot_password` tienen cada uno su texto y su acción;
+  cualquier otra página de esta disposición (segundo factor, verificación de edad)
+  se queda solo con el formulario. En la página de acceso la acción desaparece si
+  el registro está cerrado, y la explicación de la plataforma se mantiene.
+- **El selector de idioma que el núcleo pinta dentro del formulario se oculta por
+  CSS.** La cabecera de la disposición lleva otro en las cinco pantallas; se
+  conserva el que está en todas.
 - **Un `!important` en `scss/manaselab/_navbar.scss`.** La marca de Boost lleva la
   utilidad `d-none` por debajo de 768 px, cuyo `display: none` es `!important`,
   así que mostrar el logotipo en pantalla estrecha no se puede hacer sin él. Va

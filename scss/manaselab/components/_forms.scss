@@ -27,21 +27,19 @@
     border-color: var(--manaselab-red-600);
 }
 
+// The visibility is left to the core: mform prints an empty feedback element for
+// every field and only shows it, inline or from JavaScript, when there is an
+// error. Forcing display here painted an icon under every field of every form.
 .invalid-feedback,
 .form-control-feedback {
-    display: block;
     font-size: var(--manaselab-fs-200);
     font-weight: var(--manaselab-fw-medium);
     line-height: var(--manaselab-lh-normal);
     color: var(--manaselab-red-600);
 }
 
-.invalid-feedback::before,
-.form-control-feedback::before {
-    margin-inline-end: var(--manaselab-space-2);
-    font: var(--fa-font-solid);
-    content: fa-content($fa-var-circle-exclamation);
-}
+// No icon of the theme here either: the field error is the text the core prints,
+// in the red of the visual system, next to a two pixel border on the field.
 
 .form-text {
     font-size: var(--manaselab-fs-200);

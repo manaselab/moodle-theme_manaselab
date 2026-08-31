@@ -1,0 +1,124 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/login
+
+    Sign-in, sign-up and password recovery pages.
+
+    One column, in the reading order of the validated prototype: slim header with
+    the brand, the language menu and the way back to the public site; the form of
+    the core; the context panel of the theme; the institutional footer.
+
+    The Boost footer partial is kept because it carries standard_end_of_body_html,
+    without which no page script runs. It sits inside #page and the institutional
+    band outside it, which is the same order the drawers layout of Boost uses
+    (drawers.mustache:179-181): below 576px Boost renders the popover inline, and
+    that block has to stay above the institutional band, not below it.
+
+    Context variables required for this template:
+    * output - The core renderer, which prints the standard slots and the main content.
+    * bodyattributes - Attributes of the body element.
+    * sitename - Name of the site, used as the text alternative of the logo.
+    * homeurl - Address of the public front page.
+    * haslogo - Whether the site has a compact logo configured.
+    * logourl - Address of the compact logo of the site.
+    * backlabel - Label of the link back to the public site, already translated.
+    * hasintro - Whether the theme titles the card itself on this page.
+    * introtitle - Title of the card, already translated.
+    * introtext - One line on what the page is for, already translated.
+    * langmenu - Language menu of the core, empty when the site has one language.
+    * logincontext - HTML of the context panel, empty on a page that has none.
+    * footer - HTML of the institutional footer.
+
+    Example context (json):
+    {
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Log in to Manas E-Lab",
+            "favicon": "favicon.ico",
+            "main_content": "<h1>Headers keep HTML validators happy</h1>"
+        },
+        "bodyattributes": "class=\"pagelayout-login\"",
+        "sitename": "Manas E-Lab",
+        "homeurl": "https://example.org/",
+        "haslogo": false,
+        "logourl": "",
+        "backlabel": "Back to the public site",
+        "hasintro": true,
+        "introtitle": "Create your account",
+        "introtext": "Registration is open. You confirm your email address before the first log in.",
+        "langmenu": false,
+        "logincontext": "",
+        "footer": ""
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="manaselab-login-page">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <header class="manaselab-login-header">
+        <div class="manaselab-login-header__inner">
+            <a class="manaselab-login-header__brand" href="{{homeurl}}">
+                {{#haslogo}}
+                    <img src="{{logourl}}" alt="{{sitename}}">
+                {{/haslogo}}
+                {{^haslogo}}
+                    <span>{{sitename}}</span>
+                {{/haslogo}}
+            </a>
+            <div class="manaselab-login-header__actions">
+                {{#langmenu}}
+                    {{> theme_boost/language_menu }}
+                {{/langmenu}}
+                <a class="btn btn-link manaselab-login-header__back" href="{{homeurl}}">{{backlabel}}</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="page" class="mt-0">
+        <div id="region-main" class="manaselab-login-main">
+            <div class="login-container">
+                <div class="manaselab-login__form">
+                    {{#hasintro}}
+                        <div class="manaselab-login__intro">
+                            <h1 class="manaselab-login__title">{{introtitle}}</h1>
+                            <p class="manaselab-login__lead">{{introtext}}</p>
+                        </div>
+                    {{/hasintro}}
+                    {{{ output.main_content }}}
+                </div>
+                {{{ logincontext }}}
+            </div>
+        </div>
+        {{> theme_boost/footer }}
+    </div>
+    {{{ footer }}}
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

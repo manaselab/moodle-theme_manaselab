@@ -36,42 +36,9 @@
     --#{$prefix}alert-link-color: var(--manaselab-red-700);
 }
 
-// Moodle prints its notifications without an icon, so the state would be left
-// to colour alone. One icon per tone, in the alert's own text colour.
-.alert-info,
-.alert-success,
-.alert-warning,
-.alert-danger {
-    padding-inline-start: var(--manaselab-space-11);
-}
-
-.alert-info::before,
-.alert-success::before,
-.alert-warning::before,
-.alert-danger::before {
-    position: absolute;
-    inset-inline-start: var(--manaselab-space-5);
-    top: var(--#{$prefix}alert-padding-y);
-    font: var(--fa-font-solid);
-    font-size: var(--manaselab-fs-500);
-    line-height: var(--manaselab-lh-body);
-}
-
-.alert-info::before {
-    content: fa-content($fa-var-circle-info);
-}
-
-.alert-success::before {
-    content: fa-content($fa-var-circle-check);
-}
-
-.alert-warning::before {
-    content: fa-content($fa-var-triangle-exclamation);
-}
-
-.alert-danger::before {
-    content: fa-content($fa-var-circle-exclamation);
-}
+// The theme does not add an icon of its own to the notifications of the core: an
+// alert only carries the icon the core gives it. Retired at the request of the
+// developer, because the pseudo-element reached every alert of the site.
 
 .manaselab-alert__title {
     font-family: var(--manaselab-font-display);

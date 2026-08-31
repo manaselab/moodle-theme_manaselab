@@ -156,6 +156,29 @@ final class scss_test extends advanced_testcase {
     }
 
     /**
+     * The frame of the sign-in pages reaches the compiled CSS.
+     */
+    public function test_scss_publishes_the_login_frame(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $selectors = [
+            '.manaselab-login-page',
+            '.manaselab-login-header__inner',
+            '.manaselab-login-header__brand',
+            '.manaselab-login-header__back',
+            '.manaselab-login__form',
+            '.manaselab-login-context__title',
+            '.manaselab-login-context__action',
+            '#fitem_id_passwordpolicyinfo',
+        ];
+        foreach ($selectors as $selector) {
+            $this->assertStringContainsString($selector, $css, "$selector is missing from the compiled CSS");
+        }
+    }
+
+    /**
      * The eight subset faces are declared and point at the theme's own font files.
      */
     public function test_scss_declares_the_self_hosted_faces(): void {

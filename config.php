@@ -38,7 +38,16 @@ $THEME->scss = function ($theme) {
     return theme_manaselab_get_main_scss_content($theme);
 };
 
-// The layouts table is not redefined: every page layout is inherited from Boost.
+// Only the layouts the theme owns are declared: theme_config merges this table
+// key by key over the one of Boost, so every other page layout stays inherited.
+$THEME->layouts = [
+    // Sign in, sign up and password recovery.
+    'login' => [
+        'file' => 'login.php',
+        'regions' => [],
+        'options' => ['langmenu' => true],
+    ],
+];
 
 $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
