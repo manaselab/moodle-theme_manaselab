@@ -31,7 +31,7 @@ class manaselab {
     /** @var string Frankenstyle name of the theme, used as the settings component. */
     public const COMPONENT = 'theme_manaselab';
 
-    /** @var string[] Navigation items the theme adds to the primary navigation, in display order. */
+    /** @var string[] Areas of the platform the front page footer links to, in display order. */
     public const NAVIGATION_ITEMS = ['community', 'calls', 'training', 'booking'];
 
     /** @var string Erasmus+ CBHE grant agreement number of the project, shown in the footer. */
@@ -56,7 +56,7 @@ class manaselab {
     public const LEGAL_LINKS = ['privacy', 'accessibility', 'contact'];
 
     /**
-     * The configured target of one of the navigation items.
+     * The configured target of one of the areas of the platform.
      *
      * @param  string $item One of self::NAVIGATION_ITEMS.
      * @return url|null     The target, or null when the item has no URL configured.
@@ -118,8 +118,9 @@ class manaselab {
     /**
      * The areas of the platform the front page footer links to.
      *
-     * The addresses are the ones of the header, so an area is configured once. Signing
-     * in closes the list, since a member has no use for a link to the sign-in form.
+     * The header is built with the custom menu of the site, so these addresses are
+     * the only ones the theme keeps. Signing in closes the list, since a member has
+     * no use for a link to the sign-in form.
      *
      * @return array[] One entry per configured area, with its label and its address.
      */

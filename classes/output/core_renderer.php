@@ -20,6 +20,7 @@ use core\url;
 use theme_boost\output\core_renderer as boost_core_renderer;
 use theme_manaselab\manaselab;
 use theme_manaselab\output\components\footer_institutional;
+use theme_manaselab\output\components\language_menu;
 
 /**
  * Core renderer of the Manas E-Lab theme.
@@ -33,14 +34,29 @@ use theme_manaselab\output\components\footer_institutional;
  */
 class core_renderer extends boost_core_renderer {
     /**
-     * Adds the Create account button of the header to the navbar plugin slot.
+     * Adds the language menu and the Create account button to the navbar plugin slot.
+     *
+     * The language menu is printed for everyone. The core only exports one for
+     * visitors and guests (`\core\navigation\output\primary::export_for_template()`)
+     * and files it inside the user menu once there is a session, and the project
+     * asks for it in the bar in both cases. The copy of the core is emptied in
+     * `templates/theme_boost/language_menu.mustache`, so the bar carries one menu
+     * and it is always the same one.
+     *
+     * The Create account button is for whoever has no account yet.
+     *
+     * The menu opens the slot, ahead of what the subsystems of the core drop into
+     * it — the notification bell and the message drawer — so that the order of
+     * the bar is the order of the design and not the order in which the callbacks
+     * of the core happen to run. It is put ahead of the edit switch, which Boost
+     * prints before this slot, by `_navbar.scss`.
      *
      * @return string HTML for the navbar.
      */
     public function navbar_plugin_output() {
         global $CFG;
 
-        $output = parent::navbar_plugin_output();
+        $output = $this->render(new language_menu($this->page)) . parent::navbar_plugin_output();
 
         if (isloggedin() && !isguestuser()) {
             return $output;

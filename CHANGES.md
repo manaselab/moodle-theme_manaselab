@@ -42,12 +42,18 @@ into the first release section when 0.1.0 is tagged.
   blocked by an event) and calls (draft, coming soon, open, closed, resolved,
   archived). Every state carries a colour, an icon and a word, so it survives
   greyscale.
-- **Header** — the platform items (Community, Calls, Training, Space bookings)
-  are inserted into the primary navigation in the validated order, each one only
-  when its URL is configured, and Dashboard keeps the second place the core
-  gives it to signed-in users. Visitors also get a Create account button next to
-  Log in. On a narrow screen the bar shows the logo, the language menu and the
-  three bar menu.
+- **Header** — visitors get a Create account button next to Log in, which
+  disappears once signed in or when self registration is off. On a narrow screen
+  the bar keeps the logo, the language menu and the three bar menu. The items of
+  the platform are not added by the theme: they are custom menu items of the
+  site.
+- **Language menu** — a globe, the language being read, and a row per language
+  with its name in its own language on the left and its code on the right. It is
+  in the bar for everyone, which the core does not do on its own: the core prints
+  a menu of its own for visitors only and files it inside the user menu as soon
+  as there is a session. It opens the group on the right of the bar, ahead of the
+  edit switch. Signed in, the language is reachable from the bar and from the
+  user menu both. The same menu heads the sign-in screens.
 - **Institutional footer** — the grant number, the funding statement and the
   disclaimer of the funding body on every navigation page, on the institutional
   blue, with the uploaded emblem and an optional contact address. The text comes
@@ -59,9 +65,8 @@ into the first release section when 0.1.0 is tagged.
   part is hidden while it has nothing to show. Both footers carry the funding
   block whole.
 - **Settings** — an Institutional footer tab (European Union emblem, contact
-  address), a Front page footer tab (logo, four social networks, privacy,
-  accessibility and contact pages) and a Navigation tab with the target of each of
-  the four header items.
+  address) and a Front page footer tab (logo, four social networks, the four
+  addresses of the Platform column, privacy, accessibility and contact pages).
 - **Sign-in layout** — sign in, sign up and password recovery get their own
   layout: a slim header with the site brand, the language menu and a way back to
   the public site; the form of the core in a card; a context panel; and the
@@ -77,14 +82,33 @@ into the first release section when 0.1.0 is tagged.
   and the notice pages (account pending, recovery email sent, already confirmed)
   are rendered inside the same card.
 
+### Changed
+
+- **The header is configuration, not code.** The theme no longer inserts the four
+  platform items into the primary navigation: the `primary_extend` callback and
+  the Navigation settings tab are gone, and the items are configured as custom
+  menu items of the site (*Appearance → Advanced theme settings → Custom menu
+  items*), one line per item and per language. A member reads Dashboard ·
+  Community · Calls · Training · Space bookings, the validated order; an
+  administrator reads Site administration in the middle, because Moodle appends
+  custom menu items after the items of the core.
+- **The four platform URLs moved to the Front page footer tab**, which is the only
+  part of the theme that still reads them, for the Platform column. The setting
+  names are unchanged, so values already entered are kept.
+- **Visitors get no menu in the header.** The public header of the design is
+  brand, language, Log in and Create account; the primary menu and its mobile
+  burger are hidden by CSS while there is no session, since neither custom menu
+  items nor the core items can be limited to signed-in users.
+
 ### Notes
 
 - Requires Moodle 5.2 (supported: 5.2 only). Purge the caches after installing.
 - The theme stores no personal data and adds no capability, database table or
   scheduled task.
-- The header items are hidden until their URL is set in *Site administration →
-  Appearance → Manas E-Lab → Navigation*, so a fresh install shows an empty
-  primary navigation bar.
+- A fresh install shows only the navigation items of the core: the items of the
+  platform have to be written into *Site administration → Appearance → Advanced
+  theme settings → Custom menu items*, and the addresses of the Platform column
+  of the front page footer into the Front page footer tab of the theme.
 - The footer renders without an emblem until one is uploaded, and it is not
   printed on embedded, secure or maintenance pages, which are not navigation
   pages.

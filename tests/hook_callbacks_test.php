@@ -18,10 +18,14 @@ namespace theme_manaselab;
 
 use advanced_testcase;
 use context_system;
-use core\navigation\views\primary;
+use core\hook\output\before_http_headers;
 
 /**
- * Unit tests for the primary navigation of the Manas E-Lab theme.
+ * Unit tests for the hook callbacks of the Manas E-Lab theme.
+ *
+ * The primary navigation is no longer built by the theme: the four items of the
+ * platform are custom menu items of the site, so the only callback left is the
+ * one that puts the notice screens of the sign-in flow on the sign-in layout.
  *
  * @package    theme_manaselab
  * @category   test
@@ -31,113 +35,90 @@ use core\navigation\views\primary;
  */
 final class hook_callbacks_test extends advanced_testcase {
     /**
-     * Puts the theme in use and configures the given navigation items.
+     * Puts a theme in use and prepares a page of the given page type.
      *
-     * @param  string[] $items Navigation items that get a URL.
+     * The layout starts as standard, which is the one the notice screens of the
+     * flow get from the core.
+     *
+     * @param  string $theme    Name of the theme that is in use.
+     * @param  string $pagetype Page type of the page under test.
      * @return void
      */
-    private function set_up_theme(array $items): void {
+    private function set_up_page(string $theme, string $pagetype): void {
         global $CFG, $PAGE;
 
-        $CFG->theme = 'manaselab';
-        foreach ($items as $item) {
-            set_config("nav_{$item}_url", "/local/manaselab/$item.php", 'theme_manaselab');
-        }
+        $CFG->theme = $theme;
+        $PAGE->reset_theme_and_output();
         $PAGE->set_context(context_system::instance());
-        $PAGE->set_url('/');
+        $PAGE->set_url('/login/signup.php');
+        $PAGE->set_pagetype($pagetype);
+        $PAGE->set_pagelayout('standard');
     }
 
     /**
-     * The keys of the primary navigation, in the order they are rendered.
+     * Dispatches the callback against the page of the test.
      *
-     * @return string[] Node keys.
+     * @return void
      */
-    private function get_primary_nav_keys(): array {
+    private function call_before_http_headers(): void {
         global $PAGE;
 
-        $view = new primary($PAGE);
-        $view->initialise();
-
-        return $view->get_children_key_list();
+        hook_callbacks::before_http_headers(new before_http_headers($PAGE->get_renderer('core')));
     }
 
     /**
-     * With every item configured, the order is the one the consortium validated.
+     * The confirmation notice of the sign-up form gets the sign-in layout.
      */
-    public function test_the_validated_order_is_produced(): void {
-        $this->resetAfterTest();
-        $this->setUser($this->getDataGenerator()->create_user());
-        $this->set_up_theme(manaselab::NAVIGATION_ITEMS);
+    public function test_the_sign_up_notice_gets_the_sign_in_layout(): void {
+        global $PAGE;
 
-        $this->assertSame([
-            'manaselab_community',
-            'myhome',
-            'manaselab_calls',
-            'manaselab_training',
-            'manaselab_booking',
-        ], $this->get_primary_nav_keys());
+        $this->resetAfterTest();
+        $this->set_up_page('manaselab', 'login-signup');
+
+        $this->call_before_http_headers();
+
+        $this->assertSame('login', $PAGE->pagelayout);
     }
 
     /**
-     * Site administration stays the last node of the bar.
+     * The confirmation screen, which never sets a layout, gets the sign-in one.
      */
-    public function test_site_administration_stays_last(): void {
+    public function test_the_confirmation_screen_gets_the_sign_in_layout(): void {
+        global $PAGE;
+
         $this->resetAfterTest();
-        $this->setAdminUser();
-        $this->set_up_theme(manaselab::NAVIGATION_ITEMS);
+        $this->set_up_page('manaselab', 'login-confirm');
 
-        $keys = $this->get_primary_nav_keys();
+        $this->call_before_http_headers();
 
-        $this->assertSame('manaselab_community', reset($keys));
-        $this->assertSame('siteadminnode', end($keys));
+        $this->assertSame('login', $PAGE->pagelayout);
     }
 
     /**
-     * An item without a URL configured is not rendered.
+     * A page outside the sign-in flow keeps the layout the core gave it.
      */
-    public function test_items_without_a_url_are_skipped(): void {
-        $this->resetAfterTest();
-        $this->setUser($this->getDataGenerator()->create_user());
-        $this->set_up_theme(['community', 'booking']);
+    public function test_another_page_type_is_left_alone(): void {
+        global $PAGE;
 
-        $this->assertSame([
-            'manaselab_community',
-            'myhome',
-            'manaselab_booking',
-        ], $this->get_primary_nav_keys());
+        $this->resetAfterTest();
+        $this->set_up_page('manaselab', 'site-index');
+
+        $this->call_before_http_headers();
+
+        $this->assertSame('standard', $PAGE->pagelayout);
     }
 
     /**
-     * Without a session there is no Dashboard, and the four items keep their order.
-     */
-    public function test_a_visitor_does_not_get_the_dashboard(): void {
-        $this->resetAfterTest();
-        $this->setUser(null);
-        $this->set_up_theme(manaselab::NAVIGATION_ITEMS);
-
-        $this->assertSame([
-            'manaselab_community',
-            'manaselab_calls',
-            'manaselab_training',
-            'manaselab_booking',
-        ], $this->get_primary_nav_keys());
-    }
-
-    /**
-     * The callback only touches the navigation of its own theme.
+     * The callback only touches the pages of its own theme.
      */
     public function test_another_theme_is_left_alone(): void {
-        global $CFG, $PAGE;
+        global $PAGE;
 
         $this->resetAfterTest();
-        $this->setUser($this->getDataGenerator()->create_user());
-        $this->set_up_theme(manaselab::NAVIGATION_ITEMS);
-        $CFG->theme = 'boost';
-        $PAGE->reset_theme_and_output();
+        $this->set_up_page('boost', 'login-signup');
 
-        $keys = $this->get_primary_nav_keys();
+        $this->call_before_http_headers();
 
-        $this->assertNotContains('manaselab_community', $keys);
-        $this->assertContains('myhome', $keys);
+        $this->assertSame('standard', $PAGE->pagelayout);
     }
 }

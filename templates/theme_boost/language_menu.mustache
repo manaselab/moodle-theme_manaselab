@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost/language_menu
+
+    Overrides the language menu of Boost so the bar carries only one, the theme's.
+
+    Boost prints this partial in navbar.mustache for whoever the core exports a
+    language menu to, which is visitors and guests only. The theme prints its own
+    menu in the plugin slot of the same bar, for everyone, so this one would be a
+    second identical control on the page for a visitor. It is emptied instead of
+    left out: the section that prints it in navbar.mustache also prints a divider
+    behind it, and this marker is what the stylesheet takes that divider off.
+
+    Nothing is exported to this template by the theme: the context is the one the
+    core builds, and it is deliberately unused.
+
+    Example context (json):
+    {
+        "title": "English (en)",
+        "items": []
+    }
+}}
+<span class="manaselab-langmenu-core d-none"></span>

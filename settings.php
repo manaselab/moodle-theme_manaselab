@@ -87,28 +87,25 @@ if ($ADMIN->fulltree) {
         $page->add($setting);
     }
 
-    foreach (manaselab::LEGAL_LINKS as $legal) {
+    // The Platform column of the front page footer. The header itself is built
+    // with the custom menu of the site, not by the theme, so these four
+    // addresses are only read by the footer.
+    foreach (manaselab::NAVIGATION_ITEMS as $item) {
         $setting = new admin_setting_configtext(
-            'theme_manaselab/' . $legal . '_url',
-            get_string($legal . '_url', 'theme_manaselab'),
-            get_string($legal . '_url_desc', 'theme_manaselab'),
+            'theme_manaselab/nav_' . $item . '_url',
+            get_string('nav_' . $item . '_url', 'theme_manaselab'),
+            get_string('nav_' . $item . '_url_desc', 'theme_manaselab'),
             '',
             PARAM_URL
         );
         $page->add($setting);
     }
 
-    $settings->add($page);
-
-    // Navigation: the target of each item of the platform header. An item
-    // without a URL is not shown, so the header can be built up bit by bit.
-    $page = new admin_settingpage('theme_manaselab_navigation', get_string('navigationsettings', 'theme_manaselab'));
-
-    foreach (manaselab::NAVIGATION_ITEMS as $item) {
+    foreach (manaselab::LEGAL_LINKS as $legal) {
         $setting = new admin_setting_configtext(
-            'theme_manaselab/nav_' . $item . '_url',
-            get_string('nav_' . $item . '_url', 'theme_manaselab'),
-            get_string('nav_' . $item . '_url_desc', 'theme_manaselab'),
+            'theme_manaselab/' . $legal . '_url',
+            get_string($legal . '_url', 'theme_manaselab'),
+            get_string($legal . '_url_desc', 'theme_manaselab'),
             '',
             PARAM_URL
         );

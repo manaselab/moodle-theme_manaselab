@@ -40,7 +40,7 @@
     * hasintro - Whether the theme titles the card itself on this page.
     * introtitle - Title of the card, already translated.
     * introtext - One line on what the page is for, already translated.
-    * langmenu - Language menu of the core, empty when the site has one language.
+    * langmenu - HTML of the language menu, empty when the site has one language.
     * logincontext - HTML of the context panel, empty on a page that has none.
     * footer - HTML of the institutional footer.
 
@@ -61,7 +61,7 @@
         "hasintro": true,
         "introtitle": "Create your account",
         "introtext": "Registration is open. You confirm your email address before the first log in.",
-        "langmenu": false,
+        "langmenu": "",
         "logincontext": "",
         "footer": ""
     }
@@ -86,9 +86,7 @@
                 {{/haslogo}}
             </a>
             <div class="manaselab-login-header__actions">
-                {{#langmenu}}
-                    {{> theme_boost/language_menu }}
-                {{/langmenu}}
+                {{{ langmenu }}}
                 <a class="btn btn-link manaselab-login-header__back" href="{{homeurl}}">{{backlabel}}</a>
             </div>
         </div>

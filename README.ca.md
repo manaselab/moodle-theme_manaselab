@@ -125,32 +125,55 @@ portada es redueix a l'institucional.
 |---|---|
 | Logotip del peu de la portada | Logotip sobre un plafó blanc. Buit vol dir que no hi ha bloc de marca. |
 | Facebook, Instagram, LinkedIn, YouTube | Adreça de cada perfil. La columna sencera desapareix si no n'hi ha cap. |
-| URL de la política de privacitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
-| URL de la declaració d'accessibilitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
-| URL de la pàgina de contacte | Enllaçada des de la fila legal. Buida fa que l'enllaç escrigui a l'adreça de correu de contacte. |
-
-La columna *Plataforma* reutilitza les quatre URL de navegació de la capçalera,
-de manera que cada àrea es configura una sola vegada, i afegeix un enllaç d'accés
-només per a qui no ha iniciat sessió.
-
-### Navegació
-
-La destinació de cadascun dels quatre elements de plataforma de la capçalera. Un
-element amb la URL buida no es mostra, així que la capçalera es pot anar muntant
-a mesura que les àrees de la plataforma entren en servei.
-
-| Ajust | On apunta |
-|---|---|
 | URL de comunitat | L'àrea de comunitat (fòrums, grups). |
 | URL de convocatòries | El llistat de convocatòries. |
 | URL de formació | El llistat d'espais de formació. |
 | URL de reserva d'espais | L'activitat de reserves del Manas Makers Lab. |
+| URL de la política de privacitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
+| URL de la declaració d'accessibilitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
+| URL de la pàgina de contacte | Enllaçada des de la fila legal. Buida fa que l'enllaç escrigui a l'adreça de correu de contacte. |
 
+Les quatre adreces de plataforma construeixen la columna *Plataforma* d'aquest
+peu, que a més porta un enllaç d'accés només per a qui no ha iniciat sessió.
 S'accepta tant una adreça absoluta com una relativa a l'arrel del lloc (per
-exemple `/mod/booking/view.php?id=12`).
+exemple `/mod/booking/view.php?id=12`), i una de buida retira el seu enllaç.
 
 No hi ha cap ajust de color ni de tipografia a propòsit: el sistema visual està
 tancat per contrast i un ajust permetria trencar-lo.
+
+### Els elements de la capçalera no són un ajust del tema
+
+Els quatre elements de la plataforma de la capçalera són **elements de menú
+personalitzat del lloc**, i es configuren a *Administració del lloc › Aparença ›
+Configuració avançada del tema › Elements de menú personalitzats*
+(`/admin/settings.php?section=themesettingsadvanced`). El tema no afegeix res a
+la barra de navegació. El format és `text|url|title|idiomes`, una línia per
+element i per idioma:
+
+```
+Community|/mod/forum/index.php||en
+Calls|/course/index.php||en
+Training|/course/||en
+Space bookings|/mod/booking/||en
+Comunitat|/mod/forum/index.php||ca
+Convocatòries|/course/index.php||ca
+```
+
+Dues conseqüències que convé conèixer:
+
+- Els elements de menú personalitzat s'afegeixen **després** dels del nucli,
+  Administració del lloc inclosa. Un membre llegeix Escriptori · Comunitat ·
+  Convocatòries · Formació · Reserva d'espais, que és l'ordre validat; un
+  administrador llegeix Administració del lloc al mig d'aquesta llista.
+- L'etiqueta de cada element s'escriu en aquest ajust, així que viu a la base de
+  dades i no forma part del paquet del tema: instal·lar el tema en un altre lloc
+  no s'emporta la capçalera.
+
+**Un visitant no veu cap menú.** La capçalera pública del disseny és marca,
+idioma, Inicia la sessió i Crea un compte, i ni els elements de menú
+personalitzat ni els del nucli no es poden limitar a usuaris amb sessió, així que
+el tema amaga per CSS el menú primari sencer (i la seva hamburguesa mòbil)
+mentre no hi ha sessió.
 
 ## 🗑️ Desinstal·lació
 
@@ -169,21 +192,41 @@ seus ajustos s'esborren amb el plugin.
 - Les sis carpetes d'idioma estan traduïdes. `ru`, `ky` i `tr` són esborranys
   de traducció pendents de validar per un revisor nadiu. Cap cadena visible no
   s'escriu mai en una plantilla.
-- **El tema afegeix elements, mai no els amaga.** Quins elements del nucli
+- **El tema no toca la navegació primària en PHP.** No registra cap callback de
+  `primary_extend` i deixa `$THEME->removedprimarynavitems` buit, així que no
+  afegeix ni amaga cap node. Els quatre elements de la plataforma són elements de
+  menú personalitzat del lloc (vegeu més amunt) i quins elements del nucli
   apareixen (Inici del lloc, Escriptori, Els meus cursos) és decisió de
-  l'administrador, a *Administració del lloc → Aparença → Navegació*. El tema
-  deixa a propòsit `$THEME->removedprimarynavitems` buit en lloc d'imposar el seu
-  criteri.
-- **La navegació viu dins el tema.** `db/hooks.php` registra un callback a
-  `\core\hook\navigation\primary_extend` que insereix els quatre elements de la
-  plataforma en l'ordre exigit. És atípic que un tema porti lògica de navegació;
-  és l'única via per col·locar un element *abans* del node Escriptori del nucli,
-  perquè `$CFG->custommenuitems` sempre afegeix al final. El callback surt de
-  seguida si el tema en ús és un altre.
+  l'administrador, a *Administració del lloc → Aparença → Navegació*. L'única
+  excepció és visual i per sessió, no per node: `_navbar.scss` amaga el menú
+  primari sencer i la seva hamburguesa mòbil per a visitants (`.notloggedin`),
+  perquè la capçalera pública del disseny no porta menú. L'únic hook
+  que conserva el tema és `before_http_headers`, que posa les pantalles d'avís del
+  flux d'accés a la disposició d'accés.
 - **La capçalera estén el renderer de Boost.** `theme_manaselab\output\core_renderer`
   estén `theme_boost\output\core_renderer`, no `\core_renderer`, perquè els cinc
   mètodes que sobreescriu Boost continuïn funcionant. Hi afegeix el botó «Crea un
   compte» mitjançant `navbar_plugin_output()`.
+- **El selector d'idioma de la barra és del tema.** El nucli només l'exporta per
+  a anònims i, tan bon punt hi ha sessió, el fica dins del menú d'usuari; la
+  plataforma el vol a la barra en tots dos casos i amb la forma del disseny
+  validat: un globus terraqüi amb l'idioma que s'està llegint i una fila per
+  idioma amb el seu nom i el seu codi. Així doncs, `navbar_plugin_output()` pinta
+  `theme_manaselab\output\components\language_menu` per a tothom, i
+  `templates/theme_boost/language_menu.mustache` buida la còpia del nucli perquè
+  a la barra hi hagi un selector i només un. Quins idiomes ofereix, i si hi ha
+  selector ni que sigui, ho continua responent `\core\output\language_menu`: en
+  un lloc amb una sola traducció, o amb el selector desactivat, no es pinta res.
+  La capçalera d'accés fa servir el mateix component. A la barra, el selector obre
+  el grup de la dreta, davant de l'interruptor de *Mode edició*: el renderer el
+  pinta per davant de la campana i del globus de missatges, que el nucli fica al
+  mateix buit, i un `order: -1` l'avança a l'interruptor, que Boost pinta abans
+  del buit.
+- **L'entrada d'idioma del menú d'usuari es deixa tal com és.** Qui té sessió veu
+  l'idioma a la barra i dins del menú d'usuari. El nucli munta aquest submenú amb
+  un `uniqid()`, de manera que amagar-lo obligaria a un selector que depèn de la
+  posició de l'element a la llista; una entrada duplicada en un desplegable surt
+  més barata que una regla que es trenca el dia que el nucli reordena aquest menú.
 - **El peu institucional el pinta un mètode del renderer.**
   `core_renderer::standard_after_main_region_html()` crida el pare i afegeix el
   peu, que Boost pinta sota `#page` a les disposicions drawers, columns1 i

@@ -57,7 +57,8 @@ final class login_view_test extends advanced_testcase {
         $this->assertNotEmpty($context['homeurl']);
         $this->assertSame(get_string('login_backtosite', 'theme_manaselab'), $context['backlabel']);
         $this->assertArrayHasKey('output', $context);
-        $this->assertArrayHasKey('langmenu', $context);
+        // The language menu is rendered HTML, empty on a site with one translation.
+        $this->assertIsString($context['langmenu']);
     }
 
     /**

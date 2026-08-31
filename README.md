@@ -123,31 +123,54 @@ install.
 |---|---|
 | Front page footer logo | Logo shown on a white panel. Empty means no brand block. |
 | Facebook, Instagram, LinkedIn, YouTube | Address of each profile. The whole column disappears when none is set. |
-| Privacy policy URL | Linked from the legal row. Empty hides the link. |
-| Accessibility statement URL | Linked from the legal row. Empty hides the link. |
-| Contact page URL | Linked from the legal row. Empty falls back to writing to the contact email address. |
-
-The *Platform* column reuses the four navigation URLs of the header, so an area
-of the platform is configured once, and adds a sign-in link for visitors only.
-
-### Navigation
-
-The target of each of the four platform items of the header. An item with an
-empty URL is not shown, so the header can be built up as the areas of the
-platform go live.
-
-| Setting | What it points at |
-|---|---|
 | Community URL | The community area (forums, groups). |
 | Calls URL | The listing of calls. |
 | Training URL | The listing of training spaces. |
 | Space bookings URL | The booking activity of the Manas Makers Lab. |
+| Privacy policy URL | Linked from the legal row. Empty hides the link. |
+| Accessibility statement URL | Linked from the legal row. Empty hides the link. |
+| Contact page URL | Linked from the legal row. Empty falls back to writing to the contact email address. |
 
-Both an absolute address and one relative to the site root (for example
-`/mod/booking/view.php?id=12`) are accepted.
+The four platform addresses build the *Platform* column of this footer, which
+also carries a sign-in link for visitors only. Both an absolute address and one
+relative to the site root (for example `/mod/booking/view.php?id=12`) are
+accepted, and an empty one drops its link.
 
 There is no colour or typeface setting on purpose: the visual system is closed
 by contrast, and a setting would allow it to be broken.
+
+### The header items are not a setting of the theme
+
+The four items of the platform in the header are **custom menu items of the
+site**, configured in *Site administration › Appearance › Advanced theme
+settings › Custom menu items*
+(`/admin/settings.php?section=themesettingsadvanced`). The theme adds nothing to
+the navigation bar. The format is `text|url|title|languages`, one line per item
+and per language:
+
+```
+Community|/mod/forum/index.php||en
+Calls|/course/index.php||en
+Training|/course/||en
+Space bookings|/mod/booking/||en
+Comunidad|/mod/forum/index.php||es
+Convocatorias|/course/index.php||es
+```
+
+Two consequences worth knowing:
+
+- Custom menu items are appended **after** the items of the core, Site
+  administration included. A member reads Dashboard · Community · Calls ·
+  Training · Space bookings, which is the validated order; an administrator
+  reads Site administration in the middle of that list.
+- The label of each item is typed into this setting, so it lives in the database
+  and is not part of the theme package: installing the theme on another site does
+  not bring the header with it.
+
+**Visitors see no menu at all.** The public header of the design is brand,
+language, Log in and Create account, and neither custom menu items nor the core
+items can be limited to signed-in users, so the theme hides the whole primary
+menu (and its mobile burger) by CSS while there is no session.
 
 ## 🗑️ Uninstalling
 
@@ -165,20 +188,41 @@ the plugin.
 - The six language folders are translated. `ru`, `ky` and `tr` are draft
   translations pending validation by a native reviewer. No visible string is ever
   written in a template.
-- **Navigation lives in the theme.** `db/hooks.php` registers a callback on
-  `\core\hook\navigation\primary_extend` that inserts the four platform items in
-  the required order. It is unusual for a theme to carry navigation logic; it is
-  the only way to place an item *before* the Dashboard node of the core, because
-  `$CFG->custommenuitems` always appends. The callback returns immediately when
-  another theme is in use.
-- **The theme adds items, it never hides them.** Which of the core items appear
-  (Site home, Dashboard, My courses) is the administrator's decision, under *Site
-  administration → Appearance → Navigation*. The theme deliberately leaves
-  `$THEME->removedprimarynavitems` empty instead of overriding that choice.
+- **The theme does not touch the primary navigation in PHP.** It registers no
+  `primary_extend` callback and leaves `$THEME->removedprimarynavitems` empty, so
+  it neither adds nor hides a node. The four platform items are custom menu items
+  of the site (see above) and which of the core items appear (Site home,
+  Dashboard, My courses) is the administrator's decision, under *Site
+  administration → Appearance → Navigation*. The one exception is visual and
+  session-wide, not per node: `_navbar.scss` hides the whole primary menu and its
+  mobile burger for visitors (`.notloggedin`), because the public header of the
+  design carries no menu. The only hook the theme keeps is
+  `before_http_headers`, which puts the notice screens of the sign-in flow on the
+  sign-in layout.
 - **The header extends the Boost renderer.** `theme_manaselab\output\core_renderer`
   extends `theme_boost\output\core_renderer`, not `\core_renderer`, so the five
   methods Boost overrides keep working. It adds the Create account button through
   `navbar_plugin_output()`.
+- **The language menu of the bar belongs to the theme.** The core exports one for
+  visitors only and files it inside the user menu as soon as there is a session;
+  the platform wants it in the bar in both cases and in the shape of the validated
+  design, a globe with the language being read and a row per language with its
+  name and its code. So `navbar_plugin_output()` prints
+  `theme_manaselab\output\components\language_menu` for everyone, and
+  `templates/theme_boost/language_menu.mustache` empties the copy of the core so
+  the bar carries one menu and only one. Which languages the menu offers, and
+  whether there is a menu at all, is still answered by `\core\output\language_menu`:
+  on a site with a single translation, or with the language menu switched off,
+  nothing is printed. The sign-in header uses the same component. In the bar the
+  menu opens the group on the right, ahead of the edit switch: the renderer puts
+  it ahead of the bell and the message drawer that the core drops into the same
+  slot, and `order: -1` carries it past the switch, which Boost prints before the
+  slot.
+- **The language entry of the user menu is left alone.** A member sees the
+  language in the bar and inside the user menu. The core builds that submenu
+  with a `uniqid()`, so hiding it would mean a selector that depends on the
+  position of the item in the list; a duplicate entry in a dropdown is cheaper
+  than a rule that breaks the day the core reorders that menu.
 - **The institutional footer is printed by a renderer method.**
   `core_renderer::standard_after_main_region_html()` calls its parent and appends
   the footer, which Boost prints below `#page` in the drawers, columns1 and

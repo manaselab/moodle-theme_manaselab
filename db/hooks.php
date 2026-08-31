@@ -26,10 +26,6 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
-        'hook' => core\hook\navigation\primary_extend::class,
-        'callback' => [theme_manaselab\hook_callbacks::class, 'extend_primary_navigation'],
-    ],
-    [
         'hook' => core\hook\output\before_http_headers::class,
         'callback' => [theme_manaselab\hook_callbacks::class, 'before_http_headers'],
     ],

@@ -16,7 +16,6 @@
 
 namespace theme_manaselab\output;
 
-use core\output\language_menu;
 use core\output\named_templatable;
 use core\output\renderable;
 use core\output\renderer_base;
@@ -24,6 +23,7 @@ use core\output\templatable;
 use core\url;
 use theme_manaselab\manaselab;
 use theme_manaselab\output\components\footer_institutional;
+use theme_manaselab\output\components\language_menu;
 use theme_manaselab\output\components\login_context;
 
 /**
@@ -102,7 +102,7 @@ class login_view implements named_templatable, renderable, templatable {
             'haslogo' => $logourl !== false,
             'logourl' => $logourl === false ? '' : $logourl->out(false),
             'backlabel' => get_string('login_backtosite', manaselab::COMPONENT),
-            'langmenu' => (new language_menu($page))->export_for_template($output),
+            'langmenu' => $output->render(new language_menu($page)),
             'logincontext' => $this->render_context_panel($output),
             // The sign-in layout is the one Boost layout that does not print
             // standard_after_main_region_html, so the footer is included here.

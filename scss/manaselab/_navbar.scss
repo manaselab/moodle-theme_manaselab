@@ -2,8 +2,8 @@
 //
 // The bar itself is Boost's; this restyles it and fixes the order of the mobile
 // bar, which Boost lays out as burger first and hides the logo below 768px.
-// The order of the desktop menu items is set in PHP, by the primary navigation
-// hook, not here.
+// The menu items come from the site configuration (custom menu items) and from
+// the core, not from the theme.
 
 .navbar.fixed-top {
     background-color: var(--manaselab-neutral-0);
@@ -12,6 +12,21 @@
 
 .navbar.fixed-top .divider {
     background-color: var(--manaselab-neutral-200);
+}
+
+// A visitor gets no menu: the public header of the prototype is brand, language,
+// Log in and Create account. The items are custom menu items of the site plus
+// whatever core items the administrator enables, and none of that distinguishes
+// visitors from members, so the session does the hiding here.
+.notloggedin .primary-navigation {
+    display: none;
+}
+
+// The burger opens a drawer that only holds that same menu. Its .d-block is
+// a Bootstrap utility, so its display can only be beaten with !important.
+.notloggedin .navbar-toggler {
+    // stylelint-disable-next-line declaration-no-important
+    display: none !important;
 }
 
 .navbar-brand {
@@ -73,7 +88,6 @@
     border-bottom-color: var(--manaselab-blue-600);
 }
 
-#usernavigation .langmenu .dropdown-toggle,
 #usernavigation .usermenu .dropdown-toggle {
     font-size: var(--manaselab-fs-300);
     font-weight: var(--manaselab-fw-medium);
@@ -89,9 +103,23 @@
     padding-inline: var(--manaselab-space-2);
 }
 
-// The divider Boost prints after the plugin slot would double the one after the
-// language menu once the button has moved past the user menu.
-.manaselab-navbar-signup + .divider {
+// The language menu opens the group on the right, ahead of the edit switch,
+// which is where the validated header puts it. Boost prints the plugin slot
+// after the switch, so this is the same trick as the Create account button above
+// and there is no Boost template to override for it.
+.navbar.fixed-top #usernavigation .manaselab-lang {
+    order: -1;
+}
+
+// Boost prints a divider behind the language menu of the core, which the theme
+// empties, and another behind the plugin slot. The second one is the separator
+// in front of the user menu and it falls where it should, so it stays. The one
+// behind the empty menu goes, and so does the one behind the plugin slot in the
+// single case where that slot holds nothing but the Create account button — a
+// site with one translation and registration open — because the button moves
+// past the user menu and would leave its divider heading the group.
+.manaselab-langmenu-core + .divider,
+#usernavigation:not(:has(.manaselab-lang)) .manaselab-navbar-signup + .divider {
     display: none;
 }
 
@@ -133,6 +161,13 @@
 @include media-breakpoint-down(sm) {
     .navbar-brand {
         font-size: var(--manaselab-fs-300);
+    }
+
+    // At the narrow end there is room for the globe but not for the name of the
+    // language. The button keeps its accessible name, which the visually hidden
+    // "Language" of the template carries.
+    .navbar.fixed-top .manaselab-lang__label {
+        display: none;
     }
 
     // A shorter logo leaves more of the row to the controls.

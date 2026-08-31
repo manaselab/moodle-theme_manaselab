@@ -121,6 +121,9 @@ final class scss_test extends advanced_testcase {
             '.manaselab-spinner',
             '.manaselab-band__inner',
             '.manaselab-navbar-signup',
+            '.manaselab-lang__btn',
+            '.manaselab-lang__menu',
+            '.manaselab-lang__code',
         ];
         foreach ($selectors as $selector) {
             $this->assertStringContainsString($selector, $css, "$selector is missing from the compiled CSS");

@@ -125,32 +125,54 @@ se reduce al institucional.
 |---|---|
 | Logotipo del pie de la portada | Logotipo sobre un panel blanco. Vacío significa que no hay bloque de marca. |
 | Facebook, Instagram, LinkedIn, YouTube | Dirección de cada perfil. La columna entera desaparece si no hay ninguno. |
-| URL de la política de privacidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
-| URL de la declaración de accesibilidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
-| URL de la página de contacto | Enlazada desde la fila legal. Vacía hace que el enlace escriba a la dirección de correo de contacto. |
-
-La columna *Plataforma* reutiliza las cuatro URL de navegación de la cabecera,
-así que cada área se configura una sola vez, y añade un enlace de acceso solo
-para quien no ha iniciado sesión.
-
-### Navegación
-
-El destino de cada uno de los cuatro elementos de plataforma de la cabecera. Un
-elemento con la URL vacía no se muestra, así que la cabecera se puede ir
-montando a medida que las áreas de la plataforma entran en servicio.
-
-| Ajuste | A dónde apunta |
-|---|---|
 | URL de comunidad | El área de comunidad (foros, grupos). |
 | URL de convocatorias | El listado de convocatorias. |
 | URL de formación | El listado de espacios de formación. |
 | URL de reserva de espacios | La actividad de reservas del Manas Makers Lab. |
+| URL de la política de privacidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
+| URL de la declaración de accesibilidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
+| URL de la página de contacto | Enlazada desde la fila legal. Vacía hace que el enlace escriba a la dirección de correo de contacto. |
 
-Se acepta tanto una dirección absoluta como una relativa a la raíz del sitio
-(por ejemplo `/mod/booking/view.php?id=12`).
+Las cuatro direcciones de plataforma construyen la columna *Plataforma* de este
+pie, que además lleva un enlace de acceso solo para quien no ha iniciado sesión.
+Se acepta tanto una dirección absoluta como una relativa a la raíz del sitio (por
+ejemplo `/mod/booking/view.php?id=12`), y una vacía retira su enlace.
 
 No hay ningún ajuste de color ni de tipografía a propósito: el sistema visual
 está cerrado por contraste y un ajuste permitiría romperlo.
+
+### Los elementos de la cabecera no son un ajuste del tema
+
+Los cuatro elementos de la plataforma de la cabecera son **elementos de menú
+personalizado del sitio**, y se configuran en *Administración del sitio ›
+Apariencia › Configuración avanzada del tema › Elementos de menú personalizados*
+(`/admin/settings.php?section=themesettingsadvanced`). El tema no añade nada a la
+barra de navegación. El formato es `texto|url|title|idiomas`, una línea por
+elemento y por idioma:
+
+```
+Community|/mod/forum/index.php||en
+Calls|/course/index.php||en
+Training|/course/||en
+Space bookings|/mod/booking/||en
+Comunidad|/mod/forum/index.php||es
+Convocatorias|/course/index.php||es
+```
+
+Dos consecuencias que conviene conocer:
+
+- Los elementos de menú personalizado se añaden **después** de los del núcleo,
+  Administración del sitio incluida. Un miembro lee Escritorio · Comunidad ·
+  Convocatorias · Formación · Reserva de espacios, que es el orden validado; un
+  administrador lee Administración del sitio en medio de esa lista.
+- La etiqueta de cada elemento se escribe en ese ajuste, así que vive en la base
+  de datos y no forma parte del paquete del tema: instalar el tema en otro sitio
+  no se lleva la cabecera consigo.
+
+**Un visitante no ve ningún menú.** La cabecera pública del diseño es marca,
+idioma, Acceder y Crear cuenta, y ni los elementos de menú personalizado ni los
+del núcleo pueden limitarse a usuarios con sesión, así que el tema oculta por CSS
+el menú primario entero (y su hamburguesa móvil) mientras no hay sesión.
 
 ## 🗑️ Desinstalación
 
@@ -169,21 +191,42 @@ ajustes se borran con el plugin.
 - Las seis carpetas de idioma están traducidas. `ru`, `ky` y `tr` son
   borradores de traducción pendientes de validar por un revisor nativo. Ninguna
   cadena visible se escribe nunca en una plantilla.
-- **El tema añade elementos, nunca los oculta.** Qué elementos del núcleo
-  aparecen (Inicio del sitio, Escritorio, Mis cursos) es decisión del
-  administrador, en *Administración del sitio → Apariencia → Navegación*. El tema
-  deja a propósito `$THEME->removedprimarynavitems` vacío en lugar de imponer su
-  criterio.
-- **La navegación vive en el tema.** `db/hooks.php` registra un callback en
-  `\core\hook\navigation\primary_extend` que inserta los cuatro elementos de la
-  plataforma en el orden exigido. Es atípico que un tema lleve lógica de
-  navegación; es la única vía para colocar un elemento *antes* del nodo
-  Escritorio del núcleo, porque `$CFG->custommenuitems` siempre añade al final.
-  El callback sale inmediatamente si el tema en uso es otro.
+- **El tema no toca la navegación primaria en PHP.** No registra ningún callback
+  de `primary_extend` y deja `$THEME->removedprimarynavitems` vacío, así que no
+  añade ni oculta ningún nodo. Los cuatro elementos de la plataforma son
+  elementos de menú personalizado del sitio (ver arriba) y qué elementos del
+  núcleo aparecen (Inicio del sitio, Escritorio, Mis cursos) es decisión del
+  administrador, en *Administración del sitio → Apariencia → Navegación*. La única
+  excepción es visual y por sesión, no por nodo: `_navbar.scss` oculta el menú
+  primario entero y su hamburguesa móvil para visitantes (`.notloggedin`), porque
+  la cabecera pública del diseño no lleva menú. El único
+  hook que conserva el tema es `before_http_headers`, que pone las pantallas de
+  aviso del flujo de acceso en la disposición de acceso.
 - **La cabecera extiende el renderer de Boost.** `theme_manaselab\output\core_renderer`
   extiende `theme_boost\output\core_renderer`, no `\core_renderer`, para que los
   cinco métodos que sobrescribe Boost sigan funcionando. Añade el botón «Crear
   cuenta» mediante `navbar_plugin_output()`.
+- **El selector de idioma de la barra es del tema.** El núcleo solo lo exporta
+  para anónimos y, en cuanto hay sesión, lo mete dentro del menú de usuario; la
+  plataforma lo quiere en la barra en los dos casos y con la forma del diseño
+  validado: un globo terráqueo con el idioma que se está leyendo y una fila por
+  idioma con su nombre y su código. Así que `navbar_plugin_output()` pinta
+  `theme_manaselab\output\components\language_menu` para todo el mundo, y
+  `templates/theme_boost/language_menu.mustache` vacía la copia del núcleo para
+  que en la barra haya un selector y solo uno. Qué idiomas ofrece, y si hay
+  selector siquiera, lo sigue respondiendo `\core\output\language_menu`: en un
+  sitio con una sola traducción, o con el selector desactivado, no se pinta nada.
+  La cabecera de acceso usa el mismo componente. En la barra, el selector abre el
+  grupo de la derecha, delante del interruptor de *Modo edición*: el renderer lo
+  pinta por delante de la campana y del globo de mensajes, que el núcleo mete en
+  el mismo hueco, y un `order: -1` lo adelanta al interruptor, que Boost pinta
+  antes del hueco.
+- **La entrada de idioma del menú de usuario se deja como está.** Quien tiene
+  sesión ve el idioma en la barra y dentro del menú de usuario. El núcleo monta
+  ese submenú con un `uniqid()`, así que ocultarlo obligaría a un selector que
+  depende de la posición del elemento en la lista; una entrada duplicada en un
+  desplegable sale más barata que una regla que se rompe el día que el núcleo
+  reordena ese menú.
 - **El pie institucional lo pinta un método del renderer.**
   `core_renderer::standard_after_main_region_html()` llama al padre y añade el
   pie, que Boost pinta debajo de `#page` en las disposiciones drawers, columns1 y
