@@ -103,10 +103,11 @@ Manas E-Lab**
 
 ### Portada
 
-La banda de convocatòries obertes es construeix a partir de cursos. Un curs és una
-convocatòria quan ho diuen els seus camps personalitzats de curs, i aquests camps
-són del lloc, no del tema. Es creen a **Administració del lloc › Cursos › Camps
-personalitzats de curs**, en una categoria anomenada *Manas E-Lab*:
+Les bandes de convocatòries obertes i d'espais d'aprenentatge es construeixen a
+partir de cursos. Un curs és una convocatòria o un espai d'aprenentatge quan ho
+diuen els seus camps personalitzats de curs, i aquests camps són del lloc, no del
+tema. Es creen a **Administració del lloc › Cursos › Camps personalitzats de
+curs**, en una categoria anomenada *Manas E-Lab*:
 
 | Camp | Nom curt | Tipus | Opcions |
 |---|---|---|---|
@@ -114,6 +115,7 @@ personalitzats de curs**, en una categoria anomenada *Manas E-Lab*:
 | Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Data | — |
 | Call closes | `callcloses` | Data | — |
+| Space languages | `spacelangs` | Text curt | `en`, `ru`, `ky`, `tr`, separades per comes |
 
 **Què és vinculant i què no.** El tema cerca els camps pel **nom curt**, a totes les
 categories, així que la categoria és organització per a qui manté el lloc, no part
@@ -127,14 +129,24 @@ opcions és segur.
 
 La columna *Camp* de dalt és només el que el lloc veu a l'editor de camps;
 escriu-la en l'idioma en què es mantingui el lloc. De les tres opcions de
-`spacetype` avui només es llegeix `call`: `training` i `project` hi són per a les
-dues bandes la capa de dades de les quals arriba després. Fins que els camps
-existeixin, la banda mostra el seu estat buit.
+`spacetype` avui es llegeixen `call` i `training`: `project` hi és per a l'aparador,
+la capa de dades del qual arriba després. Fins que els camps existeixin, cada banda
+mostra el seu estat buit.
+
+**Per què `spacelangs` és un camp de text.** El disseny l'anomena multiselecció, i
+aquest Moodle no té cap tipus de camp de curs de multiselecció: els tipus del nucli
+són casella, data, número, menú desplegable, text i àrea de text. Fins que el lloc
+n'instal·li un, els idiomes s'escriuen com una llista de claus separades per comes,
+en qualsevol ordre, per exemple `en,ru`. Una clau que el tema no coneix es descarta,
+així que una errada treu aquell idioma de la targeta i deixa la resta. També es
+llegeix un menú desplegable que contingui una de les quatre claus, per al lloc que
+prefereixi la validació a la llista.
 
 | Paràmetre | Què fa |
 |---|---|
 | Estats de convocatòria a la portada | Quins estats arriben a la portada, separats per comes i en l'ordre en què la banda els agrupa. Per defecte `open,soon,closed`. Un estat que el vocabulari no coneix es descarta en comptes de donar-se per bo. |
 | Convocatòries a la portada | Quantes targetes mostra la banda. Per defecte 6. La resta queden darrere d'un enllaç *Veure totes les convocatòries*, que només apareix si *URL de convocatòries* està configurada més avall. |
+| Espais d'aprenentatge a la portada | Quantes targetes mostra la banda. Per defecte 6. Un espai que passi d'aquest nombre no es mostra: aquesta banda no ofereix cap enllaç a la resta. |
 
 El paràmetre és tota la porta: un estat que no hi estigui anomenat no arriba mai a
 la portada, i per això el valor per defecte deixa fora draft, resolved i archived.
@@ -149,6 +161,16 @@ curs com a fons, sota un vel del blau institucional que manté llegible el text
 blanc sobre qualsevol fotografia. Només les convocatòries obertes porten el botó
 *Llegir la convocatòria*; una que està per arribar o ja tancada es llegeix, no
 s'obre.
+
+La banda d'espais d'aprenentatge llegeix els cursos el tipus d'espai dels quals és
+`training`, en ordre alfabètic per nom i amb la mateixa porta pública: només cursos
+visibles, sense consultar matrícula, rol ni sessió. La seva targeta mostra la
+imatge de resum del curs, el nom complet, el resum del curs retallat a dues línies,
+quantes unitats té el curs i en quins idiomes s'imparteix, i porta el botó *Obrir
+l'espai*, que és el seu únic enllaç. Una unitat és una activitat del curs que un
+visitant veuria llistada: ni amagada, ni en una secció amagada, ni sigil·losa. Els
+idiomes s'escriuen en el seu propi idioma —English, Русский, Кыргызча, Türkçe— a
+totes les versions de la plataforma, i no es tradueixen mai.
 
 ### Peu institucional
 
@@ -454,6 +476,14 @@ seus ajustos s'esborren amb el plugin.
   utilitat `d-none` per sota de 768 px, el `display: none` de la qual és
   `!important`, així que mostrar el logotip en pantalla estreta no es pot fer
   sense ell. Va marcat amb un comentari.
+- **Se sobreescriu una plantilla del nucli: `core_calendar/upcoming_mini`.** El
+  disseny validat posa una caixa de data —mes sobre dia— on el nucli posa la icona
+  de l'activitat, i el nucli pinta la data de l'esdeveniment com una sola cadena,
+  així que el CSS no la pot partir. La còpia de `templates/core_calendar/` canvia
+  aquell únic element i res més, i la caixa és decorativa: la data completa es
+  continua llegint sota el títol. Una actualització de Moodle que toqui aquella
+  plantilla s'ha de fusionar en aquesta còpia. Tota la resta dels dos blocs natius
+  de la banda de portada és CSS, a `scss/manaselab/_blocks.scss`.
 
 ```bash
 # Tests unitaris

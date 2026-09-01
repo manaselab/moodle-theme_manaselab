@@ -103,10 +103,11 @@ Manas E-Lab**
 
 ### Portada
 
-La banda de convocatorias abiertas se construye a partir de cursos. Un curso es
-una convocatoria cuando lo dicen sus campos personalizados de curso, y esos campos
-son del sitio, no del tema. Se crean en **Administración del sitio › Cursos ›
-Campos personalizados de curso**, en una categoría llamada *Manas E-Lab*:
+Las bandas de convocatorias abiertas y de espacios de aprendizaje se construyen a
+partir de cursos. Un curso es una convocatoria o un espacio de aprendizaje cuando
+lo dicen sus campos personalizados de curso, y esos campos son del sitio, no del
+tema. Se crean en **Administración del sitio › Cursos › Campos personalizados de
+curso**, en una categoría llamada *Manas E-Lab*:
 
 | Campo | Nombre corto | Tipo | Opciones |
 |---|---|---|---|
@@ -114,6 +115,7 @@ Campos personalizados de curso**, en una categoría llamada *Manas E-Lab*:
 | Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Fecha | — |
 | Call closes | `callcloses` | Fecha | — |
+| Space languages | `spacelangs` | Texto corto | `en`, `ru`, `ky`, `tr`, separadas por comas |
 
 **Qué es vinculante y qué no.** El tema busca los campos por **nombre corto**, en
 todas las categorías, así que la categoría es organización para quien mantiene el
@@ -127,14 +129,24 @@ cursos de la banda, en silencio. Reordenar las opciones es seguro.
 
 La columna *Campo* de arriba es solo lo que el sitio ve en el editor de campos;
 escríbela en el idioma en que se mantenga el sitio. De las tres opciones de
-`spacetype` hoy solo se lee `call`: `training` y `project` están para las dos
-bandas cuya capa de datos llega después. Hasta que los campos existan, la banda
-muestra su estado vacío.
+`spacetype` hoy se leen `call` y `training`: `project` está para la vitrina, cuya
+capa de datos llega después. Hasta que los campos existan, cada banda muestra su
+estado vacío.
+
+**Por qué `spacelangs` es un campo de texto.** El diseño lo llama multiselección, y
+este Moodle no tiene ningún tipo de campo de curso multiselección: los tipos del
+núcleo son casilla, fecha, número, menú desplegable, texto y área de texto. Hasta
+que el sitio instale uno, los idiomas se escriben como una lista de claves
+separadas por comas, en cualquier orden, por ejemplo `en,ru`. Una clave que el tema
+no conoce se descarta, así que una errata quita ese idioma de la tarjeta y deja el
+resto. También se lee un menú desplegable que contenga una de las cuatro claves,
+para el sitio que prefiera la validación a la lista.
 
 | Ajuste | Qué hace |
 |---|---|
 | Estados de convocatoria en la portada | Qué estados llegan a la portada, separados por comas y en el orden en que la banda los agrupa. Por defecto `open,soon,closed`. Un estado que el vocabulario no conoce se descarta en vez de darse por bueno. |
 | Convocatorias en la portada | Cuántas tarjetas muestra la banda. Por defecto 6. El resto quedan tras un enlace *Ver todas las convocatorias*, que solo aparece si *URL de convocatorias* está configurada más abajo. |
+| Espacios de aprendizaje en la portada | Cuántas tarjetas muestra la banda. Por defecto 6. Un espacio que pase de ese número no se muestra: esta banda no ofrece enlace al resto. |
 
 El ajuste es toda la puerta: un estado que no esté nombrado en él no llega nunca a
 la portada, y por eso el valor por defecto deja fuera draft, resolved y archived.
@@ -149,6 +161,16 @@ resumen del curso como fondo, bajo un velo del azul institucional que mantiene
 legible el texto blanco sobre cualquier fotografía. Solo las convocatorias
 abiertas llevan el botón *Leer la convocatoria*; una que está por llegar o ya
 cerrada se lee, no se abre.
+
+La banda de espacios de aprendizaje lee los cursos cuyo tipo de espacio es
+`training`, en orden alfabético por nombre y con la misma puerta pública: solo
+cursos visibles, sin consultar matriculación, rol ni sesión. Su tarjeta muestra la
+imagen de resumen del curso, el nombre completo, el resumen del curso recortado a
+dos líneas, cuántas unidades tiene el curso y en qué idiomas se imparte, y lleva el
+botón *Abrir el espacio*, que es su único enlace. Una unidad es una actividad del
+curso que un visitante vería listada: ni oculta, ni en una sección oculta, ni
+sigilosa. Los idiomas se escriben en su propio idioma —English, Русский, Кыргызча,
+Türkçe— en todas las versiones de la plataforma, y no se traducen nunca.
 
 ### Pie institucional
 
@@ -455,6 +477,14 @@ ajustes se borran con el plugin.
   utilidad `d-none` por debajo de 768 px, cuyo `display: none` es `!important`,
   así que mostrar el logotipo en pantalla estrecha no se puede hacer sin él. Va
   marcado con un comentario.
+- **Se sobrescribe una plantilla del núcleo: `core_calendar/upcoming_mini`.** El
+  diseño validado pone una caja de fecha —mes sobre día— donde el núcleo pone el
+  icono de la actividad, y el núcleo pinta la fecha del evento como una sola
+  cadena, así que el CSS no puede partirla. La copia de `templates/core_calendar/`
+  cambia ese único elemento y nada más, y la caja es decorativa: la fecha completa
+  se sigue leyendo bajo el título. Una actualización de Moodle que toque esa
+  plantilla hay que fusionarla en esta copia. Todo lo demás de los dos bloques
+  nativos de la banda de portada es CSS, en `scss/manaselab/_blocks.scss`.
 
 ```bash
 # Tests unitarios

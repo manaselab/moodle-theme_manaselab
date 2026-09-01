@@ -28,8 +28,10 @@ use core\output\templatable;
 use core\url;
 use theme_manaselab\manaselab;
 use theme_manaselab\models\call;
+use theme_manaselab\models\space;
 use theme_manaselab\output\components\band;
 use theme_manaselab\output\components\card_call;
+use theme_manaselab\output\components\card_space;
 use theme_manaselab\output\components\empty_state;
 use theme_manaselab\output\components\status_pill;
 
@@ -38,9 +40,9 @@ use theme_manaselab\output\components\status_pill;
  *
  * The bands the consortium edits on its own are block regions of the theme; the
  * bands built from data are rendered here from the three arrays the constructor
- * takes. Calls arrive as models and are turned into cards here; spaces and the
- * showcase still arrive as cards, because their data layer does not exist yet.
- * An empty band renders its validated empty state.
+ * takes. Calls and learning spaces arrive as models and are turned into cards
+ * here; the showcase still arrives as cards, because its data layer does not exist
+ * yet. An empty band renders its validated empty state.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -68,7 +70,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
      *
      * @param string $bodyattributes Attributes of the body element, already built by the renderer.
      * @param array  $calls          Calls of the open calls band, each a call model, in reading order.
-     * @param array  $spaces         Cards of the training spaces band, each a card_space.
+     * @param array  $spaces         Spaces of the learning spaces band, each a space model, in reading order.
      * @param array  $projects       Cards of the project showcase band, each a card_project.
      */
     public function __construct(
@@ -76,7 +78,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
         private readonly string $bodyattributes = '',
         /** @var array Calls of the open calls band, each a call model, in reading order. */
         private readonly array $calls = [],
-        /** @var array Cards of the training spaces band, each a card_space. */
+        /** @var array Spaces of the learning spaces band, each a space model, in reading order. */
         private readonly array $spaces = [],
         /** @var array Cards of the project showcase band, each a card_project. */
         private readonly array $projects = [],
@@ -136,7 +138,12 @@ class frontpage_view implements named_templatable, renderable, templatable {
             'hasnews' => $newsblocks !== '',
             'newsblocks' => $newsblocks,
             'calls' => $this->render_calls($output),
-            'spaces' => $this->render_band($output, 'spaces', $this->spaces, '3'),
+            'spaces' => $this->render_band(
+                $output,
+                'spaces',
+                array_map(self::build_space_card(...), $this->spaces),
+                '3',
+            ),
             'projects' => $this->render_band($output, 'projects', $this->projects, '4'),
         ] + $this->export_site_tools($output);
     }
@@ -276,6 +283,52 @@ class frontpage_view implements named_templatable, renderable, templatable {
             url: $item->get_url(),
             actionlabel: $isopen ? get_string('card_call_action', $component) : '',
             actionname: $isopen ? get_string('card_call_action_name', $component, $name) : '',
+            imageurl: $item->get_image_url(),
+            meta: $meta,
+        );
+    }
+
+    /**
+     * The card of one learning space.
+     *
+     * The number of units and the languages lead with an icon that says nothing on
+     * its own, so each row carries its words: the unit count names what it counts,
+     * and the languages take a hidden label, since a list of language names does
+     * not say by itself what it is a list of. The languages lead with the globe of
+     * the language menu, which is the mark the platform uses for a language.
+     *
+     * @param  space      $item The space.
+     * @return card_space       Its card.
+     */
+    private static function build_space_card(space $item): card_space {
+        $component = manaselab::COMPONENT;
+        $name = $item->get_name();
+        $meta = [];
+
+        if ($item->units > 0) {
+            $meta[] = [
+                'icon' => 'fa-solid fa-layer-group',
+                'text' => $item->units === 1
+                    ? get_string('card_space_unit', $component)
+                    : get_string('card_space_units', $component, $item->units),
+            ];
+        }
+
+        $languages = $item->get_language_names();
+        if ($languages !== []) {
+            $meta[] = [
+                'globe' => true,
+                'label' => get_string('card_space_languages', $component),
+                'text' => implode(' · ', $languages),
+            ];
+        }
+
+        return new card_space(
+            title: $name,
+            summary: $item->get_summary(),
+            url: $item->get_url(),
+            actionlabel: get_string('card_space_action', $component),
+            actionname: get_string('card_space_action_name', $component, $name),
             imageurl: $item->get_image_url(),
             meta: $meta,
         );

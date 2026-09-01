@@ -1,0 +1,153 @@
+// The two native blocks of the front page band: Upcoming events and Latest
+// announcements. Only inside that band: the same blocks keep the look of the core
+// anywhere else on the site. What each rule can and cannot reach is in
+// decisions.md (learning spaces band, native blocks).
+
+.manaselab-frontpage__region--news .block .card-title {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-700);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-frontpage__region--news .block .footer {
+    margin-top: var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-200);
+}
+
+.manaselab-frontpage__region--news .block .footer a {
+    color: var(--manaselab-blue-600);
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .activityiconcontainer {
+    display: none;
+}
+
+.manaselab-datebox {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 52px;
+    overflow: hidden;
+    font-family: var(--manaselab-font-display);
+    line-height: 1;
+    text-align: center;
+    border: 1px solid var(--manaselab-blue-600);
+    border-radius: var(--manaselab-radius-sm);
+}
+
+.manaselab-datebox__month {
+    padding-block: var(--manaselab-space-2);
+    font-size: var(--manaselab-fs-100);
+    font-weight: var(--manaselab-fw-bold);
+    color: var(--manaselab-neutral-0);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background-color: var(--manaselab-blue-600);
+}
+
+.manaselab-datebox__day {
+    padding-block: var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-500);
+    font-weight: var(--manaselab-fw-bold);
+    color: var(--manaselab-neutral-900);
+    background-color: var(--manaselab-neutral-0);
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event {
+    --bs-border-color: var(--manaselab-neutral-100);
+
+    align-items: flex-start;
+    gap: var(--manaselab-space-5);
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event:last-child {
+    --bs-border-color: transparent;
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 {
+    margin-bottom: var(--manaselab-space-2);
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-400);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-neutral-900);
+    text-decoration: none;
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a:hover {
+    color: var(--manaselab-blue-700);
+    text-decoration: underline;
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date {
+    font-size: var(--manaselab-fs-200);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a:hover {
+    color: var(--manaselab-blue-700);
+    text-decoration: underline;
+}
+
+.manaselab-frontpage__region--news .block_news_items ul.unlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post {
+    padding-block: var(--manaselab-space-4);
+    border-bottom: 1px solid var(--manaselab-neutral-100);
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post:last-child {
+    border-bottom: 0;
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .head {
+    display: block;
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .head .name {
+    display: none;
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .head .date {
+    font-size: var(--manaselab-fs-200);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .info {
+    margin-top: var(--manaselab-space-2);
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .info a {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-400);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-blue-600);
+    text-decoration: none;
+}
+
+.manaselab-frontpage__region--news .block_news_items li.post .info a:hover {
+    color: var(--manaselab-blue-700);
+    text-decoration: underline;
+}
+
+.manaselab-frontpage__region--news .block_news_items .newlink {
+    margin-bottom: var(--manaselab-space-2);
+    font-size: var(--manaselab-fs-200);
+}

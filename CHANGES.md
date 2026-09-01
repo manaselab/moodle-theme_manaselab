@@ -112,6 +112,20 @@ into the first release section when 0.1.0 is tagged.
   over the brightest image a manager could upload. Only an open call carries the
   *Read the call* button, which has a solid white face with the action blue on
   it, and its accessible name carries the name of the call.
+- **The learning spaces band reads real data** — the same data layer reads the
+  courses the site has classified as training spaces, in alphabetical order, and
+  its card shows the course summary image, the name, the summary cut at two lines,
+  how many units the course has and the languages it is taught in. A unit is an
+  activity a visitor would see listed: not hidden, not in a hidden section and not
+  stealth. They are read with `get_fast_modinfo()`, and the count is the same for
+  everybody, since the band is public. Only visible courses are read and no session, enrolment or role is
+  consulted.
+- **A fifth course custom field, `spacelangs`** — the languages a space is taught
+  in, written as a comma separated list of the keys `en`, `ru`, `ky` and `tr`. The
+  names are printed in their own language — English, Русский, Кыргызча, Türkçe —
+  and are never translated.
+- **A third front page setting** — how many learning spaces the band shows, 6 by
+  default. This band offers no link to the rest.
 
 ### Changed
 
@@ -154,9 +168,21 @@ into the first release section when 0.1.0 is tagged.
   of the layout carries one on every screen of the flow.
 - Multi-factor authentication and age verification also run on this layout and
   get the form on its own, without a context panel.
-- The learning spaces and project showcase bands still ship with empty arrays:
-  their data layer is a separate piece of work, so they show their empty state.
-- The four course custom fields the open calls band reads are created by the
+- The two native blocks of the front page band — Upcoming events and Latest
+  announcements — are restyled with CSS only, and only inside that band. The one
+  exception is the date box of an event: the core prints the date as a single
+  string, so `core_calendar/upcoming_mini` is overridden to put the day and the
+  month where the activity icon was. It is the only template of the core the theme
+  overrides, and it changes nothing but that element.
+- The project showcase band still ships with an empty array: its data layer is a
+  separate piece of work, so it shows its empty state.
+- `spacelangs` is a short text field, not a multi-select: Moodle has no
+  multi-select course field type. A key the theme does not know is dropped, so a
+  typo takes that language off the card and leaves the rest. A drop-down menu
+  holding one of the four keys is read too.
+- The learning space card carries no modality label (*Self-paced*, *Makerspace*),
+  which the prototype shows: no custom field holds that information yet.
+- The five course custom fields the front page bands read are created by the
   site, in a category named *Manas E-Lab*, not by the theme. Their options are
   stored as neutral English keys and translated by the theme, so renaming an
   option in the field definition takes the course out of the band. Until the

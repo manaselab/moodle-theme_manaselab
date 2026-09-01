@@ -17,6 +17,8 @@
 namespace theme_manaselab\models;
 
 use core_course\customfield\course_handler;
+use core_course_category;
+use core_course_list_element;
 use core_customfield\field_controller;
 
 /**
@@ -46,11 +48,20 @@ class course_fields {
     /** @var string Short name of the field that holds the day a call closes. */
     public const CALL_CLOSES = 'callcloses';
 
+    /** @var string Short name of the field that holds the languages a space is taught in. */
+    public const SPACE_LANGS = 'spacelangs';
+
     /** @var string Option of SPACE_TYPE that marks a course as a call. */
     public const TYPE_CALL = 'call';
 
+    /** @var string Option of SPACE_TYPE that marks a course as a training space. */
+    public const TYPE_TRAINING = 'training';
+
     /** @var array<string, field_controller>|null Fields of the course handler by short name, for this request. */
     private static ?array $fields = null;
+
+    /** @var core_course_list_element[]|null Courses of the site with their fields already read, for this request. */
+    private static ?array $courses = null;
 
     /**
      * One field of the course handler.
@@ -67,18 +78,6 @@ class course_fields {
         }
 
         return self::$fields[$shortname] ?? null;
-    }
-
-    /**
-     * The identifier of one field, to join its rows of customfield_data.
-     *
-     * @param  string   $shortname Short name of the field.
-     * @return int|null            The identifier, or null when the site has not created the field.
-     */
-    public static function get_id(string $shortname): ?int {
-        $field = self::get($shortname);
-
-        return $field === null ? null : (int) $field->get('id');
     }
 
     /**
@@ -100,11 +99,72 @@ class course_fields {
     }
 
     /**
-     * Forgets the fields read in this request.
+     * The neutral key of the option a select field has stored.
+     *
+     * @param  string      $shortname Short name of the field.
+     * @param  int         $value     The value read from the database.
+     * @return string|null            The key of that option, or null when the field or the option is missing.
+     */
+    public static function get_option_key(string $shortname, int $value): ?string {
+        $field = self::get($shortname);
+        if ($field === null || !method_exists($field, 'get_options')) {
+            return null;
+        }
+
+        $options = $field->get_options();
+
+        return isset($options[$value]) ? (string) $options[$value] : null;
+    }
+
+    /**
+     * Every course of the site, with its custom fields already read.
+     *
+     * The core reads the courses of a category, not the courses that hold a value of
+     * a custom field, so the bands filter in memory over this list. It is read once
+     * per request and shared by all of them, and the core resolves it in bulk: the
+     * identifiers come from the category cache, the contexts are preloaded with the
+     * records and the custom fields of the whole set are read in one go.
+     *
+     * @return core_course_list_element[] The courses, by identifier.
+     */
+    public static function get_courses(): array {
+        if (self::$courses === null) {
+            self::$courses = core_course_category::top()->get_courses([
+                'recursive' => true,
+                'summary' => true,
+                'customfields' => true,
+            ]);
+        }
+
+        return self::$courses;
+    }
+
+    /**
+     * The value every custom field holds for one course, by short name.
+     *
+     * A field the course has never been given a value for answers with the default
+     * of the field, which for a select is the empty option and for a text is the
+     * empty string.
+     *
+     * @param  core_course_list_element $course The course.
+     * @return array                            The stored value of each field, by short name.
+     */
+    public static function get_values(core_course_list_element $course): array {
+        $values = [];
+        foreach ($course->get_custom_fields() as $data) {
+            $values[$data->get_field()->get('shortname')] = $data->get_value();
+        }
+
+        return $values;
+    }
+
+    /**
+     * Forgets the fields and the courses read in this request.
      *
      * @return void
      */
     public static function reset_caches(): void {
         self::$fields = null;
+        self::$courses = null;
     }
 }

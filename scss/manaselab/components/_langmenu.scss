@@ -33,8 +33,12 @@
     border-color: var(--manaselab-blue-600);
 }
 
-.manaselab-lang__globe {
+.manaselab-globe {
     flex: none;
+}
+
+.manaselab-lang__globe {
+    font-size: 18px;
     color: var(--manaselab-blue-600);
 }
 

@@ -72,20 +72,18 @@ class call {
      * Every call the site publishes in the given states, grouped and ordered for the front page.
      *
      * The whole set is read, not the first few, because the caller needs to know
-     * whether there is anything beyond the cards it shows. The filter is narrow
-     * enough that the set is a handful of courses.
+     * whether there is anything beyond the cards it shows. The courses and their
+     * custom fields come from the core, which reads them in bulk and once per
+     * request; the filtering happens here, because the core has no reader that
+     * returns the courses holding a value of a custom field.
      *
      * @param  string[] $states Visible states, in the order they are grouped by.
      * @return self[]           The calls, or nothing when the site has not created the fields.
      */
     public static function find_published(array $states): array {
-        global $DB;
-
-        $typefield = course_fields::get_id(course_fields::SPACE_TYPE);
-        $statefield = course_fields::get_id(course_fields::CALL_STATUS);
         $calltype = course_fields::get_option_value(course_fields::SPACE_TYPE, course_fields::TYPE_CALL);
 
-        if ($typefield === null || $statefield === null || $calltype === null) {
+        if ($calltype === null) {
             return [];
         }
 
@@ -101,36 +99,25 @@ class call {
             return [];
         }
 
-        [$statesql, $params] = $DB->get_in_or_equal(array_keys($wanted), SQL_PARAMS_NAMED, 'state');
-
-        $sql = "SELECT c.id, c.fullname, s.intvalue AS state, o.intvalue AS opens, l.intvalue AS closes
-                  FROM {course} c
-                  JOIN {customfield_data} t ON t.instanceid = c.id AND t.fieldid = :typefield
-                  JOIN {customfield_data} s ON s.instanceid = c.id AND s.fieldid = :statefield
-             LEFT JOIN {customfield_data} o ON o.instanceid = c.id AND o.fieldid = :opensfield
-             LEFT JOIN {customfield_data} l ON l.instanceid = c.id AND l.fieldid = :closesfield
-                 WHERE c.visible = 1
-                       AND c.id <> :siteid
-                       AND t.intvalue = :calltype
-                       AND s.intvalue $statesql";
-
-        $params += [
-            'typefield' => $typefield,
-            'statefield' => $statefield,
-            'opensfield' => course_fields::get_id(course_fields::CALL_OPENS) ?? 0,
-            'closesfield' => course_fields::get_id(course_fields::CALL_CLOSES) ?? 0,
-            'siteid' => SITEID,
-            'calltype' => $calltype,
-        ];
-
         $calls = [];
-        foreach ($DB->get_records_sql($sql, $params) as $record) {
+        foreach (course_fields::get_courses() as $course) {
+            $values = course_fields::get_values($course);
+            $state = (int) ($values[course_fields::CALL_STATUS] ?? 0);
+
+            if (
+                !$course->visible
+                || (int) ($values[course_fields::SPACE_TYPE] ?? 0) !== $calltype
+                || !isset($wanted[$state])
+            ) {
+                continue;
+            }
+
             $calls[] = new self(
-                courseid: (int) $record->id,
-                name: (string) $record->fullname,
-                state: $wanted[(int) $record->state],
-                opens: empty($record->opens) ? null : (int) $record->opens,
-                closes: empty($record->closes) ? null : (int) $record->closes,
+                courseid: (int) $course->id,
+                name: (string) $course->fullname,
+                state: $wanted[$state],
+                opens: empty($values[course_fields::CALL_OPENS]) ? null : (int) $values[course_fields::CALL_OPENS],
+                closes: empty($values[course_fields::CALL_CLOSES]) ? null : (int) $values[course_fields::CALL_CLOSES],
             );
         }
 

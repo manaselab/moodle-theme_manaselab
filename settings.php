@@ -24,6 +24,7 @@
 
 use theme_manaselab\manaselab;
 use theme_manaselab\models\call;
+use theme_manaselab\models\space;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -50,6 +51,15 @@ if ($ADMIN->fulltree) {
         get_string(manaselab::SETTING_CALL_LIMIT, 'theme_manaselab'),
         get_string(manaselab::SETTING_CALL_LIMIT . '_desc', 'theme_manaselab'),
         call::DEFAULT_LIMIT,
+        PARAM_INT
+    );
+    $page->add($setting);
+
+    $setting = new admin_setting_configtext(
+        'theme_manaselab/' . manaselab::SETTING_SPACE_LIMIT,
+        get_string(manaselab::SETTING_SPACE_LIMIT, 'theme_manaselab'),
+        get_string(manaselab::SETTING_SPACE_LIMIT . '_desc', 'theme_manaselab'),
+        space::DEFAULT_LIMIT,
         PARAM_INT
     );
     $page->add($setting);

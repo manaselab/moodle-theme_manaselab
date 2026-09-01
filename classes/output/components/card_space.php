@@ -23,7 +23,11 @@ use core\output\templatable;
 use core\url;
 
 /**
- * Card of one training space of the front page: kind, name, what it teaches and how to open it.
+ * Card of one learning space of the front page: name, what it teaches and how to open it.
+ *
+ * The action is the only link of the card, so its accessible name carries the name
+ * of the space, and the image is decorative because the title already says which
+ * space this is.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -33,31 +37,28 @@ class card_space implements named_templatable, renderable, templatable {
     /**
      * Constructor.
      *
-     * @param string            $title       Name of the space, as plain text.
-     * @param string            $summary     What the space teaches, as plain text.
-     * @param taxonomy_tag|null $kind        How the space is followed, as a taxonomy tag.
-     * @param url|null          $url         Page of the space.
-     * @param string            $actionlabel Label of the link to the space, already translated.
-     * @param string            $imageurl    Address of the image of the space.
-     * @param string            $imagealt    Text alternative of the image, empty when decorative.
-     * @param array             $meta        Rows of detail, each with an icon and a text key.
+     * @param string   $title       Name of the space, as plain text.
+     * @param string   $summary     What the space teaches, as plain text.
+     * @param url|null $url         Page of the space.
+     * @param string   $actionlabel Label of the link to the space, already translated.
+     * @param string   $actionname  Accessible name of that link, which names the space.
+     * @param string   $imageurl    Address of the image of the space.
+     * @param array    $meta        Rows of detail, each with an icon, a text and an optional hidden label.
      */
     public function __construct(
         /** @var string Name of the space, as plain text. */
         private readonly string $title,
         /** @var string What the space teaches, as plain text. */
         private readonly string $summary = '',
-        /** @var taxonomy_tag|null How the space is followed, as a taxonomy tag. */
-        private readonly ?taxonomy_tag $kind = null,
         /** @var url|null Page of the space. */
         private readonly ?url $url = null,
         /** @var string Label of the link to the space, already translated. */
         private readonly string $actionlabel = '',
+        /** @var string Accessible name of that link, which names the space. */
+        private readonly string $actionname = '',
         /** @var string Address of the image of the space. */
         private readonly string $imageurl = '',
-        /** @var string Text alternative of the image, empty when decorative. */
-        private readonly string $imagealt = '',
-        /** @var array Rows of detail, each with an icon and a text key. */
+        /** @var array Rows of detail, each with an icon, a text and an optional hidden label. */
         private readonly array $meta = [],
     ) {
     }
@@ -84,14 +85,12 @@ class card_space implements named_templatable, renderable, templatable {
         return [
             'title' => $this->title,
             'summary' => $this->summary,
-            'haskind' => $this->kind !== null,
-            'kind' => $this->kind === null ? '' : $output->render($this->kind),
             'url' => $target,
             'hasaction' => $target !== null && $this->actionlabel !== '',
             'actionlabel' => $this->actionlabel,
+            'actionname' => $this->actionname,
             'hasimage' => $this->imageurl !== '',
             'imageurl' => $this->imageurl,
-            'imagealt' => $this->imagealt,
             'hasmeta' => $this->meta !== [],
             'meta' => $this->meta,
         ];

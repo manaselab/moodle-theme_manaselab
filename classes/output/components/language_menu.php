@@ -99,6 +99,7 @@ class language_menu implements named_templatable, renderable, templatable {
 
         return [
             'hasmenu' => true,
+            'globeclass' => 'manaselab-lang__globe',
             'current' => self::native_name($current, $menu['title']),
             'items' => $items,
         ];

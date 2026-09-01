@@ -20,6 +20,7 @@ use coding_exception;
 use core\output\theme_config;
 use core\url;
 use theme_manaselab\models\call;
+use theme_manaselab\models\space;
 
 /**
  * Typed access to the settings of the Manas E-Lab theme.
@@ -61,6 +62,9 @@ class manaselab {
 
     /** @var string Setting that holds how many calls the front page shows. */
     public const SETTING_CALL_LIMIT = 'frontpage_call_limit';
+
+    /** @var string Setting that holds how many learning spaces the front page shows. */
+    public const SETTING_SPACE_LIMIT = 'frontpage_space_limit';
 
     /**
      * The configured target of one of the areas of the platform.
@@ -212,6 +216,17 @@ class manaselab {
         $limit = (int) get_config(self::COMPONENT, self::SETTING_CALL_LIMIT);
 
         return $limit > 0 ? $limit : call::DEFAULT_LIMIT;
+    }
+
+    /**
+     * How many learning spaces the front page shows.
+     *
+     * @return int The configured number, or the default when it is not a positive number.
+     */
+    public static function get_frontpage_space_limit(): int {
+        $limit = (int) get_config(self::COMPONENT, self::SETTING_SPACE_LIMIT);
+
+        return $limit > 0 ? $limit : space::DEFAULT_LIMIT;
     }
 
     /**

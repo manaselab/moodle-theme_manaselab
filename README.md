@@ -101,10 +101,11 @@ not depend on an external network.
 
 ### Front page
 
-The band of open calls is built from courses. A course is a call when its course
-custom fields say so, and those fields belong to the site, not to the theme.
-Create them under **Site administration › Courses › Course custom fields**, in a
-category named *Manas E-Lab*:
+The bands of open calls and of learning spaces are built from courses. A course
+is a call or a learning space when its course custom fields say so, and those
+fields belong to the site, not to the theme. Create them under **Site
+administration › Courses › Course custom fields**, in a category named
+*Manas E-Lab*:
 
 | Field | Short name | Type | Options |
 |---|---|---|---|
@@ -112,6 +113,7 @@ category named *Manas E-Lab*:
 | Call status | `callstatus` | Drop-down menu | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Date | — |
 | Call closes | `callcloses` | Date | — |
+| Space languages | `spacelangs` | Short text | `en`, `ru`, `ky`, `tr`, separated by commas |
 
 **What is load-bearing, and what is not.** The theme looks the fields up by
 **short name**, across every category, so the category is organisation for whoever
@@ -124,14 +126,23 @@ through its own language strings. Renaming an option in the field definition tak
 its courses out of the band, silently. Reordering the options is safe.
 
 The *Name* column above is only what the site sees in the field editor; write it in
-whatever language the site is maintained in. Of the three `spacetype` options only
-`call` is read today — `training` and `project` are there for the two bands whose
-data layer comes later. Until the fields exist the band shows its empty state.
+whatever language the site is maintained in. Of the three `spacetype` options
+`call` and `training` are read today — `project` is there for the showcase, whose
+data layer comes later. Until the fields exist each band shows its empty state.
+
+**Why `spacelangs` is a text field.** The design calls it a multi-select, and this
+Moodle has no multi-select course field type: the core field types are checkbox,
+date, number, drop-down menu, text and text area. Until the site installs one, the
+languages are typed as a list of keys separated by commas, in any order, for
+instance `en,ru`. A key the theme does not know is dropped, so a typo takes that
+language off the card and leaves the rest. A drop-down menu holding one of the four
+keys is read too, which covers a site that prefers the validation to the list.
 
 | Setting | What it does |
 |---|---|
 | Call states on the front page | Which states reach the front page, comma separated, in the order the band groups them by. Default `open,soon,closed`. A state the vocabulary does not know is dropped rather than trusted. |
 | Calls on the front page | How many cards the band shows. Default 6. The rest sit behind a *See all calls* link, which only appears when *Calls URL* is set below. |
+| Learning spaces on the front page | How many cards the band shows. Default 6. A space beyond that number is simply not shown: this band offers no link to the rest. |
 
 The setting is the whole gate: a state that is not named in it never reaches the
 front page, which is why the default leaves out draft, resolved and archived.
@@ -144,6 +155,16 @@ full name of the course, the two dates on a line each, and the course summary
 image as its background, under a veil of the institutional blue that keeps the
 white text readable over any photograph. Only an open call carries the *Read the
 call* button; a call that is coming soon or already closed is read, not opened.
+
+The band of learning spaces reads the courses whose space type is `training`, in
+alphabetical order by name and under the same public gate: visible courses only,
+no enrolment, role or session consulted. Its card shows the course summary image,
+the full name, the course summary cut at two lines, how many units the course has
+and the languages it is taught in, and carries the *Open space* button, which is
+its only link. A unit is an activity of the course a visitor would see listed:
+one that is not hidden, not in a hidden section and not stealth. The languages are
+written in their own language — English, Русский, Кыргызча, Türkçe — in every
+version of the platform, and are never translated.
 
 ### Institutional footer
 
@@ -441,6 +462,14 @@ the plugin.
 - **One `!important` in `scss/manaselab/_navbar.scss`.** Boost's brand carries the
   `d-none` utility below 768px, whose `display: none` is `!important`, so showing
   the logo on a narrow screen cannot be done without it. Marked with a comment.
+- **One template of the core is overridden: `core_calendar/upcoming_mini`.** The
+  validated design puts a date box — month over day — where the core puts the
+  activity icon, and the core prints the date of an event as a single string, so
+  CSS cannot split it. The copy in `templates/core_calendar/` changes that one
+  element and nothing else, and the box is decorative: the whole date is still
+  read out below the title. A Moodle update that changes that template has to be
+  merged into this copy. Everything else about the two native blocks of the front
+  page band is CSS, in `scss/manaselab/_blocks.scss`.
 
 ```bash
 # Unit tests
