@@ -1,9 +1,4 @@
-// Typography of the Manas E-Lab theme.
-//
-// The families, the ten size steps and the h1-h6 sizes already reach Bootstrap
-// through the variables in pre.scss. What is left here is what Bootstrap has no
-// variable for: the reading line height, the heading letter spacing, the display
-// weight of h1, the reading measure and the size-step utility classes.
+// Typography.
 
 body {
     line-height: var(--manaselab-lh-body);
@@ -24,8 +19,6 @@ h1 {
     line-height: var(--manaselab-lh-tight);
 }
 
-// Reading measure. Applied to prose blocks, never to a whole page: capping the
-// page would shrink tables and lists that need the width.
 .manaselab-prose {
     max-width: var(--manaselab-measure-prose);
 }
@@ -66,8 +59,6 @@ h1 {
     font-size: var(--manaselab-fs-800);
 }
 
-// The two largest steps grow with the viewport, so they are the only ones that
-// are not a fixed pixel value.
 .manaselab-fs-900 {
     font-size: var(--manaselab-fs-900);
 }

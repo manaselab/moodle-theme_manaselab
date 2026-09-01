@@ -1,9 +1,4 @@
 // Header.
-//
-// The bar itself is Boost's; this restyles it and fixes the order of the mobile
-// bar, which Boost lays out as burger first and hides the logo below 768px.
-// The menu items come from the site configuration (custom menu items) and from
-// the core, not from the theme.
 
 .navbar.fixed-top {
     background-color: var(--manaselab-neutral-0);
@@ -14,18 +9,11 @@
     background-color: var(--manaselab-neutral-200);
 }
 
-// A visitor gets no menu: the public header of the prototype is brand, language,
-// Log in and Create account. The items are custom menu items of the site plus
-// whatever core items the administrator enables, and none of that distinguishes
-// visitors from members, so the session does the hiding here.
 .notloggedin .primary-navigation {
     display: none;
 }
 
-// The burger opens a drawer that only holds that same menu. Its .d-block is
-// a Bootstrap utility, so its display can only be beaten with !important.
 .notloggedin .navbar-toggler {
-    // stylelint-disable-next-line declaration-no-important
     display: none !important;
 }
 
@@ -40,22 +28,15 @@
     color: var(--manaselab-blue-900);
 }
 
-// The bar is taller than Boost's default, and .moremenu carries a height of its
-// own (60px, shared with the secondary navigation), so the primary navigation has
-// to be told to fill the bar.
 .navbar.fixed-top .primary-navigation .moremenu,
 .navbar.fixed-top .primary-navigation .nav-link {
     height: var(--navbar-height);
 }
 
-// Everything on the right of the bar sits on the same centre line. Without this
-// the flex items stretch and the edit switch rides at the top.
 .navbar.fixed-top #usernavigation {
     align-items: center;
 }
 
-// The 44px touch floor of _a11y.scss applies to forms, not to the switch that
-// the core drops into the bar: here it would push the label out of the row.
 .navbar.fixed-top .form-check {
     min-height: 0;
     padding-top: 0;
@@ -80,8 +61,6 @@
     background-color: var(--manaselab-alpha-press);
 }
 
-// The active item is marked by colour, by a background tint and by a rule under
-// the label, so it does not depend on the colour alone.
 .primary-navigation .navigation .nav-link.active {
     color: var(--manaselab-blue-800);
     background-color: var(--manaselab-blue-50);
@@ -94,8 +73,6 @@
     color: var(--manaselab-neutral-700);
 }
 
-// Create an account sits to the right of Log in, which is where the validated
-// header order puts it; Boost prints the plugin slot before the user menu.
 .manaselab-navbar-signup {
     display: flex;
     align-items: center;
@@ -103,21 +80,10 @@
     padding-inline: var(--manaselab-space-2);
 }
 
-// The language menu opens the group on the right, ahead of the edit switch,
-// which is where the validated header puts it. Boost prints the plugin slot
-// after the switch, so this is the same trick as the Create account button above
-// and there is no Boost template to override for it.
 .navbar.fixed-top #usernavigation .manaselab-lang {
     order: -1;
 }
 
-// Boost prints a divider behind the language menu of the core, which the theme
-// empties, and another behind the plugin slot. The second one is the separator
-// in front of the user menu and it falls where it should, so it stays. The one
-// behind the empty menu goes, and so does the one behind the plugin slot in the
-// single case where that slot holds nothing but the Create account button — a
-// site with one translation and registration open — because the button moves
-// past the user menu and would leave its divider heading the group.
 .manaselab-langmenu-core + .divider,
 #usernavigation:not(:has(.manaselab-lang)) .manaselab-navbar-signup + .divider {
     display: none;
@@ -127,16 +93,10 @@
     white-space: nowrap;
 }
 
-// Mobile bar: logo, language, then the three bar menu on the right. Boost hides
-// the brand below md and puts the burger first.
 @include media-breakpoint-down(md) {
-    // .navbar-brand carries Boost's .d-none, whose display:none is !important.
     .navbar.fixed-top .navbar-brand {
-        // stylelint-disable-next-line declaration-no-important
         display: flex !important;
         margin-inline-end: 0;
-        // The bar does not wrap, so at 320px something has to give: the site
-        // name shrinks and truncates, never the controls.
         flex: 0 1 auto;
         min-width: 0;
         overflow: hidden;
@@ -163,14 +123,10 @@
         font-size: var(--manaselab-fs-300);
     }
 
-    // At the narrow end there is room for the globe but not for the name of the
-    // language. The button keeps its accessible name, which the visually hidden
-    // "Language" of the template carries.
     .navbar.fixed-top .manaselab-lang__label {
         display: none;
     }
 
-    // A shorter logo leaves more of the row to the controls.
     .navbar.fixed-top .navbar-brand .logo {
         max-height: 32px;
         width: auto;

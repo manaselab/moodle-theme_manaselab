@@ -1,8 +1,4 @@
 // Cards.
-//
-// The frame itself (white face, hairline border, radius, tinted shadow) already
-// comes from the Bootstrap variables in pre.scss. What is left here is the
-// interactive state and the parts the front page and the dashboard cards use.
 
 .manaselab-card--interactive:hover {
     border-color: var(--manaselab-blue-200);
@@ -13,9 +9,16 @@
     box-shadow: var(--manaselab-shadow-3);
 }
 
-// A card that leads a band: a brand rule across the top edge.
 .manaselab-card--accent {
     border-top: 4px solid var(--manaselab-blue-500);
+}
+
+.manaselab-card--showcase .manaselab-card__body {
+    gap: var(--manaselab-space-3);
+}
+
+.manaselab-card--showcase .manaselab-card__title {
+    font-size: var(--manaselab-fs-400);
 }
 
 .manaselab-card__media {
@@ -32,14 +35,17 @@
     object-fit: cover;
 }
 
-.manaselab-card__media--short img {
-    aspect-ratio: 16 / 7;
+.manaselab-card__media--tall img {
+    aspect-ratio: 4 / 3;
 }
 
 .manaselab-card__badge {
     position: absolute;
+    z-index: 2;
     inset-block-start: var(--manaselab-space-4);
     inset-inline-start: var(--manaselab-space-4);
+    backdrop-filter: blur(6px);
+    border-radius: var(--manaselab-radius-pill);
 }
 
 .manaselab-card__body {
@@ -86,7 +92,6 @@
     color: var(--manaselab-neutral-600);
 }
 
-// One row per line, for the two dates of a call.
 .manaselab-card__meta--stacked {
     flex-direction: column;
     gap: var(--manaselab-space-2);
@@ -109,11 +114,6 @@
     border-top: 1px solid var(--manaselab-neutral-100);
 }
 
-// Cover card: the image of the course fills the card and every string sits on a
-// veil of the institutional blue above it. A manager uploads the photograph and
-// its brightness is unknown, so the veil never opens past 72%, which is the point
-// at which white text still reaches 5.8:1 over a pure white image. The whole
-// reasoning is in decisions.md.
 .manaselab-card--cover {
     position: relative;
     overflow: hidden;
@@ -162,9 +162,6 @@
     border-top: 0;
 }
 
-// Solid white face with the action blue on it, not an outline: over a photograph
-// a transparent button is only as readable as the pixels behind it. White carries
-// blue-600 at 5.00:1 and blue-700 at 7.01:1 wherever the card sits.
 .manaselab-card__cta {
     --bs-btn-color: var(--manaselab-blue-600);
     --bs-btn-bg: var(--manaselab-neutral-0);
@@ -184,7 +181,6 @@
     outline-offset: var(--manaselab-focus-offset);
 }
 
-// One column below 600px, two from there, three or four on a wide screen.
 .manaselab-card-grid {
     display: grid;
     gap: var(--manaselab-grid-gap);

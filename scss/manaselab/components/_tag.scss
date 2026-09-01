@@ -1,5 +1,4 @@
-// Taxonomy tag: a sector, a skill or a need. Never a status, so it is never
-// coloured semantically. Square cornered, to read differently from a pill.
+// Taxonomy tag.
 
 .manaselab-tag {
     display: inline-flex;
@@ -28,7 +27,6 @@
     border-color: var(--manaselab-amber-border);
 }
 
-// A tag that links is a control, so it takes the touch target floor.
 a.manaselab-tag {
     min-height: var(--manaselab-target-min);
     padding-inline: var(--manaselab-space-4);

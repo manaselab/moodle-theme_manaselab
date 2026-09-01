@@ -1,12 +1,4 @@
 // Sign in, sign up and password recovery.
-//
-// The layout is the theme's own (layout/login.php), so what is styled here is
-// the frame the theme prints plus the markup the core puts inside it: the login
-// form, the sign-up mform and the notice boxes of the confirmation pages.
-//
-// Boost lays the sign-in page out as a split screen with a decorative panel; the
-// validated prototype is one narrow column, so the panel rules of Boost are not
-// overridden, they are simply never rendered.
 
 .manaselab-login-page {
     display: flex;
@@ -14,14 +6,11 @@
     min-height: 100vh;
 }
 
-// Boost paints #page white and 100vh tall on this layout, which would cover the
-// page surface and push the footer below the fold.
 .pagelayout-login #page {
     min-height: 0;
     background-color: transparent;
 }
 
-// Header: brand on the left, language menu and the way back on the right.
 .manaselab-login-header {
     background-color: var(--manaselab-neutral-0);
     border-bottom: 1px solid var(--manaselab-neutral-200);
@@ -39,7 +28,6 @@
     padding: var(--manaselab-space-3) var(--manaselab-space-5);
 }
 
-// The side margin of the visual system: 16px, 24px from 600px, 40px from 1024px.
 @include media-breakpoint-up(sm) {
     .manaselab-login-header__inner {
         padding-inline: var(--manaselab-space-7);
@@ -56,7 +44,6 @@
     display: inline-flex;
     align-items: center;
     gap: var(--manaselab-space-3);
-    // At 320px the site name is what gives way, never the controls.
     flex: 0 1 auto;
     min-width: 0;
     min-height: var(--manaselab-target-min);
@@ -101,24 +88,15 @@
     }
 }
 
-// The core offers registration again under the form ("Don't have an account?
-// Sign up"). The context panel below the card already carries that action, in the
-// shape of the visual system, so the duplicate line is dropped.
 .manaselab-login__form .loginform > div.text-center.small.mb-3 {
     display: none;
 }
 
-// The core prints a language menu inside the login form as well. The header
-// already carries one on all five screens, so the copy inside the form is dropped.
 .pagelayout-login .login-languagemenu {
     display: none;
 }
 
-// The sign-in instructions of the site carry Boost's .d-lg-none, because Boost
-// repeats them in the decorative panel this layout does not render; the utility
-// hides them with !important, so showing them needs one too.
 .pagelayout-login .loginform > .d-lg-none {
-    // stylelint-disable-next-line declaration-no-important
     display: block !important;
 }
 
@@ -137,7 +115,6 @@
     padding-inline: var(--manaselab-space-5);
 }
 
-// The card that holds whatever the core page prints.
 .manaselab-login__form {
     padding: var(--manaselab-space-6);
     background-color: var(--manaselab-neutral-0);
@@ -152,7 +129,6 @@
     }
 }
 
-// Title of the card on the pages the theme titles itself (sign-up, recovery).
 .manaselab-login__intro {
     margin-bottom: var(--manaselab-space-6);
 }
@@ -175,29 +151,19 @@
     color: var(--manaselab-neutral-600);
 }
 
-// The core opens the sign-up form with a bare "New account" heading of its own
-// (lib/templates/signup_form_layout.mustache:12); the card is already titled.
 .manaselab-login__form .signupform > h1.login-heading {
     display: none;
 }
 
-// Password recovery opens with a box of instructions (login/lib.php:70) that says
-// again what the lead of the card already says.
 #page-login-forgot_password .manaselab-login__form .generalbox.boxwidthnormal {
     display: none;
 }
 
-// The brand is already in the header of this layout, so the logo the core prints
-// on top of the form would be a second copy of it.
 .pagelayout-login #loginlogo,
 .pagelayout-login #logoimage {
     display: none;
 }
 
-// The prototype titles the card with "Log in to <site>". The core prints that as
-// the line under a "Welcome back" heading, and neither text comes from a context
-// variable, so the heading is kept for the accessibility tree and hidden from
-// sight, and the line below it becomes the visible title.
 .manaselab-login__form .loginform > h1 {
     position: absolute;
     width: 1px;
@@ -209,8 +175,6 @@
     clip-path: inset(50%);
 }
 
-// .text-muted resolves --bs-secondary-color, so the tone is changed through the
-// variable and the !important of the Bootstrap utility never has to be fought.
 .manaselab-login__form .loginform > h1 + p {
     --#{$prefix}secondary-color: var(--manaselab-neutral-900);
     margin-bottom: var(--manaselab-space-6);
@@ -221,23 +185,18 @@
     letter-spacing: var(--manaselab-ls-display);
 }
 
-// The prototype keeps the fields white; Boost tints them with $login-input-bg.
 .login-container .login-form .form-control,
 .login-container .login-form .form-control:hover,
 .login-container .login-form .form-control:focus {
     background-color: var(--manaselab-neutral-0);
 }
 
-// The system tone of the two messages of the sign-in form. The icon that tells
-// them apart without colour comes from components/_alert.scss.
 .manaselab-login__form #loginerrormessage,
 .manaselab-login__form #logininfomessage {
     margin-bottom: var(--manaselab-space-5);
     font-size: var(--manaselab-fs-300);
 }
 
-// The notice pages of the core (account pending, recovery email sent, already
-// confirmed) print a box; inside the card the box is not a frame of its own.
 .manaselab-login__form .generalbox {
     margin-bottom: 0;
     padding: 0;
@@ -245,9 +204,6 @@
     border: 0;
 }
 
-// The core closes the first sentence of the notice with the address inside a <b>
-// (lang/en/moodle.php:667), so the sentence reads as the label of a quiet block
-// and the address as its value, which is what the prototype shows.
 .manaselab-login__form #notice > p:first-child {
     padding: var(--manaselab-space-4) var(--manaselab-space-5);
     font-size: var(--manaselab-fs-200);
@@ -274,8 +230,6 @@
     width: 100%;
 }
 
-// The card is 560px wide, so the two column layout of mform does not fit: the
-// label goes above its field, which is also what the prototype shows.
 .manaselab-login__form .mform .fitem > .col-md-3,
 .manaselab-login__form .mform .fitem > .col-md-9 {
     flex: 0 0 auto;
@@ -303,8 +257,6 @@
     color: var(--manaselab-neutral-900);
 }
 
-// The rules of the password are shown by the core before anything is typed
-// (login/signup_form.php:43-44); here they read as a hint block, not as an error.
 #fitem_id_passwordpolicyinfo .form-control-static {
     width: 100%;
     padding: var(--manaselab-space-4) var(--manaselab-space-5);
@@ -321,7 +273,6 @@
     padding-inline-start: var(--manaselab-space-5);
 }
 
-// One action per row on a narrow card: submit and cancel share the width.
 .manaselab-login__form #fgroup_id_buttonar .felement {
     display: flex;
     flex-wrap: wrap;
@@ -334,7 +285,6 @@
     margin: 0;
 }
 
-// Context panel: what the platform is, for whoever landed straight on the form.
 .manaselab-login-context {
     margin: 0;
 }
@@ -367,9 +317,6 @@
     width: 100%;
 }
 
-// The notice screens of the flow reach this layout through the before_http_headers
-// callback of the theme, because the core sets a different one for them: the
-// heading the core prints there is the site name and reads as the card title.
 .manaselab-login__form .page-context-header,
 .manaselab-login__form > h1,
 .manaselab-login__form > h2 {

@@ -101,9 +101,9 @@ not depend on an external network.
 
 ### Front page
 
-The bands of open calls and of learning spaces are built from courses. A course
-is a call or a learning space when its course custom fields say so, and those
-fields belong to the site, not to the theme. Create them under **Site
+The bands of open calls, of learning spaces and of the project showcase are built
+from courses. A course is a call, a learning space or a project when its course
+custom fields say so, and those fields belong to the site, not to the theme. Create them under **Site
 administration › Courses › Course custom fields**, in a category named
 *Manas E-Lab*:
 
@@ -114,21 +114,36 @@ administration › Courses › Course custom fields**, in a category named
 | Call opens | `callopens` | Date | — |
 | Call closes | `callcloses` | Date | — |
 | Space languages | `spacelangs` | Short text | `en`, `ru`, `ky`, `tr`, separated by commas |
+| Project stage | `projectstage` | Drop-down menu | `stage1_idea`, `stage2_validation`, `stage3_mvp`, `stage4_traction`, `stage5_consolidation` |
+| Project sector | `projectsector` | Drop-down menu | `agrifood`, `health`, `education`, `tourism`, `energy`, `industry`, `ict`, `retail`, `logistics`, `fintech`, `socialimpact`, `creative`, `other` |
+| Project need | `projectneed` | Short text | One sentence, free text |
 
 **What is load-bearing, and what is not.** The theme looks the fields up by
 **short name**, across every category, so the category is organisation for whoever
 maintains the site, not part of the contract: it can be called anything. The short
 names and the option keys cannot. They are written exactly as above in
-`classes/models/course_fields.php` and `classes/models/call.php`, and nothing
+`classes/models/course_fields.php`, `classes/models/call.php` and
+`classes/models/project.php`, and nothing
 translates them at the configuration end: the options are stored as neutral English
 keys, never as readable text, and the theme turns them into the four languages
 through its own language strings. Renaming an option in the field definition takes
 its courses out of the band, silently. Reordering the options is safe.
 
 The *Name* column above is only what the site sees in the field editor; write it in
-whatever language the site is maintained in. Of the three `spacetype` options
-`call` and `training` are read today — `project` is there for the showcase, whose
-data layer comes later. Until the fields exist each band shows its empty state.
+whatever language the site is maintained in. The three `spacetype` options are all
+read: `call` feeds the calls band, `training` the learning spaces band and `project`
+the showcase. Until the fields exist each band shows its empty state.
+
+**What a showcase card needs, and what it does without.** A project is any visible
+course with `spacetype = project`. Its stage and its sector are drop-down menus and
+its need is one sentence saying what the team is looking for, which the card cuts at
+two lines. None of the three is required: a project with no stage loses the pill over
+its image, one with no sector loses the tag under it, and one with no need loses that
+line — the card still says the project exists, which is what the showcase is for. A
+stage or a sector the theme has no word for is dropped the same way, so adding an
+option of your own narrows a card instead of breaking the page. The card carries no
+link: the page of a project belongs to a later phase, and the course behind it is not
+open to a visitor.
 
 **Why `spacelangs` is a text field.** The design calls it a multi-select, and this
 Moodle has no multi-select course field type: the core field types are checkbox,
@@ -143,6 +158,7 @@ keys is read too, which covers a site that prefers the validation to the list.
 | Call states on the front page | Which states reach the front page, comma separated, in the order the band groups them by. Default `open,soon,closed`. A state the vocabulary does not know is dropped rather than trusted. |
 | Calls on the front page | How many cards the band shows. Default 6. The rest sit behind a *See all calls* link, which only appears when *Calls URL* is set below. |
 | Learning spaces on the front page | How many cards the band shows. Default 6. A space beyond that number is simply not shown: this band offers no link to the rest. |
+| Projects on the front page | How many cards the showcase shows, ordered alphabetically by name. Default 8. A project beyond that number is simply not shown: this band offers no link to the rest. |
 
 The setting is the whole gate: a state that is not named in it never reaches the
 front page, which is why the default leaves out draft, resolved and archived.

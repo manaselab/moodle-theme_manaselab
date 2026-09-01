@@ -1,10 +1,4 @@
 // Status pill.
-//
-// One shape, six tones, three vocabularies. A pill always carries colour, icon
-// and word: the icon and the word are what tell two states apart, so the whole
-// component keeps working in greyscale.
-//
-// It is a label, not a control, so the 44px touch floor does not apply to it.
 
 $manaselab-pill-tones: (
     "neutral": (var(--manaselab-neutral-100), var(--manaselab-neutral-300), var(--manaselab-neutral-700)),
@@ -36,7 +30,6 @@ $manaselab-pill-tones: (
     margin-top: 1px;
 }
 
-// Full width, square cornered: the same status as a banner inside a card.
 .manaselab-pill--block {
     display: flex;
     width: 100%;

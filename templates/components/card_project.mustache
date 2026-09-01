@@ -21,6 +21,10 @@
 
     The heading is an h3: the card always sits inside a band, whose heading is an h2.
 
+    The sentence about what the team is looking for is cut at two lines with the
+    clamp-2 utility of Boost, because a team writes it and a card of a grid of four
+    cannot grow with it.
+
     Context variables required for this template:
     * title - Name of the project, as plain text.
     * need - What the team is looking for, as plain text.
@@ -47,9 +51,9 @@
         "imagealt": ""
     }
 }}
-<article class="card manaselab-card manaselab-card--interactive h-100">
+<article class="card manaselab-card manaselab-card--interactive manaselab-card--showcase h-100">
     {{#hasimage}}
-        <div class="manaselab-card__media manaselab-card__media--short">
+        <div class="manaselab-card__media manaselab-card__media--tall">
             <img src="{{imageurl}}" alt="{{imagealt}}" loading="lazy">
             {{#hasstage}}
                 <div class="manaselab-card__badge">{{{ stage }}}</div>
@@ -66,7 +70,7 @@
             {{#url}}<a href="{{ url }}">{{title}}</a>{{/url}}
             {{^url}}{{title}}{{/url}}
         </h3>
-        {{#need}}<p class="manaselab-card__text">{{.}}</p>{{/need}}
+        {{#need}}<p class="manaselab-card__text clamp-2">{{.}}</p>{{/need}}
     </div>
     {{#hassector}}
         <div class="manaselab-card__footer">{{{ sector }}}</div>

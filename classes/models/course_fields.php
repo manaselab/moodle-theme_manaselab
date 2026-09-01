@@ -51,11 +51,23 @@ class course_fields {
     /** @var string Short name of the field that holds the languages a space is taught in. */
     public const SPACE_LANGS = 'spacelangs';
 
+    /** @var string Short name of the field that holds the stage a project is in. */
+    public const PROJECT_STAGE = 'projectstage';
+
+    /** @var string Short name of the field that holds the sector a project works in. */
+    public const PROJECT_SECTOR = 'projectsector';
+
+    /** @var string Short name of the field that holds what the team of a project is looking for. */
+    public const PROJECT_NEED = 'projectneed';
+
     /** @var string Option of SPACE_TYPE that marks a course as a call. */
     public const TYPE_CALL = 'call';
 
     /** @var string Option of SPACE_TYPE that marks a course as a training space. */
     public const TYPE_TRAINING = 'training';
+
+    /** @var string Option of SPACE_TYPE that marks a course as a project of the showcase. */
+    public const TYPE_PROJECT = 'project';
 
     /** @var array<string, field_controller>|null Fields of the course handler by short name, for this request. */
     private static ?array $fields = null;

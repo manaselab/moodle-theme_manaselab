@@ -20,6 +20,7 @@ use coding_exception;
 use core\output\theme_config;
 use core\url;
 use theme_manaselab\models\call;
+use theme_manaselab\models\project;
 use theme_manaselab\models\space;
 
 /**
@@ -65,6 +66,9 @@ class manaselab {
 
     /** @var string Setting that holds how many learning spaces the front page shows. */
     public const SETTING_SPACE_LIMIT = 'frontpage_space_limit';
+
+    /** @var string Setting that holds how many projects the showcase of the front page shows. */
+    public const SETTING_PROJECT_LIMIT = 'frontpage_project_limit';
 
     /**
      * The configured target of one of the areas of the platform.
@@ -227,6 +231,17 @@ class manaselab {
         $limit = (int) get_config(self::COMPONENT, self::SETTING_SPACE_LIMIT);
 
         return $limit > 0 ? $limit : space::DEFAULT_LIMIT;
+    }
+
+    /**
+     * How many projects the showcase of the front page shows.
+     *
+     * @return int The configured number, or the default when it is not a positive number.
+     */
+    public static function get_frontpage_project_limit(): int {
+        $limit = (int) get_config(self::COMPONENT, self::SETTING_PROJECT_LIMIT);
+
+        return $limit > 0 ? $limit : project::DEFAULT_LIMIT;
     }
 
     /**

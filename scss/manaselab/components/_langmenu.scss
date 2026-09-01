@@ -1,10 +1,4 @@
 // Language menu.
-//
-// The control of the validated design: a bordered button with a globe and the
-// language being read, and a list with the name of each language on the left and
-// its code on the right. It replaces the menu of Boost, which puts a Font Awesome
-// glyph on the button and prints one row per language with the code inside the
-// name. The dropdown itself is Bootstrap's, so only the skin is written here.
 
 .manaselab-lang__btn {
     display: inline-flex;
@@ -27,7 +21,6 @@
     border-color: var(--manaselab-blue-300);
 }
 
-// Bootstrap marks the open toggle, so the button says the list below belongs to it.
 .manaselab-lang__btn.show {
     color: var(--manaselab-blue-800);
     border-color: var(--manaselab-blue-600);
@@ -74,8 +67,6 @@
     text-decoration: none;
 }
 
-// The language being read is marked by weight, by colour and by a tinted row, so
-// it does not depend on the colour alone.
 .manaselab-lang__item[aria-current="true"] {
     font-weight: var(--manaselab-fw-bold);
     color: var(--manaselab-blue-800);

@@ -1,7 +1,4 @@
 // Empty state.
-//
-// For the first months of the platform this is the normal state of most bands,
-// so it is a first class component and it always names the next action.
 
 .manaselab-empty {
     display: flex;
@@ -15,7 +12,6 @@
     border-radius: var(--manaselab-radius-md);
 }
 
-// Inside a card or a band that already draws its own frame.
 .manaselab-empty--plain {
     padding-inline: 0;
     background-color: transparent;

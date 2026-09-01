@@ -1,12 +1,4 @@
 // Buttons.
-//
-// The three variants of the visual system map onto Bootstrap classes: primary
-// onto .btn-primary, secondary onto .btn-outline-primary and ghost onto
-// .btn-link. Bootstrap's own .btn-secondary stays grey: it is what Moodle uses
-// for "Cancel" all over the core forms.
-//
-// The states are set through the Bootstrap custom properties of each variant, so
-// no rule here has to win a specificity fight with the preset.
 
 .btn-primary {
     --#{$prefix}btn-bg: var(--manaselab-blue-600);
@@ -45,14 +37,12 @@
     --#{$prefix}btn-disabled-color: var(--manaselab-neutral-400);
 }
 
-// A ghost button is not a link: it never carries the link underline.
 .btn-link,
 .btn-link:hover,
 .btn-link:focus-visible {
     text-decoration: none;
 }
 
-// Icon-only buttons keep their square hit area and pick up the brand tints.
 .btn-icon {
     --#{$prefix}btn-hover-bg: var(--manaselab-alpha-hover);
     --#{$prefix}btn-hover-color: var(--manaselab-blue-700);
@@ -60,7 +50,6 @@
     --#{$prefix}btn-active-color: var(--manaselab-blue-800);
 }
 
-// Buttons that own the width of a narrow screen, so nothing is half a tap wide.
 .manaselab-btn-row {
     display: flex;
     flex-wrap: wrap;

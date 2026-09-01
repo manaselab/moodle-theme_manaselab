@@ -1,5 +1,4 @@
-// Loading state. Never a bare spinner: the wait always carries visible text as
-// well, and the region that is waiting is marked with aria-busy.
+// Loading state.
 
 @keyframes manaselab-spin {
     to {
@@ -51,7 +50,6 @@
     padding: var(--manaselab-space-4);
 }
 
-// Placeholder block for content whose shape is known before its data arrives.
 .manaselab-skeleton {
     background-image:
         linear-gradient(

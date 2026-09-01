@@ -103,10 +103,10 @@ Manas E-Lab**
 
 ### Portada
 
-Les bandes de convocatòries obertes i d'espais d'aprenentatge es construeixen a
-partir de cursos. Un curs és una convocatòria o un espai d'aprenentatge quan ho
-diuen els seus camps personalitzats de curs, i aquests camps són del lloc, no del
-tema. Es creen a **Administració del lloc › Cursos › Camps personalitzats de
+Les bandes de convocatòries obertes, d'espais d'aprenentatge i de l'aparador de
+projectes es construeixen a partir de cursos. Un curs és una convocatòria, un espai
+d'aprenentatge o un projecte quan ho diuen els seus camps personalitzats de curs, i
+aquests camps són del lloc, no del tema. Es creen a **Administració del lloc › Cursos › Camps personalitzats de
 curs**, en una categoria anomenada *Manas E-Lab*:
 
 | Camp | Nom curt | Tipus | Opcions |
@@ -116,22 +116,37 @@ curs**, en una categoria anomenada *Manas E-Lab*:
 | Call opens | `callopens` | Data | — |
 | Call closes | `callcloses` | Data | — |
 | Space languages | `spacelangs` | Text curt | `en`, `ru`, `ky`, `tr`, separades per comes |
+| Project stage | `projectstage` | Menú desplegable | `stage1_idea`, `stage2_validation`, `stage3_mvp`, `stage4_traction`, `stage5_consolidation` |
+| Project sector | `projectsector` | Menú desplegable | `agrifood`, `health`, `education`, `tourism`, `energy`, `industry`, `ict`, `retail`, `logistics`, `fintech`, `socialimpact`, `creative`, `other` |
+| Project need | `projectneed` | Text curt | Una frase, text lliure |
 
 **Què és vinculant i què no.** El tema cerca els camps pel **nom curt**, a totes les
 categories, així que la categoria és organització per a qui manté el lloc, no part
 del contracte: es pot dir com sigui. Els noms curts i les claus de les opcions no.
-Estan escrits exactament així a `classes/models/course_fields.php` i
-`classes/models/call.php`, i res no els tradueix des de la configuració: les opcions
+Estan escrits exactament així a `classes/models/course_fields.php`,
+`classes/models/call.php` i `classes/models/project.php`, i res no els tradueix des
+de la configuració: les opcions
 es desen com a claus neutres en anglès, mai com a text llegible, i el tema les
 tradueix als quatre idiomes amb les seves pròpies cadenes. Reanomenar una opció a la
 definició del camp treu els seus cursos de la banda, en silenci. Reordenar les
 opcions és segur.
 
 La columna *Camp* de dalt és només el que el lloc veu a l'editor de camps;
-escriu-la en l'idioma en què es mantingui el lloc. De les tres opcions de
-`spacetype` avui es llegeixen `call` i `training`: `project` hi és per a l'aparador,
-la capa de dades del qual arriba després. Fins que els camps existeixin, cada banda
+escriu-la en l'idioma en què es mantingui el lloc. Les tres opcions de `spacetype`
+es llegeixen: `call` alimenta la banda de convocatòries, `training` la d'espais
+d'aprenentatge i `project` l'aparador. Fins que els camps existeixin, cada banda
 mostra el seu estat buit.
+
+**Què necessita una targeta de l'aparador i de què prescindeix.** Un projecte és
+qualsevol curs visible amb `spacetype = project`. La seva etapa i el seu sector són
+menús desplegables, i la seva necessitat és una frase amb el que busca l'equip, que
+la targeta retalla a dues línies. Cap de les tres és obligatòria: un projecte sense
+etapa perd la píndola sobre la seva imatge, un sense sector perd l'etiqueta de sota i
+un sense necessitat perd aquesta línia — la targeta continua dient que el projecte
+existeix, que és per al que hi és l'aparador. Una etapa o un sector que el tema no sap
+anomenar es descarta igual, així que afegir una opció pròpia estreny una targeta en
+comptes de trencar la pàgina. La targeta no porta enllaç: la fitxa d'un projecte és
+d'una fase posterior, i el curs que hi ha darrere no està obert a un visitant.
 
 **Per què `spacelangs` és un camp de text.** El disseny l'anomena multiselecció, i
 aquest Moodle no té cap tipus de camp de curs de multiselecció: els tipus del nucli
@@ -147,6 +162,7 @@ prefereixi la validació a la llista.
 | Estats de convocatòria a la portada | Quins estats arriben a la portada, separats per comes i en l'ordre en què la banda els agrupa. Per defecte `open,soon,closed`. Un estat que el vocabulari no coneix es descarta en comptes de donar-se per bo. |
 | Convocatòries a la portada | Quantes targetes mostra la banda. Per defecte 6. La resta queden darrere d'un enllaç *Veure totes les convocatòries*, que només apareix si *URL de convocatòries* està configurada més avall. |
 | Espais d'aprenentatge a la portada | Quantes targetes mostra la banda. Per defecte 6. Un espai que passi d'aquest nombre no es mostra: aquesta banda no ofereix cap enllaç a la resta. |
+| Projectes a la portada | Quantes targetes mostra l'aparador, ordenades alfabèticament per nom. Per defecte 8. Un projecte que passi d'aquest nombre no es mostra: aquesta banda no ofereix cap enllaç a la resta. |
 
 El paràmetre és tota la porta: un estat que no hi estigui anomenat no arriba mai a
 la portada, i per això el valor per defecte deixa fora draft, resolved i archived.

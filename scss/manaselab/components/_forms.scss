@@ -1,8 +1,4 @@
 // Form fields.
-//
-// The height, the radius and the border colour already come from the Bootstrap
-// variables in pre.scss. What is left is the invalid state, which Bootstrap
-// signals with colour and text: the visual system also demands an icon.
 
 .form-control:hover:not(:disabled),
 .form-select:hover:not(:disabled) {
@@ -19,7 +15,6 @@
     background-color: var(--manaselab-neutral-100);
 }
 
-// A two pixel border, so the error is not carried by the red alone.
 .form-control.is-invalid,
 .form-select.is-invalid,
 [aria-invalid="true"].form-control {
@@ -27,9 +22,6 @@
     border-color: var(--manaselab-red-600);
 }
 
-// The visibility is left to the core: mform prints an empty feedback element for
-// every field and only shows it, inline or from JavaScript, when there is an
-// error. Forcing display here painted an icon under every field of every form.
 .invalid-feedback,
 .form-control-feedback {
     font-size: var(--manaselab-fs-200);
@@ -37,9 +29,6 @@
     line-height: var(--manaselab-lh-normal);
     color: var(--manaselab-red-600);
 }
-
-// No icon of the theme here either: the field error is the text the core prints,
-// in the red of the visual system, next to a two pixel border on the field.
 
 .form-text {
     font-size: var(--manaselab-fs-200);
@@ -51,8 +40,6 @@
     border-color: var(--manaselab-blue-600);
 }
 
-// A required field is marked with a word for screen readers and a red mark for
-// everyone else, never with the mark alone.
 .manaselab-field__required {
     margin-inline-start: 2px;
     color: var(--manaselab-red-600);

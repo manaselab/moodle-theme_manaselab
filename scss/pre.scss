@@ -1,29 +1,18 @@
-// Design tokens of the Manas E-Lab theme, as Bootstrap variables and custom properties.
-// Compiled before the Boost preset so that Bootstrap defaults can be overridden.
-//
-// Source of the values: the validated prototype (see the ticket references).
-// Every literal lives here once: the SCSS variables feed Bootstrap, the :root
-// block at the end of the file republishes them for the theme's own components.
+// Design tokens as Bootstrap variables and custom properties. Compiled before the Boost preset.
 
-// ---------------------------------------------------------------------------
-// Brand blues. Contrast on white is stated because it decides the allowed use.
-// ---------------------------------------------------------------------------
+// Brand blues.
+$manaselab-blue-50: #eaf6fb;
+$manaselab-blue-100: #d2edf8;
+$manaselab-blue-200: #a9ddf2;
+$manaselab-blue-300: #6fc8ec;
+$manaselab-blue-400: #24b4e8;
+$manaselab-blue-500: #1e8ab1;
+$manaselab-blue-600: #16789c;
+$manaselab-blue-700: #10607e;
+$manaselab-blue-800: #0b4459;
+$manaselab-blue-900: #072f3e;
 
-$manaselab-blue-50: #eaf6fb;   // 1.10:1 - surface / border, never text.
-$manaselab-blue-100: #d2edf8;  // 1.22:1 - surface / border, never text.
-$manaselab-blue-200: #a9ddf2;  // 1.47:1 - surface / border, never text.
-$manaselab-blue-300: #6fc8ec;  // 1.88:1 - surface / border, never text.
-$manaselab-blue-400: #24b4e8;  // 2.39:1 - bright brand blue, decorative only.
-$manaselab-blue-500: #1e8ab1;  // 3.94:1 - deep brand blue, large headings only.
-$manaselab-blue-600: #16789c;  // 5.00:1 - action blue: buttons, links, anything pressable.
-$manaselab-blue-700: #10607e;  // 7.01:1 - press blue: response to touch.
-$manaselab-blue-800: #0b4459;  // 10.58:1 - surface / border; active state of the primary button.
-$manaselab-blue-900: #072f3e;  // 14.14:1 - institutional blue: footer and shadow tint.
-
-// ---------------------------------------------------------------------------
-// Neutrals with a slight blue bias.
-// ---------------------------------------------------------------------------
-
+// Neutrals.
 $manaselab-neutral-0: #fff;
 $manaselab-neutral-25: #f7fafc;
 $manaselab-neutral-50: #f1f5f8;
@@ -31,17 +20,15 @@ $manaselab-neutral-100: #e4ebf0;
 $manaselab-neutral-200: #cfd9e1;
 $manaselab-neutral-300: #aebcc7;
 $manaselab-neutral-400: #8496a5;
-$manaselab-neutral-500: #64798a; // 4.52:1 - lightest grey still allowed for text.
-$manaselab-neutral-600: #4b5f6e; // 6.64:1 - muted text.
+$manaselab-neutral-500: #64798a;
+$manaselab-neutral-600: #4b5f6e;
 $manaselab-neutral-700: #374855;
 $manaselab-neutral-800: #253540;
-$manaselab-neutral-900: #16222b; // 16.18:1 - body text.
-
-// ---------------------------------------------------------------------------
-// Status colours. Never used alone: every state also carries an icon and a word.
-// ---------------------------------------------------------------------------
+$manaselab-neutral-900: #16222b;
 
 $manaselab-green-500: #2fa46a;
+
+// Status colours.
 $manaselab-green-600: #1b7a4b;
 $manaselab-green-surface: #e8f5ee;
 $manaselab-green-border: #a8d9bf;
@@ -63,40 +50,28 @@ $manaselab-violet-600: #6b3fa0;
 $manaselab-violet-surface: #f1ebf9;
 $manaselab-violet-border: #cbb6e6;
 
-// Translucent tints of the action blue, for hover and press on flat surfaces.
+// Translucent tints of the action blue.
 $manaselab-alpha-hover: rgba($manaselab-blue-600, .08);
 $manaselab-alpha-press: rgba($manaselab-blue-600, .16);
 
-// ---------------------------------------------------------------------------
-// Dark surface. The institutional footer is the only one in the hito, and the
-// EU emblem the project publishes is the negative version, so it always sits
-// on a dark ground. Ratios are stated against blue-900.
-// ---------------------------------------------------------------------------
-
+// Dark surface.
 $manaselab-surface-institutional: $manaselab-blue-900;
-$manaselab-text-on-dark: $manaselab-neutral-0;  // 14.14:1 - body text on blue-900.
-$manaselab-text-on-dark-muted: #c4d6df;         // 9.45:1 - long legal text on blue-900.
+$manaselab-text-on-dark: $manaselab-neutral-0;
+$manaselab-text-on-dark-muted: #c4d6df;
 $manaselab-border-on-dark: rgba(255, 255, 255, .22);
 
-// ---------------------------------------------------------------------------
 // European Union emblem. Outside the brand scale and never restyled.
-// #039 is #003399 and #fc0 is #ffcc00; the short form is what the linter wants.
-// ---------------------------------------------------------------------------
-
 $manaselab-eu-flag-blue: #039;
 $manaselab-eu-flag-yellow: #fc0;
 
-// ---------------------------------------------------------------------------
-// Type. The two families are declared once here so a future swap is one line.
-// ---------------------------------------------------------------------------
-
+// Type.
 $manaselab-font-display: "Montserrat", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 $manaselab-font-body: "Open Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 $manaselab-fs-100: 12px;
 $manaselab-fs-200: 13px;
 $manaselab-fs-300: 14px;
-$manaselab-fs-400: 16px; // Base.
+$manaselab-fs-400: 16px;
 $manaselab-fs-500: 18px;
 $manaselab-fs-600: 20px;
 $manaselab-fs-700: 24px;
@@ -123,10 +98,7 @@ $manaselab-ls-caps: 0.06em;
 $manaselab-measure-prose: 66ch;
 $manaselab-measure-narrow: 52ch;
 
-// ---------------------------------------------------------------------------
 // Grid: 4px base, fourteen steps.
-// ---------------------------------------------------------------------------
-
 $manaselab-space-0: 0;
 $manaselab-space-1: 2px;
 $manaselab-space-2: 4px;
@@ -147,10 +119,7 @@ $manaselab-container-prose: 720px;
 $manaselab-viewport-min: 320px;
 $manaselab-grid-gap: $manaselab-space-5;
 
-// ---------------------------------------------------------------------------
-// Shape: seven radii, shadows tinted with the institutional blue, never black.
-// ---------------------------------------------------------------------------
-
+// Shape: radii and shadows.
 $manaselab-radius-xs: 4px;
 $manaselab-radius-sm: 6px;
 $manaselab-radius-md: 10px;
@@ -165,10 +134,7 @@ $manaselab-shadow-3: 0 8px 20px rgba(7, 47, 62, .1), 0 2px 6px rgba(7, 47, 62, .
 $manaselab-shadow-4: 0 20px 48px rgba(7, 47, 62, .16), 0 4px 12px rgba(7, 47, 62, .08);
 $manaselab-shadow-inset: inset 0 1px 2px rgba(7, 47, 62, .075);
 
-// ---------------------------------------------------------------------------
-// Accessibility floors. Never overridden anywhere else in the theme.
-// ---------------------------------------------------------------------------
-
+// Accessibility floors.
 $manaselab-focus-width: 3px;
 $manaselab-focus-offset: 2px;
 $manaselab-focus-color: $manaselab-blue-600;
@@ -176,30 +142,23 @@ $manaselab-focus-color-on-dark: $manaselab-neutral-0;
 $manaselab-target-min: 44px;
 $manaselab-control-height: 44px;
 
-// ---------------------------------------------------------------------------
-// Bootstrap variables. Set without !default so they win over the Boost preset,
-// which is concatenated after this file.
-// ---------------------------------------------------------------------------
-
+// Bootstrap variables, set without !default so they win over the Boost preset.
 $primary: $manaselab-blue-600;
 $link-color: $manaselab-blue-600;
 $link-hover-color: $manaselab-blue-700;
 $body-color: $manaselab-neutral-900;
-// White on purpose: Bootstrap derives $card-bg, $input-bg, $dropdown-bg,
-// $modal-content-bg, $list-group-bg, $table-bg and $popover-bg from this one.
-// The grey page surface is painted on body and #topofscroll instead.
 $body-bg: $manaselab-neutral-0;
 $body-secondary-color: $manaselab-neutral-600;
 
 $font-family-sans-serif: $manaselab-font-body;
 $headings-font-family: $manaselab-font-display;
-$font-size-base: 1rem; // 16px, the fs-400 step.
-$h1-font-size: 1.875rem; // fs-800.
-$h2-font-size: 1.5rem; // fs-700.
-$h3-font-size: 1.25rem; // fs-600.
-$h4-font-size: 1.125rem; // fs-500.
-$h5-font-size: 1rem; // fs-400.
-$h6-font-size: .875rem; // fs-300.
+$font-size-base: 1rem;
+$h1-font-size: 1.875rem;
+$h2-font-size: 1.5rem;
+$h3-font-size: 1.25rem;
+$h4-font-size: 1.125rem;
+$h5-font-size: 1rem;
+$h6-font-size: .875rem;
 $headings-font-weight: $manaselab-fw-bold;
 $headings-line-height: $manaselab-lh-snug;
 
@@ -219,11 +178,8 @@ $focus-ring-width: $manaselab-focus-width;
 $focus-ring-opacity: 1;
 $focus-ring-color: $manaselab-focus-color;
 
-// 44px control height: 9px + 9px padding, 24px line box (1rem x 1.5), 2px border.
 $input-btn-padding-y: .5625rem;
 
-// The map stops at xl on purpose: content caps at 1200px and Bootstrap requires
-// the values to ascend, so an xxl entry would have to be wider than the cap.
 $container-max-widths: (
     sm: 540px,
     md: 720px,
@@ -231,8 +187,6 @@ $container-max-widths: (
     xl: $manaselab-container-max
 );
 
-// Component variables of Bootstrap. Set here rather than as CSS overrides so
-// core, Boost and the plugins inherit the shapes of the visual system.
 $btn-font-weight: $manaselab-fw-medium;
 $btn-border-radius: $manaselab-radius-sm;
 $btn-border-radius-sm: $manaselab-radius-sm;
@@ -246,7 +200,6 @@ $input-border-radius-sm: $manaselab-radius-sm;
 $input-border-radius-lg: $manaselab-radius-sm;
 $form-label-color: $manaselab-neutral-800;
 $form-label-font-weight: $manaselab-fw-medium;
-// 20px box: bigger than Bootstrap's 16px without breaking its float layout.
 $form-check-input-width: 1.25em;
 $form-check-input-border: 2px solid $manaselab-neutral-300;
 
@@ -259,22 +212,16 @@ $alert-border-radius: $manaselab-radius-sm;
 
 $dropdown-border-color: $manaselab-neutral-200;
 $dropdown-border-radius: $manaselab-radius-md;
-// 12px + 12px + a 21px line box clears the 44px touch target of a menu item.
 $dropdown-item-padding-y: $manaselab-space-4;
 $dropdown-link-hover-bg: $manaselab-blue-50;
 $dropdown-link-hover-color: $manaselab-blue-700;
 $dropdown-link-active-bg: $manaselab-blue-50;
 $dropdown-link-active-color: $manaselab-blue-800;
 
-// Moodle variable, not a Bootstrap one. Everything that offsets the fixed header
-// derives from it (page margin, drawers, sticky course index, TinyMCE), so this
-// is the only place the height of the bar is written.
+// Moodle variable: everything that offsets the fixed header derives from it.
 $navbar-height: 80px;
 
-// ---------------------------------------------------------------------------
-// The same tokens as custom properties, for the theme's own components.
-// ---------------------------------------------------------------------------
-
+// The same tokens as custom properties, for the components of the theme.
 :root {
     --manaselab-blue-50: #{$manaselab-blue-50};
     --manaselab-blue-100: #{$manaselab-blue-100};
@@ -330,7 +277,6 @@ $navbar-height: 80px;
     --manaselab-eu-flag-blue: #{$manaselab-eu-flag-blue};
     --manaselab-eu-flag-yellow: #{$manaselab-eu-flag-yellow};
 
-    // inspect() keeps the quotes that plain interpolation would strip.
     --manaselab-font-display: #{inspect($manaselab-font-display)};
     --manaselab-font-body: #{inspect($manaselab-font-body)};
 

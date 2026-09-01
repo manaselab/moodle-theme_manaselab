@@ -1,5 +1,4 @@
 // Band: a full width section of a page, with its content capped at 1200px.
-// The front page is a stack of bands; the dashboard reuses the heading parts.
 
 .manaselab-band {
     padding-block: var(--manaselab-space-9);
@@ -20,7 +19,6 @@
     padding-inline: var(--manaselab-space-5);
 }
 
-// The side margin of the visual system: 16px, 24px from 600px, 40px from 1024px.
 @include media-breakpoint-up(sm) {
     .manaselab-band__inner {
         padding-inline: var(--manaselab-space-7);

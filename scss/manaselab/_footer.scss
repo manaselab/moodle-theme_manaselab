@@ -1,17 +1,8 @@
-// Institutional footer of the Manas E-Lab theme.
-//
-// The band is printed by the theme renderer after the main region, so it lands
-// below #page in every Boost layout that prints output.standard_after_main_region_html
-// (drawers, columns1 and columns2). The Boost footer popover is a fixed button
-// that keeps working untouched; the only concession to it is the bottom padding.
-//
-// The EU emblem the project publishes is the negative version, so the surface is
-// always dark. The emblem itself is never recoloured, filtered or cropped.
+// Institutional footer.
 
 .manaselab-footer {
     background-color: var(--manaselab-surface-institutional);
     color: var(--manaselab-text-on-dark);
-    // 80px at the bottom clears the Boost popover button, fixed at 2rem.
     padding-block: var(--manaselab-space-10) var(--manaselab-space-12);
 }
 
@@ -25,7 +16,6 @@
     padding-inline: var(--manaselab-space-5);
 }
 
-// The side margin of the visual system: 16px, 24px from 600px, 40px from 1024px.
 @include media-breakpoint-up(sm) {
     .manaselab-footer__inner {
         padding-inline: var(--manaselab-space-7);
@@ -38,7 +28,6 @@
     }
 }
 
-// Brand and link columns. Only the front page carries them.
 .manaselab-footer__top {
     display: flex;
     flex-direction: column;
@@ -52,7 +41,6 @@
     max-width: 36ch;
 }
 
-// The logo sits on a white chip: it is a colour mark on an institutional blue ground.
 .manaselab-footer__logo {
     display: inline-flex;
     align-self: flex-start;
@@ -127,7 +115,6 @@
     gap: var(--manaselab-space-5);
 }
 
-// The funding block is separated from the brand only when there is a brand above it.
 .manaselab-footer--full .manaselab-footer__eu {
     padding-top: var(--manaselab-space-7);
     border-top: 1px solid var(--manaselab-border-on-dark);
@@ -141,7 +128,6 @@
     }
 }
 
-// Never below 100px wide, which is the floor of the EU visual identity manual.
 .manaselab-footer__emblem {
     flex: none;
     width: 220px;
@@ -164,7 +150,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-// 14px, never the 10px grey of a small print: it is a funding requirement.
 .manaselab-footer__note {
     max-width: 76ch;
     margin: 0;
@@ -185,8 +170,6 @@
     color: var(--manaselab-text-on-dark-muted);
 }
 
-// Links on a dark surface: white with an underline, and the white focus ring,
-// because the action blue does not reach 3:1 against blue-900.
 .manaselab-footer a {
     color: var(--manaselab-text-on-dark);
     text-decoration: underline;

@@ -1,7 +1,4 @@
-// The two native blocks of the front page band: Upcoming events and Latest
-// announcements. Only inside that band: the same blocks keep the look of the core
-// anywhere else on the site. What each rule can and cannot reach is in
-// decisions.md (learning spaces band, native blocks).
+// Native blocks of the front page: Upcoming events and Latest announcements.
 
 .manaselab-frontpage__region--news .block .card-title {
     font-family: var(--manaselab-font-display);

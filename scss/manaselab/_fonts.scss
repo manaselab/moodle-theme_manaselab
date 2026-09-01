@@ -1,15 +1,4 @@
 // Self-hosted Montserrat and Open Sans, one face per unicode subset.
-//
-// No CDN: network reliability in Kyrgyzstan and Russia, plus data protection.
-// The subsets and their ranges are the ones the validated prototype ships, so
-// coverage is known: Russian in cyrillic, Kyrgyz (U+04A3, U+04E9, U+04AF) in
-// cyrillic-ext, Turkish in latin-ext except the dotless i (U+0131), which the
-// range list puts in latin.
-//
-// The weight ranges are the real variable axes of the shipped files, read from
-// their fvar table: Montserrat is wght 100-900, Open Sans is wght 300-800.
-// Declaring a wider range than the file has would make the browser synthesise
-// weights the font does not carry.
 
 $manaselab-subset-latin:
     u+0000-00ff,

@@ -28,21 +28,24 @@ use core\output\templatable;
 use core\url;
 use theme_manaselab\manaselab;
 use theme_manaselab\models\call;
+use theme_manaselab\models\project;
 use theme_manaselab\models\space;
 use theme_manaselab\output\components\band;
 use theme_manaselab\output\components\card_call;
+use theme_manaselab\output\components\card_project;
 use theme_manaselab\output\components\card_space;
 use theme_manaselab\output\components\empty_state;
 use theme_manaselab\output\components\status_pill;
+use theme_manaselab\output\components\taxonomy_tag;
 
 /**
  * The public front page of the platform: a stack of full width bands.
  *
  * The bands the consortium edits on its own are block regions of the theme; the
  * bands built from data are rendered here from the three arrays the constructor
- * takes. Calls and learning spaces arrive as models and are turned into cards
- * here; the showcase still arrives as cards, because its data layer does not exist
- * yet. An empty band renders its validated empty state.
+ * takes. The three of them arrive as models and are turned into cards here, so
+ * that nothing above this class knows what a card is. An empty band renders its
+ * validated empty state.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -71,7 +74,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
      * @param string $bodyattributes Attributes of the body element, already built by the renderer.
      * @param array  $calls          Calls of the open calls band, each a call model, in reading order.
      * @param array  $spaces         Spaces of the learning spaces band, each a space model, in reading order.
-     * @param array  $projects       Cards of the project showcase band, each a card_project.
+     * @param array  $projects       Projects of the showcase band, each a project model, in reading order.
      */
     public function __construct(
         /** @var string Attributes of the body element, already built by the renderer. */
@@ -80,7 +83,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
         private readonly array $calls = [],
         /** @var array Spaces of the learning spaces band, each a space model, in reading order. */
         private readonly array $spaces = [],
-        /** @var array Cards of the project showcase band, each a card_project. */
+        /** @var array Projects of the showcase band, each a project model, in reading order. */
         private readonly array $projects = [],
     ) {
     }
@@ -144,7 +147,12 @@ class frontpage_view implements named_templatable, renderable, templatable {
                 array_map(self::build_space_card(...), $this->spaces),
                 '3',
             ),
-            'projects' => $this->render_band($output, 'projects', $this->projects, '4'),
+            'projects' => $this->render_band(
+                $output,
+                'projects',
+                array_map(self::build_project_card(...), $this->projects),
+                '4',
+            ),
         ] + $this->export_site_tools($output);
     }
 
@@ -331,6 +339,32 @@ class frontpage_view implements named_templatable, renderable, templatable {
             actionname: get_string('card_space_action_name', $component, $name),
             imageurl: $item->get_image_url(),
             meta: $meta,
+        );
+    }
+
+    /**
+     * The card of one project of the showcase.
+     *
+     * The card carries no link. The page of a project is the project space of phases
+     * two and three, which does not exist, and the course behind it is not open to a
+     * visitor: sending anonymous readers to a course they cannot enter is worse than
+     * showing them a card that only reads. Stage and sector are dropped when the site
+     * has not filled them in, rather than shown empty.
+     *
+     * @param  project      $item The project.
+     * @return card_project       Its card.
+     */
+    private static function build_project_card(project $item): card_project {
+        $component = manaselab::COMPONENT;
+
+        return new card_project(
+            title: $item->get_name(),
+            need: $item->get_need(),
+            stage: $item->stage === null ? null : status_pill::for_project_stage($item->stage),
+            sector: $item->sector === null
+                ? null
+                : new taxonomy_tag(get_string("sector_{$item->sector}", $component), 'brand'),
+            imageurl: $item->get_image_url(),
         );
     }
 

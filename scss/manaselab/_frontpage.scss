@@ -1,17 +1,9 @@
 // Public front page: the stack of full width bands.
-//
-// The layout is the theme's own (layout/frontpage.php). What is styled here is
-// the frame around the bands: the box Boost draws around the content of the
-// drawers layout, the block regions of the theme and the area that holds
-// whatever the front page of Moodle itself is configured to show. Why each rule
-// is here, and what it deviates from, is in decisions.md (phase 6).
 
 body.pagelayout-frontpage #page.drawers {
     padding-inline: 0;
 }
 
-// theme/boost/scss/moodle/layout.scss:39-49,56-70 boxes this into a white card
-// of 830px, because the front page carries the limitedwidth body class.
 body.pagelayout-frontpage #page.drawers .main-inner {
     max-width: 100%;
     padding: 0;
@@ -32,10 +24,6 @@ body.pagelayout-frontpage #page.drawers div[role="main"] {
     padding-block: var(--manaselab-space-7) var(--manaselab-space-3);
 }
 
-// This band is a full width panel in the validated design, not a card, and the
-// block content has to reach the side margins of the band on its own: the p-3 of
-// core/block.mustache:52 is a Bootstrap utility, so it cannot be unset, and the
-// band gives back exactly those 16px instead.
 .manaselab-frontpage__region--about .block.card {
     background-color: transparent;
     border: 0;
@@ -70,10 +58,6 @@ body.pagelayout-frontpage #page.drawers div[role="main"] {
     padding-block: var(--manaselab-space-5) 0;
 }
 
-// Shape of the content of the HTML blocks of the front page. The block carries
-// the text and the theme carries the shape, so what is pasted into a block is
-// markup with classes and no inline style an editor could rewrite. The fragments
-// are in README.md and in the html-blocks.md of the ticket.
 .manaselab-hero {
     display: grid;
     grid-template-columns: 1fr;
@@ -223,8 +207,6 @@ body.pagelayout-frontpage #page.drawers div[role="main"] {
     padding-block: var(--manaselab-space-9) 0;
 }
 
-// course/renderer.php:1638 closes every section with a line break, including
-// the sections that print nothing.
 .manaselab-frontpage__site [role="main"] > br {
     display: none;
 }

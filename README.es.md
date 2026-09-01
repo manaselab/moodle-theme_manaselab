@@ -103,10 +103,10 @@ Manas E-Lab**
 
 ### Portada
 
-Las bandas de convocatorias abiertas y de espacios de aprendizaje se construyen a
-partir de cursos. Un curso es una convocatoria o un espacio de aprendizaje cuando
-lo dicen sus campos personalizados de curso, y esos campos son del sitio, no del
-tema. Se crean en **Administración del sitio › Cursos › Campos personalizados de
+Las bandas de convocatorias abiertas, de espacios de aprendizaje y de la vitrina de
+proyectos se construyen a partir de cursos. Un curso es una convocatoria, un espacio
+de aprendizaje o un proyecto cuando lo dicen sus campos personalizados de curso, y
+esos campos son del sitio, no del tema. Se crean en **Administración del sitio › Cursos › Campos personalizados de
 curso**, en una categoría llamada *Manas E-Lab*:
 
 | Campo | Nombre corto | Tipo | Opciones |
@@ -116,22 +116,37 @@ curso**, en una categoría llamada *Manas E-Lab*:
 | Call opens | `callopens` | Fecha | — |
 | Call closes | `callcloses` | Fecha | — |
 | Space languages | `spacelangs` | Texto corto | `en`, `ru`, `ky`, `tr`, separadas por comas |
+| Project stage | `projectstage` | Menú desplegable | `stage1_idea`, `stage2_validation`, `stage3_mvp`, `stage4_traction`, `stage5_consolidation` |
+| Project sector | `projectsector` | Menú desplegable | `agrifood`, `health`, `education`, `tourism`, `energy`, `industry`, `ict`, `retail`, `logistics`, `fintech`, `socialimpact`, `creative`, `other` |
+| Project need | `projectneed` | Texto corto | Una frase, texto libre |
 
 **Qué es vinculante y qué no.** El tema busca los campos por **nombre corto**, en
 todas las categorías, así que la categoría es organización para quien mantiene el
 sitio, no parte del contrato: puede llamarse como sea. Los nombres cortos y las
 claves de las opciones no. Están escritos exactamente así en
-`classes/models/course_fields.php` y `classes/models/call.php`, y nada los traduce
+`classes/models/course_fields.php`, `classes/models/call.php` y
+`classes/models/project.php`, y nada los traduce
 del lado de la configuración: las opciones se guardan como claves neutras en
 inglés, nunca como texto legible, y el tema las traduce a los cuatro idiomas con
 sus propias cadenas. Renombrar una opción en la definición del campo saca sus
 cursos de la banda, en silencio. Reordenar las opciones es seguro.
 
 La columna *Campo* de arriba es solo lo que el sitio ve en el editor de campos;
-escríbela en el idioma en que se mantenga el sitio. De las tres opciones de
-`spacetype` hoy se leen `call` y `training`: `project` está para la vitrina, cuya
-capa de datos llega después. Hasta que los campos existan, cada banda muestra su
-estado vacío.
+escríbela en el idioma en que se mantenga el sitio. Las tres opciones de
+`spacetype` se leen: `call` alimenta la banda de convocatorias, `training` la de
+espacios de aprendizaje y `project` la vitrina. Hasta que los campos existan, cada
+banda muestra su estado vacío.
+
+**Qué necesita una tarjeta de la vitrina y de qué prescinde.** Un proyecto es
+cualquier curso visible con `spacetype = project`. Su etapa y su sector son menús
+desplegables, y su necesidad es una frase con lo que busca el equipo, que la tarjeta
+recorta a dos líneas. Ninguna de las tres es obligatoria: un proyecto sin etapa
+pierde la píldora sobre su imagen, uno sin sector pierde la etiqueta de debajo y uno
+sin necesidad pierde esa línea — la tarjeta sigue diciendo que el proyecto existe,
+que es para lo que está la vitrina. Una etapa o un sector que el tema no sabe nombrar
+se descarta igual, así que añadir una opción propia estrecha una tarjeta en vez de
+romper la página. La tarjeta no lleva enlace: la ficha de un proyecto es de una fase
+posterior, y el curso que hay detrás no está abierto a un visitante.
 
 **Por qué `spacelangs` es un campo de texto.** El diseño lo llama multiselección, y
 este Moodle no tiene ningún tipo de campo de curso multiselección: los tipos del
@@ -147,6 +162,7 @@ para el sitio que prefiera la validación a la lista.
 | Estados de convocatoria en la portada | Qué estados llegan a la portada, separados por comas y en el orden en que la banda los agrupa. Por defecto `open,soon,closed`. Un estado que el vocabulario no conoce se descarta en vez de darse por bueno. |
 | Convocatorias en la portada | Cuántas tarjetas muestra la banda. Por defecto 6. El resto quedan tras un enlace *Ver todas las convocatorias*, que solo aparece si *URL de convocatorias* está configurada más abajo. |
 | Espacios de aprendizaje en la portada | Cuántas tarjetas muestra la banda. Por defecto 6. Un espacio que pase de ese número no se muestra: esta banda no ofrece enlace al resto. |
+| Proyectos en la portada | Cuántas tarjetas muestra la vitrina, ordenadas alfabéticamente por nombre. Por defecto 8. Un proyecto que pase de ese número no se muestra: esta banda no ofrece enlace al resto. |
 
 El ajuste es toda la puerta: un estado que no esté nombrado en él no llega nunca a
 la portada, y por eso el valor por defecto deja fuera draft, resolved y archived.

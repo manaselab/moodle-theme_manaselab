@@ -1,43 +1,26 @@
-// Page surface of the Manas E-Lab theme.
-//
-// The prototype paints the page grey and reserves white for cards. In Bootstrap
-// the card, input, dropdown, modal, list group, table and popover backgrounds
-// all resolve to --bs-body-bg, so the grey cannot be set there without turning
-// those surfaces grey too. It is painted here instead, on the elements that act
-// as the page, with !important so it wins over any Boost wrapper.
+// Page surface.
 
 body {
-    // stylelint-disable-next-line declaration-no-important
     background-color: var(--manaselab-neutral-25) !important;
 }
 
-// The main content wrapper of the Boost drawers layout
-// (theme/boost/templates/drawers.mustache:105).
 #topofscroll {
-    // stylelint-disable-next-line declaration-no-important
     background-color: var(--manaselab-neutral-25) !important;
 }
 
 #region-main {
-    // stylelint-disable-next-line declaration-no-important
     background-color: var(--manaselab-neutral-25) !important;
 }
 
-// The secondary navigation and the more menu sit directly on the page.
 .secondary-navigation .navigation,
 .moremenu .nav-tabs {
-    // stylelint-disable-next-line declaration-no-important
     background-color: var(--manaselab-neutral-25) !important;
 }
 
-// The course overview block fills the dashboard content area: page, not card.
 body#page-my-index .block_myoverview.block.card {
-    // stylelint-disable-next-line declaration-no-important
     background-color: var(--manaselab-neutral-25) !important;
 }
 
-// Course sections are cards, so they stay white on the grey page.
 .course-section .section-item {
-    // stylelint-disable-next-line declaration-no-important
     background-color: #fff !important;
 }

@@ -18,9 +18,8 @@
  * Front page layout of the Manas E-Lab theme.
  *
  * Everything the template needs is built by frontpage_view. This is where the
- * page reads data: the calls and the learning spaces come from the course custom
- * fields of the site, and the band of the project showcase still renders its
- * validated empty state, because its data layer does not exist yet.
+ * page reads data: the calls, the learning spaces and the projects of the showcase
+ * all come from the course custom fields of the site.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -30,6 +29,7 @@
 use theme_manaselab\manaselab;
 use theme_manaselab\models\call;
 use theme_manaselab\models\course_fields;
+use theme_manaselab\models\project;
 use theme_manaselab\models\space;
 use theme_manaselab\output\frontpage_view;
 
@@ -39,4 +39,5 @@ echo $OUTPUT->render(new frontpage_view(
     bodyattributes: $OUTPUT->body_attributes(['uses-drawers']),
     calls: call::find_published(manaselab::get_frontpage_call_states()),
     spaces: space::find_by_type(course_fields::TYPE_TRAINING, manaselab::get_frontpage_space_limit()),
+    projects: project::find_published(manaselab::get_frontpage_project_limit()),
 ));

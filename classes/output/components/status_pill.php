@@ -41,6 +41,21 @@ class status_pill implements named_templatable, renderable, templatable {
         'blocked' => ['danger', 'fa-solid fa-ban'],
     ];
 
+    /**
+     * @var array<string, array{0: string, 1: string}> Project stages: tone and icon per stage.
+     *
+     * The five stages are an ordinal progression, not five unrelated states, so they
+     * share the one icon the prototype gives them and tell each other apart by the
+     * number they carry in their own word and by a tone that walks the scale.
+     */
+    private const PROJECT_STAGES = [
+        'stage1_idea' => ['neutral', 'fa-solid fa-chart-line'],
+        'stage2_validation' => ['progress', 'fa-solid fa-chart-line'],
+        'stage3_mvp' => ['info', 'fa-solid fa-chart-line'],
+        'stage4_traction' => ['review', 'fa-solid fa-chart-line'],
+        'stage5_consolidation' => ['success', 'fa-solid fa-chart-line'],
+    ];
+
     /** @var array<string, array{0: string, 1: string}> Call states: tone and icon per state. */
     private const CALL_STATES = [
         'draft' => ['neutral', 'fa-solid fa-pen-ruler'],
@@ -97,6 +112,18 @@ class status_pill implements named_templatable, renderable, templatable {
      */
     public static function for_call_state(string $state, bool $block = false): self {
         return self::from_vocabulary(self::CALL_STATES, 'call', $state, $block);
+    }
+
+    /**
+     * The pill of one stage of the project itinerary.
+     *
+     * @param  string $stage One of the five stages, from stage1_idea to stage5_consolidation.
+     * @param  bool   $block Whether the pill takes the full width of its container.
+     * @return self
+     * @throws coding_exception If the stage is not part of the vocabulary.
+     */
+    public static function for_project_stage(string $stage, bool $block = false): self {
+        return self::from_vocabulary(self::PROJECT_STAGES, 'project', $stage, $block);
     }
 
     /**
