@@ -19,6 +19,7 @@ namespace theme_manaselab;
 use coding_exception;
 use core\output\theme_config;
 use core\url;
+use theme_manaselab\models\call;
 
 /**
  * Typed access to the settings of the Manas E-Lab theme.
@@ -54,6 +55,12 @@ class manaselab {
 
     /** @var string[] Legal pages the front page footer links to, in display order. */
     public const LEGAL_LINKS = ['privacy', 'accessibility', 'contact'];
+
+    /** @var string Setting that holds which states of a call the front page shows, and in which order. */
+    public const SETTING_CALL_STATES = 'frontpage_call_states';
+
+    /** @var string Setting that holds how many calls the front page shows. */
+    public const SETTING_CALL_LIMIT = 'frontpage_call_limit';
 
     /**
      * The configured target of one of the areas of the platform.
@@ -174,6 +181,37 @@ class manaselab {
         }
 
         return $links;
+    }
+
+    /**
+     * The states of a call the front page shows, in the order it groups them by.
+     *
+     * A state the vocabulary does not know is dropped rather than trusted, so a
+     * typo in the setting narrows the band instead of breaking it.
+     *
+     * @return string[] The configured states, or the default three when none survives.
+     */
+    public static function get_frontpage_call_states(): array {
+        $states = [];
+        foreach (explode(',', (string) get_config(self::COMPONENT, self::SETTING_CALL_STATES)) as $state) {
+            $state = trim($state);
+            if (in_array($state, call::STATES, true) && !in_array($state, $states, true)) {
+                $states[] = $state;
+            }
+        }
+
+        return $states === [] ? call::PUBLIC_STATES : $states;
+    }
+
+    /**
+     * How many calls the front page shows before it offers the link to the rest.
+     *
+     * @return int The configured number, or the default when it is not a positive number.
+     */
+    public static function get_frontpage_call_limit(): int {
+        $limit = (int) get_config(self::COMPONENT, self::SETTING_CALL_LIMIT);
+
+        return $limit > 0 ? $limit : call::DEFAULT_LIMIT;
     }
 
     /**

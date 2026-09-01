@@ -101,6 +101,55 @@ que la cobertura de glifos no depende de una red externa.
 **Administración del sitio › Apariencia › Ajustes personalizados del tema ›
 Manas E-Lab**
 
+### Portada
+
+La banda de convocatorias abiertas se construye a partir de cursos. Un curso es
+una convocatoria cuando lo dicen sus campos personalizados de curso, y esos campos
+son del sitio, no del tema. Se crean en **Administración del sitio › Cursos ›
+Campos personalizados de curso**, en una categoría llamada *Manas E-Lab*:
+
+| Campo | Nombre corto | Tipo | Opciones |
+|---|---|---|---|
+| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project` |
+| Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
+| Call opens | `callopens` | Fecha | — |
+| Call closes | `callcloses` | Fecha | — |
+
+**Qué es vinculante y qué no.** El tema busca los campos por **nombre corto**, en
+todas las categorías, así que la categoría es organización para quien mantiene el
+sitio, no parte del contrato: puede llamarse como sea. Los nombres cortos y las
+claves de las opciones no. Están escritos exactamente así en
+`classes/models/course_fields.php` y `classes/models/call.php`, y nada los traduce
+del lado de la configuración: las opciones se guardan como claves neutras en
+inglés, nunca como texto legible, y el tema las traduce a los cuatro idiomas con
+sus propias cadenas. Renombrar una opción en la definición del campo saca sus
+cursos de la banda, en silencio. Reordenar las opciones es seguro.
+
+La columna *Campo* de arriba es solo lo que el sitio ve en el editor de campos;
+escríbela en el idioma en que se mantenga el sitio. De las tres opciones de
+`spacetype` hoy solo se lee `call`: `training` y `project` están para las dos
+bandas cuya capa de datos llega después. Hasta que los campos existan, la banda
+muestra su estado vacío.
+
+| Ajuste | Qué hace |
+|---|---|
+| Estados de convocatoria en la portada | Qué estados llegan a la portada, separados por comas y en el orden en que la banda los agrupa. Por defecto `open,soon,closed`. Un estado que el vocabulario no conoce se descarta en vez de darse por bueno. |
+| Convocatorias en la portada | Cuántas tarjetas muestra la banda. Por defecto 6. El resto quedan tras un enlace *Ver todas las convocatorias*, que solo aparece si *URL de convocatorias* está configurada más abajo. |
+
+El ajuste es toda la puerta: un estado que no esté nombrado en él no llega nunca a
+la portada, y por eso el valor por defecto deja fuera draft, resolved y archived.
+Dentro de cada grupo las convocatorias van ordenadas por el día en que abren, de
+la más próxima a la más lejana. Solo se leen cursos visibles y no se consulta
+matriculación, rol ni sesión: la banda es pública, y ocultar un curso o su
+categoría lo saca de la banda.
+
+La tarjeta no necesita más configuración. Muestra el estado en una píldora, el
+nombre completo del curso, las dos fechas en una línea cada una y la imagen de
+resumen del curso como fondo, bajo un velo del azul institucional que mantiene
+legible el texto blanco sobre cualquier fotografía. Solo las convocatorias
+abiertas llevan el botón *Leer la convocatoria*; una que está por llegar o ya
+cerrada se lee, no se abre.
+
 ### Pie institucional
 
 Lo que muestra el pie de todas las páginas del sitio, bajo el contenido.
@@ -193,9 +242,10 @@ portada* y *Elementos de la portada cuando se ha iniciado sesión* da la página
 del diseño; cualquier elemento que quede activo se ve ahí, no entre las bandas.
 
 Las tres bandas con datos —convocatorias abiertas, espacios de aprendizaje y
-vitrina de proyectos— las construye el tema y muestran su estado vacío hasta que
-exista la capa de datos. Los estados vacíos no llevan botón de acción: el mensaje
-va solo.
+vitrina de proyectos— las construye el tema. Convocatorias abiertas lee los campos
+personalizados de curso descritos en *Ajustes*; espacios de aprendizaje y vitrina
+de proyectos muestran su estado vacío hasta que exista su capa de datos. Los
+estados vacíos no llevan botón de acción: el mensaje va solo.
 #### Antes de nada, activa el filtro de contenido multiidioma
 
 **Es un requisito, no una preferencia.** Las cuatro bandas de arriba son Bloques
@@ -308,6 +358,16 @@ ajustes se borran con el plugin.
   la cabecera pública del diseño no lleva menú. El único
   hook que conserva el tema es `before_http_headers`, que pone las pantallas de
   aviso del flujo de acceso en la disposición de acceso.
+- **El tema lleva capa de datos, en `classes/models/`.** Un tema con lógica de
+  dominio es atípico en Moodle y quien herede este no la esperará ahí. Es un
+  cambio consciente: la alternativa era un cuarto plugin que transferir en 2027.
+  `models\course_fields` resuelve por nombre corto los campos personalizados de
+  curso de la plataforma y los cachea por petición; `models\call` lee las
+  convocatorias. Nada más consulta datos: las disposiciones componen, los
+  renderables reciben modelos y las plantillas pintan. Un campo personalizado de
+  tipo selección guarda la **posición** de la opción dentro del campo, no la
+  opción, y por eso toda comparación pasa por
+  `course_fields::get_option_value()` en lugar de comparar cadenas.
 - **La cabecera extiende el renderer de Boost.** `theme_manaselab\output\core_renderer`
   extiende `theme_boost\output\core_renderer`, no `\core_renderer`, para que los
   cinco métodos que sobrescribe Boost sigan funcionando. Añade el botón «Crear

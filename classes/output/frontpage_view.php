@@ -25,17 +25,22 @@ use core\output\renderable;
 use core\output\renderer_base;
 use core\output\select_menu;
 use core\output\templatable;
+use core\url;
 use theme_manaselab\manaselab;
+use theme_manaselab\models\call;
 use theme_manaselab\output\components\band;
+use theme_manaselab\output\components\card_call;
 use theme_manaselab\output\components\empty_state;
+use theme_manaselab\output\components\status_pill;
 
 /**
  * The public front page of the platform: a stack of full width bands.
  *
  * The bands the consortium edits on its own are block regions of the theme; the
  * bands built from data are rendered here from the three arrays the constructor
- * takes. Those arrays are empty until the data layer exists, and an empty band
- * renders its validated empty state.
+ * takes. Calls arrive as models and are turned into cards here; spaces and the
+ * showcase still arrive as cards, because their data layer does not exist yet.
+ * An empty band renders its validated empty state.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -62,14 +67,14 @@ class frontpage_view implements named_templatable, renderable, templatable {
      * Constructor.
      *
      * @param string $bodyattributes Attributes of the body element, already built by the renderer.
-     * @param array  $calls          Cards of the open calls band, each a card_call.
+     * @param array  $calls          Calls of the open calls band, each a call model, in reading order.
      * @param array  $spaces         Cards of the training spaces band, each a card_space.
      * @param array  $projects       Cards of the project showcase band, each a card_project.
      */
     public function __construct(
         /** @var string Attributes of the body element, already built by the renderer. */
         private readonly string $bodyattributes = '',
-        /** @var array Cards of the open calls band, each a card_call. */
+        /** @var array Calls of the open calls band, each a call model, in reading order. */
         private readonly array $calls = [],
         /** @var array Cards of the training spaces band, each a card_space. */
         private readonly array $spaces = [],
@@ -130,7 +135,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
             'aboutblocks' => $aboutblocks,
             'hasnews' => $newsblocks !== '',
             'newsblocks' => $newsblocks,
-            'calls' => $this->render_band($output, 'calls', $this->calls, '3'),
+            'calls' => $this->render_calls($output),
             'spaces' => $this->render_band($output, 'spaces', $this->spaces, '3'),
             'projects' => $this->render_band($output, 'projects', $this->projects, '4'),
         ] + $this->export_site_tools($output);
@@ -210,19 +215,90 @@ class frontpage_view implements named_templatable, renderable, templatable {
     }
 
     /**
+     * The band of open calls, capped at the configured number of cards.
+     *
+     * The rest of the calls sit behind the link to the calls area of the platform,
+     * which is only offered when that area has an address configured and there is
+     * in fact something the band is not showing.
+     *
+     * @param  renderer_base $output The renderer.
+     * @return string                HTML of the band.
+     */
+    private function render_calls(renderer_base $output): string {
+        $limit = manaselab::get_frontpage_call_limit();
+        $cards = array_map(self::build_call_card(...), array_slice($this->calls, 0, $limit));
+        $more = count($this->calls) > $limit ? manaselab::get_navigation_url('calls') : null;
+
+        return $this->render_band(
+            $output,
+            'calls',
+            $cards,
+            '3',
+            $more === null ? '' : get_string('frontpage_calls_action', manaselab::COMPONENT),
+            $more,
+        );
+    }
+
+    /**
+     * The card of one call.
+     *
+     * The two dates take a row of their own each. Only an open call carries the
+     * action, which is then the only link of the card, so its accessible name has
+     * to name the call it leads to.
+     *
+     * @param  call      $item The call.
+     * @return card_call       Its card.
+     */
+    private static function build_call_card(call $item): card_call {
+        $component = manaselab::COMPONENT;
+        $isopen = $item->state === call::STATE_OPEN;
+        $format = get_string('strftimedate');
+        $name = $item->get_name();
+        $meta = [];
+
+        if ($item->opens !== null) {
+            $meta[] = [
+                'icon' => 'fa-solid fa-calendar-day',
+                'text' => get_string('card_call_opens', $component, userdate($item->opens, $format)),
+            ];
+        }
+
+        if ($item->closes !== null) {
+            $meta[] = [
+                'icon' => 'fa-solid fa-calendar-xmark',
+                'text' => get_string('card_call_closes', $component, userdate($item->closes, $format)),
+            ];
+        }
+
+        return new card_call(
+            title: $name,
+            state: status_pill::for_call_state($item->state),
+            url: $item->get_url(),
+            actionlabel: $isopen ? get_string('card_call_action', $component) : '',
+            actionname: $isopen ? get_string('card_call_action_name', $component, $name) : '',
+            imageurl: $item->get_image_url(),
+            meta: $meta,
+        );
+    }
+
+    /**
      * One band built from data, with its cards or with its empty state.
      *
-     * @param  renderer_base $output  The renderer.
-     * @param  string        $key     calls, spaces or projects.
-     * @param  array         $cards   Cards of the band, empty until the data layer exists.
-     * @param  string        $columns Modifier of the card grid, which is the number of columns.
-     * @return string                 HTML of the band.
+     * @param  renderer_base $output      The renderer.
+     * @param  string        $key         calls, spaces or projects.
+     * @param  array         $cards       Cards of the band, empty until the data layer exists.
+     * @param  string        $columns     Modifier of the card grid, which is the number of columns.
+     * @param  string        $actionlabel Label of the action of the band, already translated.
+     * @param  url|null      $actionurl   Target of that action.
+     * @return string                     HTML of the band.
      */
     private function render_band(
         renderer_base $output,
         string $key,
         array $cards,
         string $columns,
+        string $actionlabel = '',
+        ?url $actionurl = null,
     ): string {
         $component = manaselab::COMPONENT;
 
@@ -244,6 +320,8 @@ class frontpage_view implements named_templatable, renderable, templatable {
             title: get_string("frontpage_{$key}_title", $component),
             content: $content,
             description: get_string("frontpage_{$key}_description", $component),
+            actionlabel: $actionlabel,
+            actionurl: $actionurl,
             id: "manaselab-{$key}",
         ));
     }

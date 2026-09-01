@@ -25,6 +25,11 @@ use core\url;
 /**
  * Card of one call of the front page: state, name, dates and how to read it.
  *
+ * The image of the course fills the card and the text sits on a veil of the
+ * institutional blue, so every string of the card is white. The image is
+ * therefore decorative and carries no text alternative: the card says the same
+ * thing without it.
+ *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -34,29 +39,26 @@ class card_call implements named_templatable, renderable, templatable {
      * Constructor.
      *
      * @param string           $title       Name of the call, as plain text.
-     * @param string           $summary     What the call is about, as plain text.
      * @param status_pill|null $state       State of the call, from the call vocabulary.
      * @param url|null         $url         Page of the call.
      * @param string           $actionlabel Label of the link to the call, already translated.
-     * @param string           $imageurl    Address of the image of the call.
-     * @param string           $imagealt    Text alternative of the image, empty when decorative.
+     * @param string           $actionname  Accessible name of that link, which names the call.
+     * @param string           $imageurl    Address of the image of the call, which is decorative.
      * @param array            $meta        Rows of detail, each with an icon and a text key.
      */
     public function __construct(
         /** @var string Name of the call, as plain text. */
         private readonly string $title,
-        /** @var string What the call is about, as plain text. */
-        private readonly string $summary = '',
         /** @var status_pill|null State of the call, from the call vocabulary. */
         private readonly ?status_pill $state = null,
         /** @var url|null Page of the call. */
         private readonly ?url $url = null,
         /** @var string Label of the link to the call, already translated. */
         private readonly string $actionlabel = '',
-        /** @var string Address of the image of the call. */
+        /** @var string Accessible name of that link, which names the call. */
+        private readonly string $actionname = '',
+        /** @var string Address of the image of the call, which is decorative. */
         private readonly string $imageurl = '',
-        /** @var string Text alternative of the image, empty when decorative. */
-        private readonly string $imagealt = '',
         /** @var array Rows of detail, each with an icon and a text key. */
         private readonly array $meta = [],
     ) {
@@ -83,15 +85,14 @@ class card_call implements named_templatable, renderable, templatable {
 
         return [
             'title' => $this->title,
-            'summary' => $this->summary,
             'hasstate' => $this->state !== null,
             'state' => $this->state === null ? '' : $output->render($this->state),
             'url' => $target,
             'hasaction' => $target !== null && $this->actionlabel !== '',
             'actionlabel' => $this->actionlabel,
+            'actionname' => $this->actionname === '' ? $this->actionlabel : $this->actionname,
             'hasimage' => $this->imageurl !== '',
             'imageurl' => $this->imageurl,
-            'imagealt' => $this->imagealt,
             'hasmeta' => $this->meta !== [],
             'meta' => $this->meta,
         ];

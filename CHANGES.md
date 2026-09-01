@@ -96,6 +96,22 @@ into the first release section when 0.1.0 is tagged.
 - **Validated empty states on the front page** — open calls, learning spaces and
   the project showcase each say what will appear there, with no action button, so
   the page is complete before there is any data.
+- **The open calls band reads real data** — a data layer in `classes/models/`
+  reads the courses the site has classified as calls with its course custom
+  fields (`spacetype`, `callstatus`, `callopens`, `callcloses`), groups them by
+  state in the configured order and orders each group by the day it opens. Only
+  visible courses are read and no session, enrolment or role is consulted: the
+  band is public.
+- **Two front page settings** — which states of a call reach the page and in
+  which order (`open,soon,closed` by default), and how many cards the band shows
+  (6 by default). Beyond that number the band offers a *See all calls* link,
+  which only appears when the Calls URL of the front page footer is set.
+- **Cover treatment for the call card** — the course summary image fills the
+  card and the state, the name and the two dates sit on a veil of the
+  institutional blue. The veil never opens past 72%, so white text keeps 5.84:1
+  over the brightest image a manager could upload. Only an open call carries the
+  *Read the call* button, which has a solid white face with the action blue on
+  it, and its accessible name carries the name of the call.
 
 ### Changed
 
@@ -138,8 +154,13 @@ into the first release section when 0.1.0 is tagged.
   of the layout carries one on every screen of the flow.
 - Multi-factor authentication and age verification also run on this layout and
   get the form on its own, without a context panel.
-- The three data bands of the front page ship with empty arrays: the data layer
-  that fills them is a separate piece of work, so they show their empty state.
+- The learning spaces and project showcase bands still ship with empty arrays:
+  their data layer is a separate piece of work, so they show their empty state.
+- The four course custom fields the open calls band reads are created by the
+  site, in a category named *Manas E-Lab*, not by the theme. Their options are
+  stored as neutral English keys and translated by the theme, so renaming an
+  option in the field definition takes the course out of the band. Until the
+  fields exist the band shows its empty state.
 - On the front page the page header of the core — the site name, the welcome
   message and the front page settings menu — and the secondary navigation are
   printed only for whoever can edit the page. Whatever *Front page settings* is

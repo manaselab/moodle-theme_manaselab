@@ -19,62 +19,53 @@
 
     Card of one call of the front page.
 
-    The heading is an h3: the card always sits inside a band, whose heading is an h2.
+    The image fills the card and every string sits on the veil above it, so the
+    image is decorative and takes an empty text alternative. The heading is an h3:
+    the card always sits inside a band, whose heading is an h2. The action is the
+    only link of the card and its accessible name carries the name of the call.
 
     Context variables required for this template:
     * title - Name of the call, as plain text.
-    * summary - What the call is about, as plain text.
     * hasstate - Whether the call carries a state pill.
     * state - HTML of the state pill, already rendered.
     * url - Page of the call, null when there is none.
-    * hasaction - Whether the card offers a link to the call.
+    * hasaction - Whether the card offers a link to the call, which only an open call does.
     * actionlabel - Label of that link, already translated.
+    * actionname - Accessible name of that link, which names the call.
     * hasimage - Whether the call has an image.
     * imageurl - Address of the image.
-    * imagealt - Text alternative of the image, empty when decorative.
     * hasmeta - Whether the card carries rows of detail.
     * meta - Rows of detail, each with an icon and a text.
 
     Example context (json):
     {
         "title": "Join the E-Lab programme",
-        "summary": "Applications 2-27 February 2026, the programme starts 9 March 2026.",
         "hasstate": false,
         "state": "",
         "url": "https://example.org/course/view.php?id=2",
         "hasaction": true,
         "actionlabel": "Read the call",
+        "actionname": "Read the call: Join the E-Lab programme",
         "hasimage": false,
         "imageurl": "",
-        "imagealt": "",
         "hasmeta": true,
         "meta": [
-            {"icon": "fa-solid fa-users", "text": "Students and graduates · 25 places"}
+            {"icon": "fa-solid fa-calendar-day", "text": "Opens 2 February 2026"},
+            {"icon": "fa-solid fa-calendar-xmark", "text": "Closes 27 February 2026"}
         ]
     }
 }}
-<article class="card manaselab-card manaselab-card--interactive h-100">
-    {{#hasimage}}
-        <div class="manaselab-card__media">
-            <img src="{{imageurl}}" alt="{{imagealt}}" loading="lazy">
-            {{#hasstate}}
-                <div class="manaselab-card__badge">{{{ state }}}</div>
-            {{/hasstate}}
-        </div>
-    {{/hasimage}}
+<article class="card manaselab-card manaselab-card--cover h-100">
+    <div class="manaselab-card__cover">
+        {{#hasimage}}<img src="{{imageurl}}" alt="" loading="lazy">{{/hasimage}}
+    </div>
     <div class="manaselab-card__body">
-        {{^hasimage}}
-            {{#hasstate}}
-                <div>{{{ state }}}</div>
-            {{/hasstate}}
-        {{/hasimage}}
-        <h3 class="manaselab-card__title">
-            {{#url}}<a href="{{ url }}">{{title}}</a>{{/url}}
-            {{^url}}{{title}}{{/url}}
-        </h3>
-        {{#summary}}<p class="manaselab-card__text">{{.}}</p>{{/summary}}
+        {{#hasstate}}
+            <div class="manaselab-card__state">{{{ state }}}</div>
+        {{/hasstate}}
+        <h3 class="manaselab-card__title">{{title}}</h3>
         {{#hasmeta}}
-            <ul class="manaselab-card__meta list-unstyled">
+            <ul class="manaselab-card__meta manaselab-card__meta--stacked list-unstyled">
                 {{#meta}}
                     <li>
                         <i class="{{icon}}" aria-hidden="true"></i>
@@ -86,7 +77,7 @@
     </div>
     {{#hasaction}}
         <div class="manaselab-card__footer">
-            <a class="btn btn-outline-primary" href="{{ url }}">{{actionlabel}}</a>
+            <a class="btn manaselab-card__cta" href="{{ url }}" aria-label="{{actionname}}">{{actionlabel}}</a>
         </div>
     {{/hasaction}}
 </article>

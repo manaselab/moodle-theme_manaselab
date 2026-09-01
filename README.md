@@ -99,6 +99,52 @@ not depend on an external network.
 
 **Site administration › Appearance › Custom theme settings › Manas E-Lab**
 
+### Front page
+
+The band of open calls is built from courses. A course is a call when its course
+custom fields say so, and those fields belong to the site, not to the theme.
+Create them under **Site administration › Courses › Course custom fields**, in a
+category named *Manas E-Lab*:
+
+| Field | Short name | Type | Options |
+|---|---|---|---|
+| Space type | `spacetype` | Drop-down menu | `call`, `training`, `project` |
+| Call status | `callstatus` | Drop-down menu | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
+| Call opens | `callopens` | Date | — |
+| Call closes | `callcloses` | Date | — |
+
+**What is load-bearing, and what is not.** The theme looks the fields up by
+**short name**, across every category, so the category is organisation for whoever
+maintains the site, not part of the contract: it can be called anything. The short
+names and the option keys cannot. They are written exactly as above in
+`classes/models/course_fields.php` and `classes/models/call.php`, and nothing
+translates them at the configuration end: the options are stored as neutral English
+keys, never as readable text, and the theme turns them into the four languages
+through its own language strings. Renaming an option in the field definition takes
+its courses out of the band, silently. Reordering the options is safe.
+
+The *Name* column above is only what the site sees in the field editor; write it in
+whatever language the site is maintained in. Of the three `spacetype` options only
+`call` is read today — `training` and `project` are there for the two bands whose
+data layer comes later. Until the fields exist the band shows its empty state.
+
+| Setting | What it does |
+|---|---|
+| Call states on the front page | Which states reach the front page, comma separated, in the order the band groups them by. Default `open,soon,closed`. A state the vocabulary does not know is dropped rather than trusted. |
+| Calls on the front page | How many cards the band shows. Default 6. The rest sit behind a *See all calls* link, which only appears when *Calls URL* is set below. |
+
+The setting is the whole gate: a state that is not named in it never reaches the
+front page, which is why the default leaves out draft, resolved and archived.
+Within each group the calls are ordered by the day they open, earliest first.
+Only visible courses are read and no enrolment, role or session is consulted: the
+band is public, and hiding a course or its category takes it out of the band.
+
+The card itself needs no further configuration. It shows the state as a pill, the
+full name of the course, the two dates on a line each, and the course summary
+image as its background, under a veil of the institutional blue that keeps the
+white text readable over any photograph. Only an open call carries the *Read the
+call* button; a call that is coming soon or already closed is read, not opened.
+
 ### Institutional footer
 
 What every page of the site shows below the content.
@@ -191,8 +237,10 @@ and *Front page items when logged in* empty gives the page of the design; any
 item left on is shown there, not between the bands.
 
 The three data bands — open calls, learning spaces and project showcase — are
-built by the theme and show their empty state until the data layer exists. The
-empty states carry no action button: the message stands on its own.
+built by the theme. Open calls reads the course custom fields described under
+*Settings*; learning spaces and the project showcase show their empty state until
+their own data layer exists. The empty states carry no action button: the message
+stands on its own.
 #### Enable the multi-language content filter first
 
 **This is a prerequisite, not a preference.** The four bands above are HTML
@@ -303,6 +351,15 @@ the plugin.
   design carries no menu. The only hook the theme keeps is
   `before_http_headers`, which puts the notice screens of the sign-in flow on the
   sign-in layout.
+- **The theme carries a data layer, in `classes/models/`.** A theme with domain
+  logic is unusual in Moodle and whoever inherits this one will not expect it
+  there. It is a deliberate trade: the alternative was a fourth plugin to hand
+  over in 2027. `models\course_fields` resolves the course custom fields of the
+  platform by short name and caches them for the request; `models\call` reads the
+  calls. Nothing else queries: layouts compose, renderables receive models and
+  templates print. A select custom field stores the **position** of the option
+  inside the field, not the option itself, which is why every comparison goes
+  through `course_fields::get_option_value()` instead of matching a string.
 - **The header extends the Boost renderer.** `theme_manaselab\output\core_renderer`
   extends `theme_boost\output\core_renderer`, not `\core_renderer`, so the five
   methods Boost overrides keep working. It adds the Create account button through

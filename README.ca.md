@@ -101,6 +101,55 @@ cobertura de glifs no depèn d'una xarxa externa.
 **Administració del lloc › Aparença › Configuració personalitzada del tema ›
 Manas E-Lab**
 
+### Portada
+
+La banda de convocatòries obertes es construeix a partir de cursos. Un curs és una
+convocatòria quan ho diuen els seus camps personalitzats de curs, i aquests camps
+són del lloc, no del tema. Es creen a **Administració del lloc › Cursos › Camps
+personalitzats de curs**, en una categoria anomenada *Manas E-Lab*:
+
+| Camp | Nom curt | Tipus | Opcions |
+|---|---|---|---|
+| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project` |
+| Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
+| Call opens | `callopens` | Data | — |
+| Call closes | `callcloses` | Data | — |
+
+**Què és vinculant i què no.** El tema cerca els camps pel **nom curt**, a totes les
+categories, així que la categoria és organització per a qui manté el lloc, no part
+del contracte: es pot dir com sigui. Els noms curts i les claus de les opcions no.
+Estan escrits exactament així a `classes/models/course_fields.php` i
+`classes/models/call.php`, i res no els tradueix des de la configuració: les opcions
+es desen com a claus neutres en anglès, mai com a text llegible, i el tema les
+tradueix als quatre idiomes amb les seves pròpies cadenes. Reanomenar una opció a la
+definició del camp treu els seus cursos de la banda, en silenci. Reordenar les
+opcions és segur.
+
+La columna *Camp* de dalt és només el que el lloc veu a l'editor de camps;
+escriu-la en l'idioma en què es mantingui el lloc. De les tres opcions de
+`spacetype` avui només es llegeix `call`: `training` i `project` hi són per a les
+dues bandes la capa de dades de les quals arriba després. Fins que els camps
+existeixin, la banda mostra el seu estat buit.
+
+| Paràmetre | Què fa |
+|---|---|
+| Estats de convocatòria a la portada | Quins estats arriben a la portada, separats per comes i en l'ordre en què la banda els agrupa. Per defecte `open,soon,closed`. Un estat que el vocabulari no coneix es descarta en comptes de donar-se per bo. |
+| Convocatòries a la portada | Quantes targetes mostra la banda. Per defecte 6. La resta queden darrere d'un enllaç *Veure totes les convocatòries*, que només apareix si *URL de convocatòries* està configurada més avall. |
+
+El paràmetre és tota la porta: un estat que no hi estigui anomenat no arriba mai a
+la portada, i per això el valor per defecte deixa fora draft, resolved i archived.
+Dins de cada grup les convocatòries van ordenades pel dia en què obren, de la més
+propera a la més llunyana. Només es llegeixen cursos visibles i no es consulta
+matrícula, rol ni sessió: la banda és pública, i amagar un curs o la seva
+categoria el treu de la banda.
+
+La targeta no necessita més configuració. Mostra l'estat en una píndola, el nom
+complet del curs, les dues dates en una línia cadascuna i la imatge de resum del
+curs com a fons, sota un vel del blau institucional que manté llegible el text
+blanc sobre qualsevol fotografia. Només les convocatòries obertes porten el botó
+*Llegir la convocatòria*; una que està per arribar o ja tancada es llegeix, no
+s'obre.
+
 ### Peu institucional
 
 El que mostra el peu de totes les pàgines del lloc, sota el contingut.
@@ -194,9 +243,10 @@ de la portada quan s'ha iniciat la sessió* dona la pàgina del disseny; qualsev
 element que quedi actiu es veu allà, no entre les bandes.
 
 Les tres bandes amb dades —convocatòries obertes, espais d'aprenentatge i
-aparador de projectes— les construeix el tema i mostren el seu estat buit fins que
-existeixi la capa de dades. Els estats buits no porten botó d'acció: el missatge
-va sol.
+aparador de projectes— les construeix el tema. Convocatòries obertes llegeix els
+camps personalitzats de curs descrits a *Paràmetres*; espais d'aprenentatge i
+aparador de projectes mostren el seu estat buit fins que existeixi la seva capa de
+dades. Els estats buits no porten botó d'acció: el missatge va sol.
 #### Abans de res, activa el filtre de contingut multiidioma
 
 **És un requisit, no una preferència.** Les quatre bandes de dalt són Blocs HTML,
@@ -309,6 +359,16 @@ seus ajustos s'esborren amb el plugin.
   perquè la capçalera pública del disseny no porta menú. L'únic hook
   que conserva el tema és `before_http_headers`, que posa les pantalles d'avís del
   flux d'accés a la disposició d'accés.
+- **El tema duu capa de dades, a `classes/models/`.** Un tema amb lògica de domini
+  és atípic a Moodle i qui hereti aquest no l'esperarà allà. És un canvi
+  conscient: l'alternativa era un quart connector per transferir el 2027.
+  `models\course_fields` resol pel nom curt els camps personalitzats de curs de la
+  plataforma i els guarda en memòria per petició; `models\call` llegeix les
+  convocatòries. Res més consulta dades: les disposicions componen, els
+  renderables reben models i les plantilles pinten. Un camp personalitzat de tipus
+  selecció desa la **posició** de l'opció dins del camp, no l'opció, i per això
+  tota comparació passa per `course_fields::get_option_value()` en comptes de
+  comparar cadenes.
 - **La capçalera estén el renderer de Boost.** `theme_manaselab\output\core_renderer`
   estén `theme_boost\output\core_renderer`, no `\core_renderer`, perquè els cinc
   mètodes que sobreescriu Boost continuïn funcionant. Hi afegeix el botó «Crea un

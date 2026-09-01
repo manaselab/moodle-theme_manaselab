@@ -23,6 +23,7 @@
  */
 
 use theme_manaselab\manaselab;
+use theme_manaselab\models\call;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -31,6 +32,29 @@ if ($ADMIN->fulltree) {
         'themesettingmanaselab',
         get_string('configtitle', 'theme_manaselab')
     );
+
+    // Public front page: what the bands built from course data show.
+    $page = new admin_settingpage('theme_manaselab_frontpage', get_string('frontpagesettings', 'theme_manaselab'));
+
+    $setting = new admin_setting_configtext(
+        'theme_manaselab/' . manaselab::SETTING_CALL_STATES,
+        get_string(manaselab::SETTING_CALL_STATES, 'theme_manaselab'),
+        get_string(manaselab::SETTING_CALL_STATES . '_desc', 'theme_manaselab', implode(', ', call::STATES)),
+        implode(',', call::PUBLIC_STATES),
+        PARAM_TEXT
+    );
+    $page->add($setting);
+
+    $setting = new admin_setting_configtext(
+        'theme_manaselab/' . manaselab::SETTING_CALL_LIMIT,
+        get_string(manaselab::SETTING_CALL_LIMIT, 'theme_manaselab'),
+        get_string(manaselab::SETTING_CALL_LIMIT . '_desc', 'theme_manaselab'),
+        call::DEFAULT_LIMIT,
+        PARAM_INT
+    );
+    $page->add($setting);
+
+    $settings->add($page);
 
     // Institutional footer: what every page of the site shows below the content.
     $page = new admin_settingpage('theme_manaselab_footer', get_string('footersettings', 'theme_manaselab'));
