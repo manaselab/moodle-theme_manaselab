@@ -84,18 +84,18 @@ into the first release section when 0.1.0 is tagged.
 - **Front page layout** — the public front page gets its own layout and template:
   a stack of full width bands, capped at 1200px with the side margins of the
   visual system, in the validated order — hero, open calls, what Manas E-Lab is,
-  training spaces, project showcase, this month and news, institutional footer.
+  learning spaces, project showcase, this month and news, institutional footer.
 - **Three block regions of the theme on the front page** — *Front page: hero*,
   *Front page: what Manas E-Lab is* and *Front page: this month and news*, so the
   consortium edits those bands with HTML blocks and the calendar and announcement
   blocks of Moodle, side by side from 1024px.
-- **Three cards for the front page** — call, training space and project, each
+- **Three cards for the front page** — call, learning space and project, each
   with an optional image, a state or a taxonomy label, rows of detail and one
   action. Grids of three or four columns on a wide screen, one column below
   600px.
-- **Validated empty states on the front page** — open calls, training spaces and
-  the project showcase each say what will appear there and offer the way to the
-  other two areas, so the page is complete before there is any data.
+- **Validated empty states on the front page** — open calls, learning spaces and
+  the project showcase each say what will appear there, with no action button, so
+  the page is complete before there is any data.
 
 ### Changed
 

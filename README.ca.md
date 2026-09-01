@@ -193,12 +193,10 @@ pròpia al final de la pàgina. Deixar buits *Elements de la portada* i *Element
 de la portada quan s'ha iniciat la sessió* dona la pàgina del disseny; qualsevol
 element que quedi actiu es veu allà, no entre les bandes.
 
-Les tres bandes amb dades —convocatòries obertes, espais de formació i aparador
-de projectes— les construeix el tema i mostren el seu estat buit fins que
-existeixi la capa de dades. L'estat buit de convocatòries i de l'aparador enllaça
-a l'ajust **URL de convocatòries**, i el d'espais de formació a l'ajust **URL de
-formació**; amb l'ajust buit l'enllaç porta a la llista d'espais del lloc
-(`/course/`).
+Les tres bandes amb dades —convocatòries obertes, espais d'aprenentatge i
+aparador de projectes— les construeix el tema i mostren el seu estat buit fins que
+existeixi la capa de dades. Els estats buits no porten botó d'acció: el missatge
+va sol.
 #### Abans de res, activa el filtre de contingut multiidioma
 
 **És un requisit, no una preferència.** Les quatre bandes de dalt són Blocs HTML,

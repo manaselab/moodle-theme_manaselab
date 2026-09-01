@@ -25,7 +25,6 @@ use core\output\renderable;
 use core\output\renderer_base;
 use core\output\select_menu;
 use core\output\templatable;
-use core\url;
 use theme_manaselab\manaselab;
 use theme_manaselab\output\components\band;
 use theme_manaselab\output\components\empty_state;
@@ -131,9 +130,9 @@ class frontpage_view implements named_templatable, renderable, templatable {
             'aboutblocks' => $aboutblocks,
             'hasnews' => $newsblocks !== '',
             'newsblocks' => $newsblocks,
-            'calls' => $this->render_band($output, 'calls', $this->calls, '3', self::area_url('training')),
-            'spaces' => $this->render_band($output, 'spaces', $this->spaces, '3', self::area_url('calls')),
-            'projects' => $this->render_band($output, 'projects', $this->projects, '4', self::area_url('calls')),
+            'calls' => $this->render_band($output, 'calls', $this->calls, '3'),
+            'spaces' => $this->render_band($output, 'spaces', $this->spaces, '3'),
+            'projects' => $this->render_band($output, 'projects', $this->projects, '4'),
         ] + $this->export_site_tools($output);
     }
 
@@ -213,19 +212,17 @@ class frontpage_view implements named_templatable, renderable, templatable {
     /**
      * One band built from data, with its cards or with its empty state.
      *
-     * @param  renderer_base $output      The renderer.
-     * @param  string        $key         calls, spaces or projects.
-     * @param  array         $cards       Cards of the band, empty until the data layer exists.
-     * @param  string        $columns     Modifier of the card grid, which is the number of columns.
-     * @param  url           $emptytarget Where the action of the empty state leads.
-     * @return string                     HTML of the band.
+     * @param  renderer_base $output  The renderer.
+     * @param  string        $key     calls, spaces or projects.
+     * @param  array         $cards   Cards of the band, empty until the data layer exists.
+     * @param  string        $columns Modifier of the card grid, which is the number of columns.
+     * @return string                 HTML of the band.
      */
     private function render_band(
         renderer_base $output,
         string $key,
         array $cards,
         string $columns,
-        url $emptytarget,
     ): string {
         $component = manaselab::COMPONENT;
 
@@ -234,8 +231,6 @@ class frontpage_view implements named_templatable, renderable, templatable {
                 title: get_string("frontpage_{$key}_empty_title", $component),
                 text: get_string("frontpage_{$key}_empty_text", $component),
                 icon: self::EMPTY_ICONS[$key],
-                actionlabel: get_string("frontpage_{$key}_empty_action", $component),
-                actionurl: $emptytarget,
             ));
         } else {
             $items = '';
@@ -251,16 +246,6 @@ class frontpage_view implements named_templatable, renderable, templatable {
             description: get_string("frontpage_{$key}_description", $component),
             id: "manaselab-{$key}",
         ));
-    }
-
-    /**
-     * Where an empty state sends the reader, when the area has no address configured yet.
-     *
-     * @param  string $item One of manaselab::NAVIGATION_ITEMS.
-     * @return url          The configured address of the area, or the list of spaces of the site.
-     */
-    private static function area_url(string $item): url {
-        return manaselab::get_navigation_url($item) ?? new url('/course/');
     }
 
     /**

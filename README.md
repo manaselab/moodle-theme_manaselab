@@ -190,11 +190,9 @@ prints in a band of its own at the end of the page. Leaving *Front page items*
 and *Front page items when logged in* empty gives the page of the design; any
 item left on is shown there, not between the bands.
 
-The three data bands — open calls, training spaces and project showcase — are
+The three data bands — open calls, learning spaces and project showcase — are
 built by the theme and show their empty state until the data layer exists. The
-empty state of open calls and of the project showcase links to the **Calls URL**
-setting, and the one of training spaces to the **Training URL** setting; when a
-setting is empty the link goes to the list of spaces of the site (`/course/`).
+empty states carry no action button: the message stands on its own.
 #### Enable the multi-language content filter first
 
 **This is a prerequisite, not a preference.** The four bands above are HTML

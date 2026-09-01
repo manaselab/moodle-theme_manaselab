@@ -192,12 +192,10 @@ pinta en una banda propia al final de la página. Dejar vacíos *Elementos de la
 portada* y *Elementos de la portada cuando se ha iniciado sesión* da la página
 del diseño; cualquier elemento que quede activo se ve ahí, no entre las bandas.
 
-Las tres bandas con datos —convocatorias abiertas, espacios de formación y
+Las tres bandas con datos —convocatorias abiertas, espacios de aprendizaje y
 vitrina de proyectos— las construye el tema y muestran su estado vacío hasta que
-exista la capa de datos. El estado vacío de convocatorias y de la vitrina enlaza
-al ajuste **URL de convocatorias**, y el de espacios de formación al ajuste **URL
-de formación**; con el ajuste vacío el enlace lleva a la lista de espacios del
-sitio (`/course/`).
+exista la capa de datos. Los estados vacíos no llevan botón de acción: el mensaje
+va solo.
 #### Antes de nada, activa el filtro de contenido multiidioma
 
 **Es un requisito, no una preferencia.** Las cuatro bandas de arriba son Bloques
