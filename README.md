@@ -23,10 +23,10 @@ CSS only.
 ## ✨ What it does
 
 > **Release 0.1.0 is still being built.** The visual system, the typefaces, the
-> base components, the header, the institutional footer and the sign-in and
-> front page layouts are in place; the dashboard layout and the booking restyle
-> are not. Everything listed below is the target; this note disappears when the
-> list is true.
+> base components, the header, the institutional footer, the sign-in and front
+> page layouts and the booking restyle are in place; the dashboard layout is not.
+> Everything listed below is the target; this note disappears when the list is
+> true.
 
 - **Mobile-first visual system** — colour, typography, spacing, shape and focus
   tokens declared once as Bootstrap variables and CSS custom properties, so a
@@ -361,6 +361,73 @@ the editor.
 </div>
 ```
 
+## 🧰 Equipment booking
+
+The catalogue of the Manas Makers Lab is the *Booking* activity of `mod_booking`
+with `local_wunderbyte_table`. **The theme only restyles it with CSS**: it does
+not override a single template of either plugin and it changes no behaviour. Both
+plugins can be absent and the theme still works.
+
+What the theme paints: the outer and inner tabs of the catalogue, the filter
+panel, the search box, the sort control, the download form and the pagination of
+the table, the option rows, the availability state, the booking button in each of
+its states, the empty state of the table, the option page (title, description,
+information card) and the manufacturer's credit at the foot of the catalogue.
+
+**The catalogue is a grid of cards, and that is CSS too.** The card view of the
+plugin needs the paid version, so what the site renders is the plain list — one
+wide row per machine. The theme turns that list into the validated design: three
+columns at 1200px and one at 390px, each row folded into a vertical card with a
+colour band carrying the machine type, the metadata as pills, the description
+below and the booking button in a footer aligned to the bottom of every card. It
+is done with `grid`, `order` and pseudo-elements: no template of the plugin is
+overridden. The price is that these rules follow the **order and the column names**
+the plugin emits, so a plugin update can leave a card out of shape (it stays a
+readable list; it stops looking like the design).
+
+### Equipment type: one custom field, and three steps
+
+Each machine is one booking option, and its type (3D printer, UV printer, marking
+machine, laser marking, CNC laser cutter, computer, workstation) is a **custom
+field of the booking option**, not of the course. The type is the colour band at
+the top of the card: its tone, its watermark icon and the white pill with the type
+name. The name is always printed as text in that pill, so the type never depends
+on colour alone — which is why step 2 is not optional.
+
+1. Create the field in **Site administration › Plugins › Activity modules ›
+   Booking › Custom fields**: one category, one field of type *Select* with short
+   name `equiptype`, and one option per machine type.
+2. In the booking activity, add it to **both** custom-field settings of the form:
+   *displayed as filter options* — that is what writes `data-equiptype` on every
+   card, which is what the theme colours, and it also builds the filter by type —
+   **and** the *displayed* one next to it, which is what prints the name inside the
+   pill. Both live in the activity form, not in the site settings.
+3. **Purge caches.** The plugin caches the list of custom fields and does not
+   invalidate it when a field is created or renamed, so the activity form will not
+   offer a brand-new field until the cache is purged.
+
+While you are in that form: the **Book** button of the card only exists if
+`booknow` is among the fields the list shows. It is not there by default, and
+without it a visitor has to open the equipment page to book.
+
+The short name is the only parameter: it is the first line of
+`scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), and the seven types
+are the map right below it. Renaming the field, adding a machine type or changing
+a tint is a one-line edit there. The **option labels of the field are the keys of
+that map**, so if a label is renamed the map has to follow.
+
+### What the free version cannot do, and what to configure instead
+
+| Wanted | How it is solved here |
+|---|---|
+| A photograph of the machine in the catalogue | Not possible in the list view of the free version. The image of the option **is** shown on the option page, inside the description. The card opens with a colour band instead. |
+| The words *Fully booked* / *Only a few places left*, or *1 unit available* | Paid setting. The free version prints the fraction `booked/total`, which says the same thing in words; the theme adds the state icon by class. The theme never writes that text in CSS: a string in a stylesheet is not translated. |
+| *Maximum booking: 2 h* and *Training required* on the card | Not native fields. Two more custom fields of the booking option, created and displayed like `equiptype`, become two more pills with no change to the theme. |
+| An icon per equipment type on the **option page** | The theme paints icon and tint in the catalogue, where the type is written on the row. On the option page the type is plain text with no marker of its own, so all types share one neutral icon there. |
+| *My bookings* elsewhere on the site | The tab of the activity, linked directly: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. The short codes of the plugin need the paid version. |
+| Hide the manufacturer's logo | Paid setting, and it stays visible on purpose: it is the attribution of the free software the platform runs on. The theme only gives it room and a quiet tone. |
+| Only staff may book | Remove *Book booking options* (`mod/booking:choose`) from the student role **in the activity**: by default every enrolled user can book. |
+
 ## 🗑️ Uninstalling
 
 Select another theme in the theme selector and uninstall the plugin from **Site
@@ -486,6 +553,24 @@ the plugin.
   read out below the title. A Moodle update that changes that template has to be
   merged into this copy. Everything else about the two native blocks of the front
   page band is CSS, in `scss/manaselab/_blocks.scss`.
+- **`scss/manaselab/_booking.scss` styles the internals of two third-party
+  plugins, and that is the debt of the booking restyle.** Every selector in it
+  belongs to `mod_booking` or `local_wunderbyte_table` — class names, ids and
+  `data-` attributes of their templates — so an update of either plugin can leave
+  a rule pointing at nothing. It fails quietly and only visually: the page keeps
+  working, it just stops looking like the platform. The catalogue grid is the
+  deepest part of that debt: it does not decorate the markup, it **recomposes** it
+  (`grid` on the row container, `order` on the cells, the colour band as a
+  pseudo-element), so it depends on the order and the column names the plugin
+  emits, not only on its classes. The file is scoped to
+  `.path-mod-booking` so nothing outside those pages is touched, it uses no
+  `!important` at all, and it changes no behaviour: whoever inherits this theme
+  can delete the file and lose nothing but the looks. Three rules exist to undo a
+  plugin rule rather than to add anything: the filter panel of the table stayed a
+  narrow grid column below 768px (the plugin's own mobile rule loses on
+  specificity to its own desktop rule), its search box asked for
+  `calc(100vw - 100px)`, and its filter buttons drew a 2px focus ring where this
+  platform requires 3px.
 
 ```bash
 # Unit tests

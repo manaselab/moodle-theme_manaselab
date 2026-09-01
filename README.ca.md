@@ -23,8 +23,8 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 
 > **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
 > els components base, la capçalera, el peu institucional i les disposicions
-> d'accés i portada ja hi són; la disposició d'escriptori i el reestilat de
-> reserves, encara no. Tot el que apareix a sota és l'objectiu; aquest avís
+> d'accés i portada i el reestilat de reserves ja hi són; la disposició
+> d'escriptori, encara no. Tot el que apareix a sota és l'objectiu; aquest avís
 > desapareix quan la llista sigui certa.
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
@@ -369,6 +369,77 @@ sobreviu a l'editor.
 </div>
 ```
 
+## 🧰 Reserva d'equips
+
+El catàleg del Manas Makers Lab és l'activitat *Reserva* de `mod_booking` amb
+`local_wunderbyte_table`. **El tema només el reestila amb CSS**: no sobreescriu
+ni una plantilla d'aquests plugins i no canvia cap comportament. Tots dos poden no
+estar instal·lats i el tema continua funcionant.
+
+Què pinta el tema: les pestanyes exteriors i interiors del catàleg, el plafó de
+filtres, la cerca, l'ordre, el formulari de baixada i la paginació de la taula,
+les files d'opció, l'estat de disponibilitat, el botó de reserva en cadascun dels
+seus estats, l'estat buit de la taula, la fitxa de l'equip (títol, descripció,
+targeta d'informació) i l'atribució del fabricant al peu del catàleg.
+
+**El catàleg és un mosaic de targetes, i això també és CSS.** La vista de targetes
+del plugin necessita la versió de pagament, així que el que el lloc pinta és la
+llista: una fila ampla per màquina. El tema converteix aquesta llista en el disseny
+validat: tres columnes a 1200 px i una a 390 px, cada fila plegada en una targeta
+vertical amb una banda de color que porta el tipus de màquina, les metadades com a
+píndoles, la descripció a sota i el botó de reserva en un peu alineat a baix a
+totes les targetes. Es fa amb `grid`, `order` i pseudo-elements: no se
+sobreescriu cap plantilla del plugin. El preu és que aquestes regles segueixen
+l'**ordre i els noms de columna** que emet el plugin, així que una actualització
+seva pot descol·locar la targeta (continua sent una llista llegible; deixa de
+semblar-se al disseny).
+
+### Tipus d'equip: un camp personalitzat i tres passos
+
+Cada màquina és una opció de reserva, i el seu tipus (impressora 3D, impressora
+UV, màquina de marcatge, marcatge làser, talladora làser CNC, ordinador, lloc de
+treball) és un **camp personalitzat de l'opció de reserva**, no del curs. El tipus
+és la banda de color de la part superior de la targeta: el seu to, la seva icona de
+marca d'aigua i la píndola blanca amb el nom del tipus. Aquest nom s'imprimeix
+sempre com a text a la píndola, així que el tipus no depèn mai només del color — i
+per això el pas 2 no és opcional.
+
+1. Crear el camp a **Administració del lloc › Plugins › Mòduls d'activitat ›
+   Reserves › Camps personalitzats**: una categoria, un camp de tipus *Llista* amb
+   nom curt `equiptype` i una opció per tipus de màquina.
+2. A l'activitat de reserves, afegir-lo als **dos** paràmetres de camps
+   personalitzats del formulari: el d'*opcions de filtre* —és el que escriu
+   `data-equiptype` a cada targeta, que és el que acoloreix el tema, i a més
+   construeix el filtre per tipus— **i** el de *camps que es mostren*, que és el que
+   imprimeix el nom dins la píndola. Tots dos són al formulari de l'activitat, no
+   als paràmetres del lloc.
+3. **Purgar les memòries cau.** El plugin desa en memòria cau la llista de camps
+   personalitzats i no la invalida quan se'n crea o es reanomena un, així que el
+   formulari de l'activitat no oferirà un camp acabat de crear fins a la purga.
+
+Ja en aquest formulari: el botó **Reservar** de la targeta només existeix si
+`booknow` és entre els camps que mostra la llista. No hi és per defecte, i sense
+ell cal entrar a la fitxa de l'equip per reservar.
+
+El nom curt és l'únic paràmetre: és a la primera línia de
+`scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), i els set tipus són
+el mapa que hi ha just a sota. Reanomenar el camp, afegir un tipus de màquina o
+canviar un to és editar una línia allà. Les **etiquetes de les opcions del camp
+són les claus d'aquest mapa**, així que si es reanomena una etiqueta cal
+actualitzar el mapa.
+
+### Què no pot fer la versió lliure, i què es configura al seu lloc
+
+| Què es volia | Com es resol aquí |
+|---|---|
+| Una fotografia de la màquina al catàleg | No és possible a la vista de llista de la versió lliure. La imatge de l'opció **sí** que es veu a la fitxa, dins de la descripció. La targeta obre amb una banda de color al seu lloc. |
+| Les paraules *Complet* / *Queden poques places*, o *1 unitat disponible* | Paràmetre de pagament. La versió lliure imprimeix la fracció `reservades/total`, que diu el mateix amb paraules; el tema hi afegeix la icona d'estat per classe. El tema no escriu mai aquest text en CSS: una cadena en una fulla d'estils no es tradueix. |
+| *Temps màxim de reserva* i *Requereix formació* a la targeta | No són camps natius. Dos camps personalitzats més de l'opció, creats i mostrats com `equiptype`, es converteixen en dues píndoles més sense tocar el tema. |
+| Una icona per tipus d'equip a la **fitxa** | El tema pinta icona i to al catàleg, on el tipus va escrit a la fila. A la fitxa el tipus és text pla sense marca pròpia, així que allà tots els tipus comparteixen una icona neutra. |
+| *Les meves reserves* en una altra pàgina del lloc | La pestanya de l'activitat, enllaçada directament: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Els codis curts del plugin necessiten la versió de pagament. |
+| Amagar el logotip del fabricant | Paràmetre de pagament, i es queda visible a propòsit: és l'atribució del programari lliure sobre el qual funciona la plataforma. El tema només li dóna aire i un to discret. |
+| Que només reservi el personal | Retirar *Reservar opcions* (`mod/booking:choose`) al rol d'estudiant **a l'activitat**: per defecte qualsevol matriculat pot reservar. |
+
 ## 🗑️ Desinstal·lació
 
 Seleccionar un altre tema al selector i desinstal·lar el plugin des
@@ -500,6 +571,24 @@ seus ajustos s'esborren amb el plugin.
   continua llegint sota el títol. Una actualització de Moodle que toqui aquella
   plantilla s'ha de fusionar en aquesta còpia. Tota la resta dels dos blocs natius
   de la banda de portada és CSS, a `scss/manaselab/_blocks.scss`.
+- **`scss/manaselab/_booking.scss` estila les entranyes de dos plugins de tercers,
+  i això és el deute del reestilat de reserves.** Tots els seus selectors són de
+  `mod_booking` o de `local_wunderbyte_table` —noms de classe, identificadors i
+  atributs `data-` de les seves plantilles—, així que una actualització de
+  qualsevol dels dos pot deixar una regla apuntant a res. Falla en silenci i només
+  visualment: la pàgina continua funcionant, simplement deixa de semblar-se a la
+  plataforma. El mosaic del catàleg és la part més profunda d'aquest deute: no
+  decora el marcatge, el **recompon** (`grid` al contenidor de files, `order` a les
+  cel·les, la banda de color com a pseudo-element), així que depèn de l'ordre i dels
+  noms de columna que emet el plugin, no només de les seves classes. El fitxer està limitat a `.path-mod-booking`, així que no toca res
+  fora d'aquestes pàgines, no fa servir cap `!important` i no canvia cap
+  comportament: qui hereti aquest tema el pot esborrar i no perd res més que
+  l'aspecte. Tres regles existeixen per desfer una regla del plugin, no per afegir
+  res: el plafó de filtres de la taula es quedava com una columna estreta de
+  graella per sota de 768 px (la regla mòbil del mateix plugin perd per
+  especificitat contra la seva regla d'escriptori), el seu cercador demanava
+  `calc(100vw - 100px)` i els seus botons de filtre dibuixaven un focus de 2 px
+  allà on aquesta plataforma exigeix 3 px.
 
 ```bash
 # Tests unitaris
