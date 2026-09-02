@@ -44,6 +44,7 @@ class card_project implements named_templatable, renderable, templatable {
      * @param url|null          $url      Page of the project.
      * @param string            $imageurl Address of the image of the project.
      * @param string            $imagealt Text alternative of the image, empty when decorative.
+     * @param taxonomy_tag|null $role     Relation of the reader to the project, on the dashboard.
      */
     public function __construct(
         /** @var string Name of the project, as plain text. */
@@ -60,6 +61,8 @@ class card_project implements named_templatable, renderable, templatable {
         private readonly string $imageurl = '',
         /** @var string Text alternative of the image, empty when decorative. */
         private readonly string $imagealt = '',
+        /** @var taxonomy_tag|null Relation of the reader to the project, on the dashboard. */
+        private readonly ?taxonomy_tag $role = null,
     ) {
     }
 
@@ -91,6 +94,8 @@ class card_project implements named_templatable, renderable, templatable {
             'hasimage' => $this->imageurl !== '',
             'imageurl' => $this->imageurl,
             'imagealt' => $this->imagealt,
+            'hasrole' => $this->role !== null,
+            'role' => $this->role === null ? '' : $output->render($this->role),
         ];
     }
 }

@@ -69,11 +69,33 @@ class course_fields {
     /** @var string Option of SPACE_TYPE that marks a course as a project of the showcase. */
     public const TYPE_PROJECT = 'project';
 
+    /** @var string Option of SPACE_TYPE that marks a course as a mentoring space. */
+    public const TYPE_MENTORING = 'mentoring';
+
+    /** @var string Option of SPACE_TYPE that marks a course as a community space. */
+    public const TYPE_COMMUNITY = 'community';
+
+    /** @var string Option of SPACE_TYPE that marks a course as an event. */
+    public const TYPE_EVENT = 'event';
+
+    /** @var string[] The six options of SPACE_TYPE, in the order the site stores them. */
+    public const TYPES = [
+        self::TYPE_CALL,
+        self::TYPE_TRAINING,
+        self::TYPE_PROJECT,
+        self::TYPE_MENTORING,
+        self::TYPE_COMMUNITY,
+        self::TYPE_EVENT,
+    ];
+
     /** @var array<string, field_controller>|null Fields of the course handler by short name, for this request. */
     private static ?array $fields = null;
 
     /** @var core_course_list_element[]|null Courses of the site with their fields already read, for this request. */
     private static ?array $courses = null;
+
+    /** @var array<int, array<string, mixed>> Field values by course identifier, for this request. */
+    private static array $values = [];
 
     /**
      * One field of the course handler.
@@ -171,12 +193,40 @@ class course_fields {
     }
 
     /**
-     * Forgets the fields and the courses read in this request.
+     * The value every custom field holds for a set of courses, by short name.
+     *
+     * The courses of the dashboard come from the enrolments of the user, not from a
+     * category listing, so their fields are read here in one query for the whole set
+     * and kept for the rest of the request.
+     *
+     * @param  int[] $courseids Identifiers of the courses.
+     * @return array            The stored value of each field, by course identifier and short name.
+     */
+    public static function get_values_of(array $courseids): array {
+        $missing = array_values(array_diff($courseids, array_keys(self::$values)));
+
+        if ($missing !== []) {
+            foreach ($missing as $courseid) {
+                self::$values[$courseid] = [];
+            }
+            foreach (course_handler::create()->get_instances_data($missing, true) as $courseid => $data) {
+                foreach ($data as $controller) {
+                    self::$values[$courseid][$controller->get_field()->get('shortname')] = $controller->get_value();
+                }
+            }
+        }
+
+        return array_intersect_key(self::$values, array_flip($courseids));
+    }
+
+    /**
+     * Forgets the fields, the courses and the values read in this request.
      *
      * @return void
      */
     public static function reset_caches(): void {
         self::$fields = null;
         self::$courses = null;
+        self::$values = [];
     }
 }

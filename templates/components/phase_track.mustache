@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/phase_track
+
+    The stages of a project, in order, with the one it is in marked.
+
+    It is a list, so a screen reader announces how many stages there are and reads
+    the state of each one as a word.
+
+    Context variables required for this template:
+    * phases - Stages of the track, each with label, statelabel, icon and its state flags.
+    * haslabel - Whether the track carries an accessible name.
+    * label - That name.
+
+    Example context (json):
+    {
+        "haslabel": true,
+        "label": "Stages of the project",
+        "phases": [
+            {"label": "Idea", "statelabel": "Done", "icon": "fa-solid fa-check", "done": true, "current": false, "todo": false},
+            {"label": "Validation", "statelabel": "In progress", "icon": "fa-solid fa-clock", "done": false, "current": true, "todo": false},
+            {"label": "Prototype / MVP", "statelabel": "Not started", "icon": "fa-regular fa-circle", "done": false, "current": false, "todo": true}
+        ]
+    }
+}}
+<ol class="manaselab-phases list-unstyled"{{#haslabel}} aria-label="{{label}}"{{/haslabel}}>
+    {{#phases}}
+        <li class="manaselab-phase{{#done}} manaselab-phase--done{{/done}}{{#current}} manaselab-phase--current{{/current}}{{#todo}} manaselab-phase--todo{{/todo}}">
+            <span class="manaselab-phase__marker">
+                <i class="{{icon}}" aria-hidden="true"></i>
+            </span>
+            <span class="manaselab-phase__label">{{label}}</span>
+            <span class="manaselab-phase__state">{{statelabel}}</span>
+        </li>
+    {{/phases}}
+</ol>

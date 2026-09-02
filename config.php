@@ -54,6 +54,13 @@ $THEME->layouts = [
         'defaultregion' => 'side-pre',
         'options' => ['nonavbar' => true],
     ],
+    // Dashboard. The content region is added by my/index.php, not declared here.
+    'mydashboard' => [
+        'file' => 'dashboard.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+        'options' => ['nonavbar' => true, 'langmenu' => true],
+    ],
 ];
 
 $THEME->enable_dock = false;

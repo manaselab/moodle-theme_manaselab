@@ -23,9 +23,9 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 
 > **La versión 0.1.0 está a medio construir.** El sistema visual, las
 > tipografías, los componentes base, la cabecera, el pie institucional y las
-> disposiciones de acceso y portada y el reestilado de reservas ya están; la
-> disposición de escritorio, todavía no. Todo lo que aparece abajo es el
-> objetivo; este aviso desaparece cuando la lista sea cierta.
+> disposiciones de acceso, portada y escritorio y el reestilado de reservas ya
+> están. Del objetivo de abajo queda el espacio de proyecto de la fase dos; este
+> aviso desaparece cuando la lista sea cierta.
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -111,7 +111,7 @@ curso**, en una categoría llamada *Manas E-Lab*:
 
 | Campo | Nombre corto | Tipo | Opciones |
 |---|---|---|---|
-| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project` |
+| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project`, `mentoring`, `community`, `event` |
 | Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Fecha | — |
 | Call closes | `callcloses` | Fecha | — |
@@ -132,9 +132,9 @@ sus propias cadenas. Renombrar una opción en la definición del campo saca sus
 cursos de la banda, en silencio. Reordenar las opciones es seguro.
 
 La columna *Campo* de arriba es solo lo que el sitio ve en el editor de campos;
-escríbela en el idioma en que se mantenga el sitio. Las tres opciones de
-`spacetype` se leen: `call` alimenta la banda de convocatorias, `training` la de
-espacios de aprendizaje y `project` la vitrina. Hasta que los campos existan, cada
+escríbela en el idioma en que se mantenga el sitio. De las seis opciones de `spacetype` la portada lee
+tres: `call` alimenta la banda de convocatorias, `training` la de espacios de
+aprendizaje y `project` la vitrina. El escritorio las lee todas. Hasta que los campos existan, cada
 banda muestra su estado vacío.
 
 **Qué necesita una tarjeta de la vitrina y de qué prescinde.** Un proyecto es
@@ -368,6 +368,88 @@ línea no sobrevive al editor.
 </div>
 ```
 
+## 🧭 El escritorio
+
+El área personal de la plataforma es el escritorio de Moodle con una disposición
+propia: una columna de secciones en el centro y el cajón de bloques a la derecha,
+que nace abierto y luego se queda como el lector lo deje.
+
+**Lo que muestra la columna central depende de lo que la cuenta ya tenga.** El tema
+lo resuelve solo, a partir de los roles del sitio y de las matriculaciones del
+usuario, en este orden:
+
+| La cuenta | Ve |
+|---|---|
+| Administra el sitio, o tiene un rol del arquetipo *gestor* | Hoy en el laboratorio, las actividades que esperan revisión y el panel que abre la gestión de espacios |
+| Da clase en un espacio de tipo *proyecto* | Los proyectos que acompaña con cómo va cada uno, el trabajo que la espera y sus propias reservas |
+| Está matriculada en un espacio de tipo *proyecto* | Las etapas del proyecto con la que está en curso, la actividad que la espera, sus proyectos y sus espacios de formación |
+| Solo está matriculada en espacios de formación | Sus espacios de formación |
+| Todavía no tiene nada | Tres rutas para empezar: las convocatorias, los espacios de formación y la comunidad |
+
+La línea de debajo del saludo cambia con cada una de las cinco, y cada sección que
+puede quedarse vacía lleva su propio estado vacío con una salida.
+
+**Tipos de espacio.** Qué secciones recibe una cuenta, y en qué tarjeta cae cada
+espacio, sale del campo personalizado de curso `spacetype`, cuyas seis opciones lee
+el tema por su clave neutra: `call`, `training`, `project`, `mentoring`, `community`
+y `event`. Un campo de tipo *Lista* guarda la **posición** de la opción, así que las
+opciones nuevas se añaden al **final** de la lista y nunca por el medio: insertar
+una desplaza todos los espacios ya clasificados.
+
+**El ajuste.** Pestaña *Escritorio* de los ajustes del tema: la **actividad de
+reservas del laboratorio**, con el `id` que aparece en la dirección de esa
+actividad. El escritorio lee de ahí sus reservas, y mientras valga cero las
+secciones y la pieza del cajón que muestran reservas simplemente no están.
+
+**Lo que el sitio tiene que configurar una vez.** El escritorio de Moodle trae
+cuatro bloques propios (*Vista general de cursos*, *Línea de tiempo*, *Calendario* y
+*Elementos accedidos recientemente*), y dos de ellos caen en el centro de la
+pantalla, encima de las secciones del tema. En *Administración del sitio →
+Apariencia → Escritorio por defecto*:
+
+1. Borrar esos cuatro bloques.
+2. Añadir **Próximos eventos** al cajón derecho: es el bloque de calendario del
+   núcleo, y el tema lo reestila hasta la lista de fechas del diseño.
+3. Añadir un bloque de **Texto** al cajón derecho con el texto de ayuda y contacto,
+   y ponerle título. Los dos están más abajo, listos para pegar en la vista de
+   código fuente del editor, con sus etiquetas de idioma.
+4. Guardar. Quien ya hubiera abierto su escritorio se queda con su propia copia de
+   la página: los bloques nuevos le llegan tras *Restablecer la página*.
+
+*Mis mentores*, *Mis reservas* y *Convocatorias abiertas* **no** son bloques que
+haya que añadir: los pinta el tema en el cajón con el mismo marco que un bloque
+real. Nadie tiene que colocarlos y, a cambio, el lector no puede moverlos,
+ocultarlos ni quitarlos.
+
+Título de ese bloque:
+
+```html
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+```
+
+Contenido de ese bloque:
+
+```html
+<p>
+  <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
+  <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
+  <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
+  <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+</p>
+<p>
+  <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
+    <span lang="en" class="multilang">Write to elab@manas.edu.kg</span>
+    <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
+    <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
+    <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+  </a>
+</p>
+```
+
+**Lo que todavía no está.** Los hitos de la etapa en curso (el vocabulario no está
+cerrado), los mensajes del escritorio y la cola de reservas pendientes de
+aprobación.
+
 ## 🧰 Reserva de equipos
 
 El catálogo del Manas Makers Lab es la actividad *Reserva* de `mod_booking` con
@@ -408,18 +490,25 @@ no es opcional.
    Reservas › Campos personalizados**: una categoría, un campo de tipo *Lista* con
    nombre corto `equiptype` y una opción por tipo de máquina.
 2. En la actividad de reservas, añadirlo a **los dos** ajustes de campos
-   personalizados del formulario: el de *opciones de filtro* —es lo que escribe
-   `data-equiptype` en cada tarjeta, que es lo que colorea el tema, y además
-   construye el filtro por tipo— **y** el de *campos que se muestran*, que es lo que
-   imprime el nombre dentro de la píldora. Los dos están en el formulario de la
-   actividad, no en los ajustes del sitio.
+   personalizados del formulario: el de *opciones de filtro*, que registra el campo
+   como atributo de datos de la tarjeta y construye el filtro por tipo, **y** el de
+   *campos que se muestran*, que es lo que pone el valor en la fila. Ninguno es
+   opcional, y fallan de forma distinta: con solo el primero no se escribe nunca
+   `data-equiptype` y la banda de color no aparece; con solo el segundo se imprime
+   el nombre pero nada lo colorea. Los dos están en el formulario de la actividad,
+   no en los ajustes del sitio.
 3. **Purgar cachés.** El plugin cachea la lista de campos personalizados y no la
    invalida al crear o renombrar uno, así que el formulario de la actividad no
    ofrecerá un campo recién creado hasta la purga.
 
-Ya en ese formulario: el botón **Reservar** de la tarjeta solo existe si `booknow`
-está entre los campos que muestra la lista. No está por defecto, y sin él hay que
-entrar en la ficha del equipo para reservar.
+Un campo de tipo *Lista* guarda la **posición** de la opción elegida, no su texto.
+Una máquina importada desde una hoja de cálculo se queda con el texto, y entonces
+para la plataforma no tiene tipo: ni banda, ni nombre, y falta en el filtro. Hay
+que abrir cada máquina importada una vez y elegir su tipo en el formulario.
+
+El botón **Reservar** de la tarjeta no necesita ajuste: el plugin añade `booknow`
+él mismo a los campos de la lista, y por eso no está entre las opciones de ese
+formulario.
 
 El nombre corto es el único parámetro: está en la primera línea de
 `scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), y los siete tipos
@@ -428,13 +517,32 @@ cambiar un tono es editar una línea ahí. Las **etiquetas de las opciones del c
 son las claves de ese mapa**, así que si se renombra una etiqueta hay que
 actualizar el mapa.
 
+### Dos ajustes del sitio y una cadena
+
+- **El título de una máquina tiene que abrir en la misma pestaña.**
+  *Administración del sitio › Plugins › Módulos de actividad › Reservas ›
+  Comportamiento al pulsar en el título de una opción de reserva* → *Abrir en la
+  misma ventana*. Por defecto abre una pestaña nueva sin avisar, que en un móvil
+  parece que se ha perdido el catálogo.
+- **El aviso de la cuenta que no puede reservar.** Al retirar *Reservar opciones*
+  (`mod/booking:choose`) al rol de estudiante en la actividad, el plugin sustituye
+  el botón por su propio mensaje, *No right to book*, con el mismo aviso verde que
+  usa para *Reservado*: el tema no puede distinguirlos por CSS, así que es la
+  redacción la que tiene que hacer el trabajo. Escribir quién puede reservar y
+  dónde pedir acceso en **Administración del sitio › Idioma › Personalización de
+  idioma**, componente `mod_booking`, cadenas
+  `bocondcapbookingchoosenotavailable` (en el catálogo) y
+  `bocondcapbookingchoosefullnotavailable` (en la ficha del equipo). Las dos se
+  imprimen como HTML, así que un enlace `mailto:` a la dirección institucional
+  funciona.
+
 ### Lo que la versión libre no puede hacer, y qué se configura en su lugar
 
 | Lo que se quería | Cómo se resuelve aquí |
 |---|---|
 | Una fotografía de la máquina en el catálogo | No es posible en la vista de lista de la versión libre. La imagen de la opción **sí** se ve en la ficha, dentro de la descripción. La tarjeta abre con una banda de color en su lugar. |
 | Las palabras *Completo* / *Quedan pocas plazas*, o *1 unidad disponible* | Ajuste de pago. La versión libre imprime la fracción `reservadas/total`, que dice lo mismo con palabras; el tema añade el icono de estado por clase. El tema nunca escribe ese texto en CSS: una cadena en una hoja de estilos no se traduce. |
-| *Tiempo máximo de reserva* y *Requiere formación* en la tarjeta | No son campos nativos. Dos campos personalizados más de la opción, creados y mostrados como `equiptype`, se convierten en dos píldoras más sin tocar el tema. |
+| *Tiempo máximo de reserva* y *Requiere formación* en la tarjeta | No son campos nativos. Dos campos personalizados más de la opción, creados y mostrados como `equiptype`, salen solos en la tarjeta, con su icono. Salen como texto, no como píldoras: el tema enumera las columnas que convierte en píldora, así que un campo nuevo es una clase más en esa lista de `scss/manaselab/_booking.scss`. |
 | Un icono por tipo de equipo en la **ficha** | El tema pinta icono y tono en el catálogo, donde el tipo va escrito en la fila. En la ficha el tipo es texto plano sin marca propia, así que ahí todos los tipos comparten un icono neutro. |
 | *Mis reservas* en otra página del sitio | La pestaña de la actividad, enlazada directamente: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Los códigos cortos del plugin necesitan la versión de pago. |
 | Ocultar el logotipo del fabricante | Ajuste de pago, y se queda visible a propósito: es la atribución del software libre sobre el que corre la plataforma. El tema solo le da aire y un tono discreto. |

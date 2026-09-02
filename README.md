@@ -23,10 +23,10 @@ CSS only.
 ## ✨ What it does
 
 > **Release 0.1.0 is still being built.** The visual system, the typefaces, the
-> base components, the header, the institutional footer, the sign-in and front
-> page layouts and the booking restyle are in place; the dashboard layout is not.
-> Everything listed below is the target; this note disappears when the list is
-> true.
+> base components, the header, the institutional footer, the front page, sign-in
+> and dashboard layouts and the booking restyle are in place. What is left of the
+> target below is the project space of phase two; this note disappears when the
+> list is true.
 
 - **Mobile-first visual system** — colour, typography, spacing, shape and focus
   tokens declared once as Bootstrap variables and CSS custom properties, so a
@@ -109,7 +109,7 @@ administration › Courses › Course custom fields**, in a category named
 
 | Field | Short name | Type | Options |
 |---|---|---|---|
-| Space type | `spacetype` | Drop-down menu | `call`, `training`, `project` |
+| Space type | `spacetype` | Drop-down menu | `call`, `training`, `project`, `mentoring`, `community`, `event` |
 | Call status | `callstatus` | Drop-down menu | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Date | — |
 | Call closes | `callcloses` | Date | — |
@@ -130,9 +130,9 @@ through its own language strings. Renaming an option in the field definition tak
 its courses out of the band, silently. Reordering the options is safe.
 
 The *Name* column above is only what the site sees in the field editor; write it in
-whatever language the site is maintained in. The three `spacetype` options are all
-read: `call` feeds the calls band, `training` the learning spaces band and `project`
-the showcase. Until the fields exist each band shows its empty state.
+whatever language the site is maintained in. Of the six `spacetype` options the front page
+reads three: `call` feeds the calls band, `training` the learning spaces band and
+`project` the showcase. The dashboard reads them all. Until the fields exist each band shows its empty state.
 
 **What a showcase card needs, and what it does without.** A project is any visible
 course with `spacetype = project`. Its stage and its sector are drop-down menus and
@@ -361,6 +361,86 @@ the editor.
 </div>
 ```
 
+## 🧭 The dashboard
+
+The personal area of the platform is the dashboard of Moodle with a layout of its
+own: one column of sections in the middle and the block drawer on the right, which
+opens on the first visit and stays as the reader leaves it.
+
+**What the middle column shows depends on what the account already has.** The theme
+resolves that on its own, from the roles of the site and the enrolments of the user,
+in this order:
+
+| The account | Sees |
+|---|---|
+| Administers the site, or holds a role of the *manager* archetype | Today in the laboratory, the activities waiting to be reviewed, and the panel that opens the management of spaces |
+| Teaches a space of type *project* | The projects they accompany with how each one is doing, the work waiting for them, and their own bookings |
+| Is enrolled in a space of type *project* | The stages of the project with the one it is in, the activity waiting for them, their projects and their learning spaces |
+| Is enrolled in a learning space only | Their learning spaces |
+| Has nothing yet | Three routes to start: the calls, the learning spaces and the community |
+
+The line under the greeting changes with each of the five, and every section that
+can be empty carries its own empty state with a way out.
+
+**Space types.** Which sections an account gets, and which card each space lands
+on, comes from the `spacetype` custom field of the course, whose six options the
+theme reads by their neutral key: `call`, `training`, `project`, `mentoring`,
+`community` and `event`. A select field stores the **position** of the option, so
+new options are added at the **end** of the list and never in the middle: inserting
+one shifts every space that was already classified.
+
+**The setting.** *Dashboard* tab of the theme settings: the **booking activity of
+the laboratory**, as the `id` in the address of that activity. The dashboard reads
+its bookings from there, and while it is zero the sections and the drawer piece
+that show bookings are simply not there.
+
+**What the site has to set once.** The dashboard of Moodle comes with four blocks
+of its own (*Course overview*, *Timeline*, *Calendar* and *Recently accessed
+items*), and two of them land in the middle of the screen, on top of the sections
+of the theme. In *Site administration › Appearance › Default Dashboard page*:
+
+1. Delete those four blocks.
+2. Add **Upcoming events** to the right drawer: it is the calendar block of the
+   core, and the theme restyles it into the date list of the design.
+3. Add a **Text** block to the right drawer with the help and contact text, and
+   give it a title. Both are below, ready to paste in the source code view of the
+   editor, with their language tags.
+4. Save. Whoever had already opened their dashboard keeps their own copy of the
+   page: they get the new blocks after *Reset page to default*.
+
+*My mentors*, *My bookings* and *Open calls* are **not** blocks to add: the theme
+paints them in the drawer with the same frame as a real block. Nobody has to place
+them, and in exchange the reader cannot move, hide or remove them.
+
+Title of that block:
+
+```html
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+```
+
+Content of that block:
+
+```html
+<p>
+  <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
+  <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
+  <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
+  <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+</p>
+<p>
+  <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
+    <span lang="en" class="multilang">Write to elab@manas.edu.kg</span>
+    <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
+    <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
+    <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+  </a>
+</p>
+```
+
+**What is not there yet.** The milestones of the current stage (the vocabulary is
+not closed), the messages of the dashboard, and the queue of bookings waiting for
+approval.
+
 ## 🧰 Equipment booking
 
 The catalogue of the Manas Makers Lab is the *Booking* activity of `mod_booking`
@@ -398,17 +478,25 @@ on colour alone — which is why step 2 is not optional.
    Booking › Custom fields**: one category, one field of type *Select* with short
    name `equiptype`, and one option per machine type.
 2. In the booking activity, add it to **both** custom-field settings of the form:
-   *displayed as filter options* — that is what writes `data-equiptype` on every
-   card, which is what the theme colours, and it also builds the filter by type —
-   **and** the *displayed* one next to it, which is what prints the name inside the
-   pill. Both live in the activity form, not in the site settings.
+   *displayed as filter options*, which registers the field as a data attribute of
+   the card and builds the filter by type, **and** the *displayed* one next to it,
+   which is what puts the value in the row. Neither is optional, and they fail
+   differently: with only the first, `data-equiptype` is never written and the
+   colour band never appears; with only the second, the name is printed but nothing
+   colours it. Both live in the activity form, not in the site settings.
 3. **Purge caches.** The plugin caches the list of custom fields and does not
    invalidate it when a field is created or renamed, so the activity form will not
    offer a brand-new field until the cache is purged.
 
-While you are in that form: the **Book** button of the card only exists if
-`booknow` is among the fields the list shows. It is not there by default, and
-without it a visitor has to open the equipment page to book.
+A field of type *Select* stores the **position** of the chosen option, not its
+text. A machine imported from a spreadsheet keeps the text instead, and then it
+has no type at all as far as the platform is concerned: no band, no name, and it
+is missing from the filter. Open each imported machine once and pick its type in
+the form.
+
+The **Book** button of the card needs no setting: the plugin adds `booknow` to the
+fields of the list on its own, and that is why it is not among the choices of that
+form.
 
 The short name is the only parameter: it is the first line of
 `scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), and the seven types
@@ -416,13 +504,29 @@ are the map right below it. Renaming the field, adding a machine type or changin
 a tint is a one-line edit there. The **option labels of the field are the keys of
 that map**, so if a label is renamed the map has to follow.
 
+### Two site settings and one string
+
+- **The title of a machine must open in the same tab.** *Site administration ›
+  Plugins › Activity modules › Booking › Behaviour when clicking on the title of a
+  booking option* → *Open in the same window*. The default opens a new tab with no
+  warning, which on a phone looks like the catalogue has been lost.
+- **The notice for an account that may not book.** Take *Book booking options*
+  (`mod/booking:choose`) away from the student role in the activity and the plugin
+  replaces the button with its own message, *No right to book*, in the same green
+  alert it uses for *Booked*: the theme cannot tell the two apart in CSS, so the
+  wording is what has to do the work. Write who may book and where to ask for
+  access in **Site administration › Language › Language customisation**, component
+  `mod_booking`, strings `bocondcapbookingchoosenotavailable` (in the catalogue)
+  and `bocondcapbookingchoosefullnotavailable` (on the equipment page). Both are
+  printed as HTML, so a `mailto:` link to the institutional address works.
+
 ### What the free version cannot do, and what to configure instead
 
 | Wanted | How it is solved here |
 |---|---|
 | A photograph of the machine in the catalogue | Not possible in the list view of the free version. The image of the option **is** shown on the option page, inside the description. The card opens with a colour band instead. |
 | The words *Fully booked* / *Only a few places left*, or *1 unit available* | Paid setting. The free version prints the fraction `booked/total`, which says the same thing in words; the theme adds the state icon by class. The theme never writes that text in CSS: a string in a stylesheet is not translated. |
-| *Maximum booking: 2 h* and *Training required* on the card | Not native fields. Two more custom fields of the booking option, created and displayed like `equiptype`, become two more pills with no change to the theme. |
+| *Maximum booking: 2 h* and *Training required* on the card | Not native fields. Two more custom fields of the booking option, created and displayed like `equiptype`, print on the card on their own, with their icon. They print as text, not as pills: the theme lists the columns it turns into pills, so a new field is one more class in that list in `scss/manaselab/_booking.scss`. |
 | An icon per equipment type on the **option page** | The theme paints icon and tint in the catalogue, where the type is written on the row. On the option page the type is plain text with no marker of its own, so all types share one neutral icon there. |
 | *My bookings* elsewhere on the site | The tab of the activity, linked directly: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. The short codes of the plugin need the paid version. |
 | Hide the manufacturer's logo | Paid setting, and it stays visible on purpose: it is the attribution of the free software the platform runs on. The theme only gives it room and a quiet tone. |

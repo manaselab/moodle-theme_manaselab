@@ -1,4 +1,76 @@
-// Native blocks of the front page: Upcoming events and Latest announcements.
+// Native blocks: the right hand drawer of the platform, and the front page bands.
+
+.drawer.drawer-right {
+    background-color: var(--manaselab-neutral-50);
+    border-inline-start: 1px solid var(--manaselab-neutral-200);
+}
+
+.drawer.drawer-right .drawerheader {
+    padding-inline: var(--manaselab-space-5);
+    border-block-end: 1px solid var(--manaselab-neutral-200);
+}
+
+.drawer.drawer-right .draweractions .btn {
+    --bs-btn-color: var(--manaselab-neutral-700);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: transparent;
+
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.drawer.drawer-right .draweractions .drawertoggle .icon {
+    display: none;
+}
+
+.drawer.drawer-right .draweractions .drawertoggle::after {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-size: var(--manaselab-fs-500);
+    line-height: 1;
+    content: fa-content($fa-var-xmark);
+}
+
+.drawer-toggles .drawer-right-toggle .btn {
+    color: var(--manaselab-neutral-700);
+    background-color: var(--manaselab-neutral-0);
+    border: 1px solid var(--manaselab-neutral-200);
+    border-radius: var(--manaselab-radius-sm);
+    box-shadow: var(--manaselab-shadow-1);
+}
+
+.drawer-toggles .drawer-right-toggle .btn:hover {
+    color: var(--manaselab-blue-700);
+    background-color: var(--manaselab-blue-50);
+    border-color: var(--manaselab-blue-200);
+}
+
+.drawer.drawer-right .draweractions .btn:hover {
+    --bs-btn-color: var(--manaselab-blue-700);
+
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.drawer.drawer-right .drawercontent {
+    padding: var(--manaselab-space-5);
+}
+
+.drawer.drawer-right .block.card {
+    border: 1px solid var(--manaselab-neutral-100);
+    border-radius: var(--manaselab-radius-lg);
+    box-shadow: var(--manaselab-shadow-1);
+}
+
+.drawer.drawer-right .block .card-title {
+    font-size: var(--manaselab-fs-500);
+}
 
 .manaselab-frontpage__region--news .block .card-title {
     font-family: var(--manaselab-font-display);
@@ -8,16 +80,19 @@
     color: var(--manaselab-neutral-900);
 }
 
-.manaselab-frontpage__region--news .block .footer {
+.manaselab-frontpage__region--news .block .footer,
+.drawer.drawer-right .block .footer {
     margin-top: var(--manaselab-space-4);
     font-size: var(--manaselab-fs-200);
 }
 
-.manaselab-frontpage__region--news .block .footer a {
+.manaselab-frontpage__region--news .block .footer a,
+.drawer.drawer-right .block .footer a {
     color: var(--manaselab-blue-600);
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .activityiconcontainer {
+.manaselab-frontpage__region--news .block_calendar_upcoming .activityiconcontainer,
+.drawer.drawer-right .block_calendar_upcoming .activityiconcontainer {
     display: none;
 }
 
@@ -52,22 +127,26 @@
     background-color: var(--manaselab-neutral-0);
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event,
+.drawer.drawer-right .block_calendar_upcoming .event {
     --bs-border-color: var(--manaselab-neutral-100);
 
     align-items: flex-start;
     gap: var(--manaselab-space-5);
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event:last-child {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event:last-child,
+.drawer.drawer-right .block_calendar_upcoming .event:last-child {
     --bs-border-color: transparent;
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4,
+.drawer.drawer-right .block_calendar_upcoming .event h4 {
     margin-bottom: var(--manaselab-space-2);
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a,
+.drawer.drawer-right .block_calendar_upcoming .event h4 a {
     font-family: var(--manaselab-font-display);
     font-size: var(--manaselab-fs-400);
     font-weight: var(--manaselab-fw-bold);
@@ -76,61 +155,73 @@
     text-decoration: none;
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a:hover {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event h4 a:hover,
+.drawer.drawer-right .block_calendar_upcoming .event h4 a:hover {
     color: var(--manaselab-blue-700);
     text-decoration: underline;
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event .date {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date,
+.drawer.drawer-right .block_calendar_upcoming .event .date {
     font-size: var(--manaselab-fs-200);
     line-height: var(--manaselab-lh-normal);
     color: var(--manaselab-neutral-600);
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a,
+.drawer.drawer-right .block_calendar_upcoming .event .date a {
     color: inherit;
     text-decoration: none;
 }
 
-.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a:hover {
+.manaselab-frontpage__region--news .block_calendar_upcoming .event .date a:hover,
+.drawer.drawer-right .block_calendar_upcoming .event .date a:hover {
     color: var(--manaselab-blue-700);
     text-decoration: underline;
 }
 
-.manaselab-frontpage__region--news .block_news_items ul.unlist {
+.manaselab-frontpage__region--news .block_news_items ul.unlist,
+.drawer.drawer-right .block_news_items ul.unlist {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post {
+.manaselab-frontpage__region--news .block_news_items li.post,
+.drawer.drawer-right .block_news_items li.post {
     padding-block: var(--manaselab-space-4);
     border-bottom: 1px solid var(--manaselab-neutral-100);
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post:last-child {
+.manaselab-frontpage__region--news .block_news_items li.post:last-child,
+.drawer.drawer-right .block_news_items li.post:last-child {
     border-bottom: 0;
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .head {
+.manaselab-frontpage__region--news .block_news_items li.post .head,
+.drawer.drawer-right .block_news_items li.post .head {
     display: block;
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .head .name {
+.manaselab-frontpage__region--news .block_news_items li.post .head .name,
+.drawer.drawer-right .block_news_items li.post .head .name {
     display: none;
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .head .date {
+.manaselab-frontpage__region--news .block_news_items li.post .head .date,
+.drawer.drawer-right .block_news_items li.post .head .date {
     font-size: var(--manaselab-fs-200);
     line-height: var(--manaselab-lh-normal);
     color: var(--manaselab-neutral-600);
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .info {
+.manaselab-frontpage__region--news .block_news_items li.post .info,
+.drawer.drawer-right .block_news_items li.post .info {
     margin-top: var(--manaselab-space-2);
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .info a {
+.manaselab-frontpage__region--news .block_news_items li.post .info a,
+.drawer.drawer-right .block_news_items li.post .info a {
     font-family: var(--manaselab-font-display);
     font-size: var(--manaselab-fs-400);
     font-weight: var(--manaselab-fw-bold);
@@ -139,12 +230,14 @@
     text-decoration: none;
 }
 
-.manaselab-frontpage__region--news .block_news_items li.post .info a:hover {
+.manaselab-frontpage__region--news .block_news_items li.post .info a:hover,
+.drawer.drawer-right .block_news_items li.post .info a:hover {
     color: var(--manaselab-blue-700);
     text-decoration: underline;
 }
 
-.manaselab-frontpage__region--news .block_news_items .newlink {
+.manaselab-frontpage__region--news .block_news_items .newlink,
+.drawer.drawer-right .block_news_items .newlink {
     margin-bottom: var(--manaselab-space-2);
     font-size: var(--manaselab-fs-200);
 }
