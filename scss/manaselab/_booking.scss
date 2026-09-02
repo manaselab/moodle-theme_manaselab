@@ -1,0 +1,743 @@
+// Catalogue, option page and tables of mod_booking and local_wunderbyte_table.
+
+$manaselab-equipment-field: "equiptype";
+
+$manaselab-equipment-types: (
+    "3D printer": ($fa-var-cube, var(--manaselab-blue-600)),
+    "UV printer": ($fa-var-print, var(--manaselab-blue-700)),
+    "Marking machine": ($fa-var-stamp, var(--manaselab-blue-800)),
+    "Laser marking": ($fa-var-bolt, var(--manaselab-blue-900)),
+    "CNC laser cutter": ($fa-var-scissors, var(--manaselab-blue-800)),
+    "Computer": ($fa-var-desktop, var(--manaselab-blue-700)),
+    "Workstation": ($fa-var-chair, var(--manaselab-blue-900))
+);
+
+@mixin manaselab-booking-glyph($glyph) {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1;
+    content: fa-content($glyph);
+}
+
+.path-mod-booking .booking-earmark-tabs {
+    margin-bottom: var(--manaselab-space-7);
+}
+
+.path-mod-booking .booking-earmark-nav .nav-link {
+    width: var(--manaselab-target-min);
+    height: var(--manaselab-target-min);
+    color: var(--manaselab-blue-700);
+    border-radius: var(--manaselab-radius-sm);
+}
+
+.path-mod-booking .booking-earmark-nav .nav-link.active {
+    color: var(--manaselab-neutral-0);
+    background-color: var(--manaselab-blue-600);
+    box-shadow: none;
+}
+
+.path-mod-booking #nav-tabs-booking-options-view {
+    gap: var(--manaselab-space-2);
+    margin-bottom: var(--manaselab-space-7);
+    border-bottom: 1px solid var(--manaselab-neutral-200);
+}
+
+.path-mod-booking #nav-tabs-booking-options-view .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-3);
+    min-height: var(--manaselab-target-min);
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-700);
+    background-color: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+}
+
+.path-mod-booking #nav-tabs-booking-options-view .nav-link:hover {
+    color: var(--manaselab-blue-700);
+    background-color: var(--manaselab-blue-50);
+}
+
+.path-mod-booking #nav-tabs-booking-options-view .nav-link.active {
+    color: var(--manaselab-blue-700);
+    border-bottom-color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wb-records-count-label {
+    margin-bottom: var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-600);
+}
+
+.path-mod-booking .wunderbyte_table_filter_on .wunderbyte_table_container {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: var(--manaselab-space-7);
+}
+
+.path-mod-booking .wunderbyte_table_container aside {
+    max-width: none;
+    padding: var(--manaselab-space-5);
+    background-color: var(--manaselab-neutral-0);
+    border: 1px solid var(--manaselab-neutral-100);
+    border-radius: var(--manaselab-radius-md);
+}
+
+.path-mod-booking .wunderbyteTableFilter .dd {
+    max-width: none;
+    padding: 0 0 var(--manaselab-space-4);
+}
+
+.path-mod-booking .wunderbyte_table_container .wunderbyteTableFilter .dropdownMenuButton {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--manaselab-target-min);
+    padding-inline: var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-800);
+    background-color: var(--manaselab-neutral-0);
+    border: 1px solid var(--manaselab-neutral-300);
+    border-radius: var(--manaselab-radius-sm);
+}
+
+.path-mod-booking .wunderbyte_table_container .wunderbyteTableFilter .dropdownMenuButton:hover {
+    border-color: var(--manaselab-neutral-400);
+}
+
+.path-mod-booking .wunderbyte_table_container .wunderbyteTableFilter button:focus-visible,
+.path-mod-booking .wunderbyte_table_container .wunderbyteTableFilter .dropdownMenuButton:focus-visible {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
+.path-mod-booking .wunderbyteTableFilter .form-check-input:focus-visible ~ .form-check-label::before {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
+.path-mod-booking .wunderbyteTableFilter .form-check-label::before {
+    border-color: var(--manaselab-neutral-400);
+}
+
+.path-mod-booking .wunderbyteTableFilter :checked ~ .form-check-label::before {
+    border-color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wunderbyteTableFilter :checked ~ .form-check-label::after {
+    background-color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wunderbyteTableFilter .filterkeylabel {
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-800);
+}
+
+.path-mod-booking .wunderbyteTableFilter .filtercountlabel {
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-500);
+}
+
+.path-mod-booking .filtercounter {
+    color: var(--manaselab-blue-800);
+    background-color: var(--manaselab-blue-100);
+}
+
+.path-mod-booking .wunderbyteTableSearch .search {
+    font-size: var(--manaselab-fs-300);
+}
+
+.path-mod-booking .wunderbyteTableSearch > .fa,
+.path-mod-booking .wunderbyteTableSearchInfo .fa {
+    color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wunderbyteTableSearchInfo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+}
+
+.path-mod-booking .wunderbyteTableSelect .sortcolumn {
+    height: var(--manaselab-target-min);
+    padding-inline: var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-800);
+    background-color: var(--manaselab-neutral-0);
+    border: 1px solid var(--manaselab-neutral-300);
+    border-radius: var(--manaselab-radius-sm);
+}
+
+.path-mod-booking .wunderbyteTableSelect a.changesortorder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+}
+
+.path-mod-booking .wunderbyteTableSortIcon {
+    color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wb_reload_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+    color: var(--manaselab-blue-700);
+}
+
+.path-mod-booking .dataformatselector .form-select {
+    max-width: 240px;
+    height: var(--manaselab-target-min);
+    font-size: var(--manaselab-fs-300);
+}
+
+.path-mod-booking .wbt-pagination-navs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-4);
+    align-items: center;
+}
+
+.path-mod-booking .wbt-pagination-navs .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+}
+
+.path-mod-booking .rows-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    column-gap: var(--manaselab-space-7);
+    row-gap: var(--manaselab-space-3);
+}
+
+.path-mod-booking .wunderbyte-table-list .card {
+    border-color: var(--manaselab-neutral-200);
+}
+
+.path-mod-booking .wunderbyte-table-list .card:hover {
+    border-color: var(--manaselab-blue-200);
+    box-shadow: var(--manaselab-shadow-3);
+}
+
+.path-mod-booking .wunderbyte-table-list .card:focus-within {
+    box-shadow: var(--manaselab-shadow-3);
+}
+
+.path-mod-booking .wunderbyte-table-list .card > .content {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding-top: 110px;
+}
+
+.path-mod-booking .wunderbyte-table-list .card > .content::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    height: 110px;
+    content: "";
+    background-color: var(--manaselab-blue-700);
+    border-radius: var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) 0 0;
+}
+
+.path-mod-booking .wunderbyte-table-list .card > .content::after {
+    @include manaselab-booking-glyph($fa-var-toolbox);
+
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-end: 16px;
+    font-size: 52px;
+    color: rgba(255, 255, 255, .28);
+}
+
+.path-mod-booking .wunderbyte-table-list .card .#{$manaselab-equipment-field} {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 60px;
+    inset-inline-start: var(--manaselab-space-6);
+    width: fit-content;
+    max-width: calc(100% - var(--manaselab-space-11));
+    padding: 5px var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-neutral-900);
+    background-color: var(--manaselab-neutral-0);
+    border-radius: var(--manaselab-radius-pill);
+}
+
+.path-mod-booking .wunderbyte-table-list .card .#{$manaselab-equipment-field} .fa {
+    color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row {
+    flex: 1 1 auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-md-9,
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-12 {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: calc(100% + var(--manaselab-space-5));
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-md-9 > *,
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-12 > * {
+    order: 3;
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > div > .text {
+    order: 1;
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > div > .d-block {
+    order: 2;
+    margin-top: var(--manaselab-space-4);
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > div > span[class] {
+    margin-top: var(--manaselab-space-4);
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-md-3 {
+    width: calc(100% + var(--manaselab-space-5));
+    margin-top: auto;
+    padding-top: var(--manaselab-space-4);
+}
+
+.path-mod-booking .wunderbyte-table-list .mod-booking-row > .col-md-3:has(.booknow) {
+    margin-top: var(--manaselab-space-5);
+    border-top: 1px solid var(--manaselab-neutral-100);
+}
+
+#page-mod-booking-view .wunderbyte-table-list .action {
+    z-index: 2;
+    color: var(--manaselab-neutral-0);
+}
+
+.path-mod-booking .mod-booking-row .text {
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-500);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-neutral-900);
+    overflow-wrap: break-word;
+}
+
+.path-mod-booking .bookingoptions-wbtable-option-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.path-mod-booking .bookingoptions-wbtable-option-title a:hover {
+    color: var(--manaselab-blue-700);
+    text-decoration: underline;
+}
+
+.path-mod-booking .wunderbyte-table-list .bookings,
+.path-mod-booking .wunderbyte-table-list .minanswers,
+.path-mod-booking .wunderbyte-table-list .dayofweektime,
+.path-mod-booking .wunderbyte-table-list .location,
+.path-mod-booking .wunderbyte-table-list .institution,
+.path-mod-booking .wunderbyte-table-list .responsiblecontact,
+.path-mod-booking .wunderbyte-table-list .bookingopeningtime,
+.path-mod-booking .wunderbyte-table-list .bookingclosingtime,
+.path-mod-booking .wunderbyte-table-list .showdates {
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px var(--manaselab-space-4);
+    margin-block-end: var(--manaselab-space-3);
+    margin-inline-end: var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-200);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-neutral-700);
+    background-color: var(--manaselab-neutral-100);
+    border-radius: var(--manaselab-radius-pill);
+}
+
+.path-mod-booking .mod-booking-row .teacher,
+.path-mod-booking .mod-booking-row > div > span[class] {
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-700);
+}
+
+.path-mod-booking .mod-booking-row .fa {
+    color: var(--manaselab-neutral-500);
+}
+
+.path-mod-booking .booking-option-info-invisible {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-2);
+    padding: 2px var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-700);
+    background-color: var(--manaselab-neutral-100);
+    border: 1px solid var(--manaselab-neutral-300);
+    border-radius: var(--manaselab-radius-pill);
+}
+
+.path-mod-booking .booking-option-info-invisible::before {
+    @include manaselab-booking-glyph($fa-var-eye-slash);
+}
+
+.path-mod-booking .col-ap-availableplaces,
+.path-mod-booking .col-ap-waitingplacesavailable {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-2);
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+}
+
+.path-mod-booking .col-ap-availableplaces.avail::before,
+.path-mod-booking .col-ap-waitingplacesavailable.avail::before {
+    @include manaselab-booking-glyph($fa-var-circle-check);
+
+    color: var(--manaselab-green-600);
+}
+
+.path-mod-booking .col-ap-availableplaces.lowavail::before,
+.path-mod-booking .col-ap-waitingplacesavailable.lowavail::before {
+    @include manaselab-booking-glyph($fa-var-triangle-exclamation);
+
+    color: var(--manaselab-amber-600);
+}
+
+.path-mod-booking .col-ap-availableplaces.fullavail::before,
+.path-mod-booking .col-ap-waitingplacesavailable.fullavail::before {
+    @include manaselab-booking-glyph($fa-var-circle-xmark);
+
+    color: var(--manaselab-red-600);
+}
+
+.path-mod-booking .col-ap-availableplaces.lowavail,
+.path-mod-booking .col-ap-waitingplacesavailable.lowavail {
+    --#{$prefix}danger-rgb: 138, 82, 0;
+}
+
+.path-mod-booking .col-ap-availableplaces.fullavail,
+.path-mod-booking .col-ap-waitingplacesavailable.fullavail {
+    --#{$prefix}danger-rgb: 192, 39, 31;
+}
+
+.path-mod-booking .col-ap-availableplaces .text-darkgreen,
+.path-mod-booking .col-ap-waitingplacesavailable .text-darkgreen {
+    color: var(--manaselab-green-600);
+}
+
+@each $value, $type in $manaselab-equipment-types {
+    .path-mod-booking .card[data-#{$manaselab-equipment-field}="#{$value}"] > .content::before {
+        background-color: #{nth($type, 2)};
+    }
+
+    .path-mod-booking .card[data-#{$manaselab-equipment-field}="#{$value}"] > .content::after {
+        content: fa-content(nth($type, 1));
+    }
+
+    .path-mod-booking .card[data-#{$manaselab-equipment-field}="#{$value}"] .#{$manaselab-equipment-field} .fa::before {
+        content: fa-content(nth($type, 1));
+    }
+}
+
+.path-mod-booking .booking-button-area {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.path-mod-booking .booking-button-mainarea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--manaselab-space-3);
+    min-height: var(--manaselab-target-min);
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-medium);
+    text-align: center;
+}
+
+.path-mod-booking .booking-button-mainarea.btn-secondary {
+    --#{$prefix}btn-color: var(--manaselab-neutral-0);
+    --#{$prefix}btn-bg: var(--manaselab-blue-600);
+    --#{$prefix}btn-border-color: var(--manaselab-blue-600);
+    --#{$prefix}btn-hover-color: var(--manaselab-neutral-0);
+    --#{$prefix}btn-hover-bg: var(--manaselab-blue-700);
+    --#{$prefix}btn-hover-border-color: var(--manaselab-blue-700);
+    --#{$prefix}btn-active-color: var(--manaselab-neutral-0);
+    --#{$prefix}btn-active-bg: var(--manaselab-blue-800);
+    --#{$prefix}btn-active-border-color: var(--manaselab-blue-800);
+}
+
+#page-mod-booking-view .booking-button-mainarea.bookinglinkbutton,
+#page-mod-booking-optionview .booking-button-mainarea.bookinglinkbutton {
+    color: var(--manaselab-neutral-0);
+    text-decoration: none;
+    background: var(--manaselab-blue-600);
+    border: 1px solid var(--manaselab-blue-600);
+    border-radius: var(--manaselab-radius-sm);
+}
+
+#page-mod-booking-view .booking-button-mainarea.bookinglinkbutton:hover,
+#page-mod-booking-optionview .booking-button-mainarea.bookinglinkbutton:hover {
+    color: var(--manaselab-neutral-0);
+    background: var(--manaselab-blue-700);
+    border-color: var(--manaselab-blue-700);
+}
+
+.path-mod-booking .booking-button-mainarea.btn-warning {
+    --#{$prefix}btn-color: var(--manaselab-amber-600);
+    --#{$prefix}btn-bg: var(--manaselab-amber-surface);
+    --#{$prefix}btn-border-color: var(--manaselab-amber-500);
+    --#{$prefix}btn-hover-color: var(--manaselab-amber-600);
+    --#{$prefix}btn-hover-bg: var(--manaselab-amber-surface);
+    --#{$prefix}btn-hover-border-color: var(--manaselab-amber-600);
+    --#{$prefix}btn-active-color: var(--manaselab-amber-600);
+    --#{$prefix}btn-active-bg: var(--manaselab-amber-surface);
+    --#{$prefix}btn-active-border-color: var(--manaselab-amber-600);
+}
+
+.path-mod-booking .booking-button-mainarea.btn-warning::before {
+    @include manaselab-booking-glyph($fa-var-check);
+}
+
+.path-mod-booking .booking-button-mainarea.alert-success::before {
+    @include manaselab-booking-glyph($fa-var-circle-check);
+}
+
+.path-mod-booking .booking-button-mainarea.alert-warning::before {
+    @include manaselab-booking-glyph($fa-var-triangle-exclamation);
+}
+
+.path-mod-booking .booking-button-mainarea.alert-danger::before {
+    @include manaselab-booking-glyph($fa-var-circle-exclamation);
+}
+
+.path-mod-booking .booking-button-toparea,
+.path-mod-booking .booking-button-subarea {
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-600);
+    text-align: center;
+}
+
+.path-mod-booking .bo-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--manaselab-space-2);
+    min-height: var(--manaselab-target-min);
+    font-weight: var(--manaselab-fw-medium);
+}
+
+.path-mod-booking .bo-cancel-button.btn-light {
+    --#{$prefix}btn-color: var(--manaselab-neutral-700);
+    --#{$prefix}btn-bg: var(--manaselab-neutral-0);
+    --#{$prefix}btn-border-color: var(--manaselab-neutral-300);
+    --#{$prefix}btn-hover-color: var(--manaselab-neutral-800);
+    --#{$prefix}btn-hover-bg: var(--manaselab-neutral-50);
+    --#{$prefix}btn-hover-border-color: var(--manaselab-neutral-400);
+}
+
+.path-mod-booking .bo-cancel-button.btn-danger {
+    --#{$prefix}btn-color: var(--manaselab-neutral-0);
+    --#{$prefix}btn-bg: var(--manaselab-red-600);
+    --#{$prefix}btn-border-color: var(--manaselab-red-600);
+    --#{$prefix}btn-hover-color: var(--manaselab-neutral-0);
+    --#{$prefix}btn-hover-bg: var(--manaselab-red-700);
+    --#{$prefix}btn-hover-border-color: var(--manaselab-red-700);
+    --#{$prefix}btn-active-bg: var(--manaselab-red-800);
+    --#{$prefix}btn-active-border-color: var(--manaselab-red-800);
+}
+
+.path-mod-booking .bo-cancel-button.btn-danger::before {
+    @include manaselab-booking-glyph($fa-var-xmark);
+}
+
+.path-mod-booking .booking-booked-dots-button .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+}
+
+.path-mod-booking .norecordsfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--manaselab-space-4);
+    padding: var(--manaselab-space-9) var(--manaselab-space-5);
+    font-size: var(--manaselab-fs-400);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-600);
+    text-align: center;
+    background-color: var(--manaselab-neutral-0);
+    border: 1px dashed var(--manaselab-neutral-300);
+    border-radius: var(--manaselab-radius-md);
+}
+
+.path-mod-booking .norecordsfound::before {
+    @include manaselab-booking-glyph($fa-var-magnifying-glass-minus);
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    font-size: var(--manaselab-fs-700);
+    color: var(--manaselab-blue-600);
+    background-color: var(--manaselab-blue-50);
+    border-radius: var(--manaselab-radius-circle);
+}
+
+#page-mod-booking-optionview .mod-booking-row h2.title {
+    margin-bottom: var(--manaselab-space-5);
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-800);
+    font-weight: var(--manaselab-fw-display);
+    line-height: var(--manaselab-lh-tight);
+    letter-spacing: var(--manaselab-ls-heading);
+    color: var(--manaselab-neutral-900);
+}
+
+#page-mod-booking-optionview .content {
+    max-width: var(--manaselab-measure-prose);
+    font-size: var(--manaselab-fs-400);
+    line-height: var(--manaselab-lh-body);
+    color: var(--manaselab-neutral-700);
+}
+
+#page-mod-booking-optionview .content img {
+    height: auto;
+    max-width: 100%;
+    margin-bottom: var(--manaselab-space-5);
+    border-radius: var(--manaselab-radius-md);
+}
+
+#page-mod-booking-optionview .card.price-card {
+    border-color: var(--manaselab-neutral-200);
+    box-shadow: var(--manaselab-shadow-2);
+}
+
+#page-mod-booking-optionview .card.price-card > img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--manaselab-radius-md) var(--manaselab-radius-md) 0 0;
+}
+
+#page-mod-booking-optionview ul.infolist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-4);
+    padding: 0;
+    margin: 0;
+}
+
+#page-mod-booking-optionview ul.infolist > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    align-items: baseline;
+    padding-bottom: var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-normal);
+    color: var(--manaselab-neutral-700);
+    border-bottom: 1px solid var(--manaselab-neutral-100);
+}
+
+#page-mod-booking-optionview ul.infolist > li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+#page-mod-booking-optionview ul.infolist .fa {
+    color: var(--manaselab-blue-600);
+}
+
+.path-mod-booking [class*="optionview-customfield-"],
+.path-mod-booking [class*="cardview-customfield-"] {
+    display: flex;
+    gap: var(--manaselab-space-3);
+    align-items: baseline;
+    margin-bottom: var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-300);
+    color: var(--manaselab-neutral-700);
+}
+
+.path-mod-booking [class*="optionview-customfield-"] .fa,
+.path-mod-booking [class*="cardview-customfield-"] .fa {
+    color: var(--manaselab-blue-600);
+}
+
+#page-mod-booking-optionview .spanhidemobile .btn {
+    min-height: var(--manaselab-target-min);
+    color: var(--manaselab-blue-700);
+}
+
+#page-mod-booking-view .box.mdl-align {
+    padding-top: var(--manaselab-space-9);
+    margin-top: var(--manaselab-space-9);
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-500);
+    text-align: center;
+    border-top: 1px solid var(--manaselab-neutral-100);
+}
+
+#page-mod-booking-view .box.mdl-align img {
+    width: 140px;
+    height: auto;
+    margin-bottom: var(--manaselab-space-3);
+}
+
+#page-mod-booking-view .box.mdl-align a {
+    color: var(--manaselab-neutral-600);
+}
+
+@include media-breakpoint-down(md) {
+    .path-mod-booking .wunderbyte_table_filter_on .wunderbyte_table_container {
+        display: block;
+    }
+
+    .path-mod-booking .wunderbyte_table_container aside {
+        margin-bottom: var(--manaselab-space-5);
+    }
+
+    .path-mod-booking .wunderbyteTableSearch {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .path-mod-booking .wunderbyteTableSelect {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--manaselab-space-2);
+        margin-bottom: var(--manaselab-space-3);
+    }
+
+    #page-mod-booking-optionview .card.price-card {
+        margin-top: var(--manaselab-space-7);
+    }
+}

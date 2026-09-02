@@ -23,9 +23,9 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 
 > **La versión 0.1.0 está a medio construir.** El sistema visual, las
 > tipografías, los componentes base, la cabecera, el pie institucional y las
-> disposiciones de acceso y portada ya están; la disposición de escritorio y el
-> reestilado de reservas, todavía no. Todo lo que aparece abajo es el objetivo;
-> este aviso desaparece cuando la lista sea cierta.
+> disposiciones de acceso y portada y el reestilado de reservas ya están; la
+> disposición de escritorio, todavía no. Todo lo que aparece abajo es el
+> objetivo; este aviso desaparece cuando la lista sea cierta.
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -368,6 +368,78 @@ línea no sobrevive al editor.
 </div>
 ```
 
+## 🧰 Reserva de equipos
+
+El catálogo del Manas Makers Lab es la actividad *Reserva* de `mod_booking` con
+`local_wunderbyte_table`. **El tema solo lo reestila con CSS**: no sobrescribe ni
+una plantilla de esos plugins y no cambia ningún comportamiento. Los dos pueden
+no estar instalados y el tema sigue funcionando.
+
+Lo que pinta el tema: las pestañas exteriores e interiores del catálogo, el panel
+de filtros, la búsqueda, el orden, el formulario de descarga y la paginación de la
+tabla, las filas de opción, el estado de disponibilidad, el botón de reserva en
+cada uno de sus estados, el estado vacío de la tabla, la ficha del equipo
+(título, descripción, tarjeta de información) y la atribución del fabricante al
+pie del catálogo.
+
+**El catálogo es un mosaico de tarjetas, y eso también es CSS.** La vista de
+tarjetas del plugin necesita la versión de pago, así que lo que el sitio pinta es
+la lista: una fila ancha por máquina. El tema convierte esa lista en el diseño
+validado: tres columnas a 1200 px y una a 390 px, cada fila plegada en una tarjeta
+vertical con una banda de color que lleva el tipo de máquina, los metadatos como
+píldoras, la descripción debajo y el botón de reserva en un pie alineado abajo en
+todas las tarjetas. Se hace con `grid`, `order` y pseudo-elementos: no se
+sobrescribe ninguna plantilla del plugin. El precio es que esas reglas siguen el
+**orden y los nombres de columna** que emite el plugin, así que una actualización
+suya puede descolocar la tarjeta (sigue siendo una lista legible; deja de
+parecerse al diseño).
+
+### Tipo de equipo: un campo personalizado y tres pasos
+
+Cada máquina es una opción de reserva, y su tipo (impresora 3D, impresora UV,
+máquina de marcado, marcado láser, cortadora láser CNC, ordenador, puesto) es un
+**campo personalizado de la opción de reserva**, no del curso. El tipo es la banda
+de color de la parte superior de la tarjeta: su tono, su icono de marca de agua y
+la píldora blanca con el nombre del tipo. Ese nombre se imprime siempre como texto
+en la píldora, así que el tipo nunca depende solo del color — y por eso el paso 2
+no es opcional.
+
+1. Crear el campo en **Administración del sitio › Plugins › Módulos de actividad ›
+   Reservas › Campos personalizados**: una categoría, un campo de tipo *Lista* con
+   nombre corto `equiptype` y una opción por tipo de máquina.
+2. En la actividad de reservas, añadirlo a **los dos** ajustes de campos
+   personalizados del formulario: el de *opciones de filtro* —es lo que escribe
+   `data-equiptype` en cada tarjeta, que es lo que colorea el tema, y además
+   construye el filtro por tipo— **y** el de *campos que se muestran*, que es lo que
+   imprime el nombre dentro de la píldora. Los dos están en el formulario de la
+   actividad, no en los ajustes del sitio.
+3. **Purgar cachés.** El plugin cachea la lista de campos personalizados y no la
+   invalida al crear o renombrar uno, así que el formulario de la actividad no
+   ofrecerá un campo recién creado hasta la purga.
+
+Ya en ese formulario: el botón **Reservar** de la tarjeta solo existe si `booknow`
+está entre los campos que muestra la lista. No está por defecto, y sin él hay que
+entrar en la ficha del equipo para reservar.
+
+El nombre corto es el único parámetro: está en la primera línea de
+`scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), y los siete tipos
+son el mapa que va justo debajo. Renombrar el campo, añadir un tipo de máquina o
+cambiar un tono es editar una línea ahí. Las **etiquetas de las opciones del campo
+son las claves de ese mapa**, así que si se renombra una etiqueta hay que
+actualizar el mapa.
+
+### Lo que la versión libre no puede hacer, y qué se configura en su lugar
+
+| Lo que se quería | Cómo se resuelve aquí |
+|---|---|
+| Una fotografía de la máquina en el catálogo | No es posible en la vista de lista de la versión libre. La imagen de la opción **sí** se ve en la ficha, dentro de la descripción. La tarjeta abre con una banda de color en su lugar. |
+| Las palabras *Completo* / *Quedan pocas plazas*, o *1 unidad disponible* | Ajuste de pago. La versión libre imprime la fracción `reservadas/total`, que dice lo mismo con palabras; el tema añade el icono de estado por clase. El tema nunca escribe ese texto en CSS: una cadena en una hoja de estilos no se traduce. |
+| *Tiempo máximo de reserva* y *Requiere formación* en la tarjeta | No son campos nativos. Dos campos personalizados más de la opción, creados y mostrados como `equiptype`, se convierten en dos píldoras más sin tocar el tema. |
+| Un icono por tipo de equipo en la **ficha** | El tema pinta icono y tono en el catálogo, donde el tipo va escrito en la fila. En la ficha el tipo es texto plano sin marca propia, así que ahí todos los tipos comparten un icono neutro. |
+| *Mis reservas* en otra página del sitio | La pestaña de la actividad, enlazada directamente: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Los códigos cortos del plugin necesitan la versión de pago. |
+| Ocultar el logotipo del fabricante | Ajuste de pago, y se queda visible a propósito: es la atribución del software libre sobre el que corre la plataforma. El tema solo le da aire y un tono discreto. |
+| Que solo reserve el personal | Retirar *Reservar opciones* (`mod/booking:choose`) al rol de estudiante **en la actividad**: por defecto cualquier matriculado puede reservar. |
+
 ## 🗑️ Desinstalación
 
 Seleccionar otro tema en el selector y desinstalar el plugin desde
@@ -501,6 +573,24 @@ ajustes se borran con el plugin.
   se sigue leyendo bajo el título. Una actualización de Moodle que toque esa
   plantilla hay que fusionarla en esta copia. Todo lo demás de los dos bloques
   nativos de la banda de portada es CSS, en `scss/manaselab/_blocks.scss`.
+- **`scss/manaselab/_booking.scss` estila las tripas de dos plugins de terceros, y
+  eso es la deuda del reestilado de reservas.** Todos sus selectores son de
+  `mod_booking` o de `local_wunderbyte_table` —nombres de clase, identificadores y
+  atributos `data-` de sus plantillas—, así que una actualización de cualquiera de
+  los dos puede dejar una regla apuntando a nada. Falla en silencio y solo
+  visualmente: la página sigue funcionando, simplemente deja de parecerse a la
+  plataforma. El mosaico del catálogo es la parte más profunda de esa deuda: no
+  decora el marcado, lo **recompone** (`grid` en el contenedor de filas, `order` en
+  las celdas, la banda de color como pseudo-elemento), así que depende del orden y
+  de los nombres de columna que emite el plugin, no solo de sus clases. El fichero está acotado a `.path-mod-booking`, así que no toca nada
+  fuera de esas páginas, no usa ningún `!important` y no cambia ningún
+  comportamiento: quien herede este tema puede borrarlo y no pierde más que el
+  aspecto. Tres reglas existen para deshacer una regla del plugin, no para añadir
+  nada: el panel de filtros de la tabla se quedaba como una columna estrecha de
+  rejilla por debajo de 768 px (la regla móvil del propio plugin pierde por
+  especificidad contra su regla de escritorio), su buscador pedía
+  `calc(100vw - 100px)` y sus botones de filtro dibujaban un foco de 2 px donde
+  esta plataforma exige 3 px.
 
 ```bash
 # Tests unitarios
