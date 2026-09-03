@@ -1,7 +1,7 @@
 <h1 align="center">Manas E-Lab theme</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-informational" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Version">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="License">
@@ -22,11 +22,11 @@ CSS only.
 
 ## ✨ What it does
 
-> **Release 0.1.0 is still being built.** The visual system, the typefaces, the
-> base components, the header, the institutional footer, the front page, sign-in
-> and dashboard layouts and the booking restyle are in place. What is left of the
-> target below is the project space of phase two; this note disappears when the
-> list is true.
+> **Release 1.0.0 is the preproduction milestone of 1 September 2026.** What is
+> not in it belongs to phases two and three: the project space with its stage
+> itinerary, the milestones of each stage, and anything that depends on the
+> booking approval decision (the request form, the pending state and the work
+> queue of the hub manager).
 
 - **Mobile-first visual system** — colour, typography, spacing, shape and focus
   tokens declared once as Bootstrap variables and CSS custom properties, so a
@@ -84,7 +84,7 @@ not depend on an external network.
 |---|---|
 | Moodle | 5.2 |
 | PHP | 8.3+ |
-| Other plugins | Boost (bundled with Moodle). The booking restyling only applies if `mod_booking` and `local_wunderbyte_table` are installed; the theme works without them. |
+| Other plugins | Boost (bundled with Moodle). The booking restyling only applies if `mod_booking` and `local_wunderbyte_table` are installed; the theme works without them. It is written against the markup of `mod_booking` 9.7.6 and `local_wunderbyte_table` 3.3.1: those two are restyled with CSS only, so an update of either can change their markup underneath it. Look at the catalogue and at the page of one piece of equipment after upgrading them. |
 
 ## 🚀 Installation
 
@@ -93,7 +93,24 @@ not depend on an external network.
    the command line: `php admin/cli/upgrade.php --non-interactive`).
 3. Purge the caches (**Site administration › Development › Purge caches** or
    `php admin/cli/purge_caches.php`).
-4. Select the theme in **Site administration › Appearance › Theme selector**.
+4. Select the theme in **Site administration › Appearance › Themes**.
+
+Purging the caches is not optional: the theme keeps the bands of the front page
+in a cache of its own, declared in `db/caches.php`, and a cache the site has
+never registered is a cache the front page cannot read.
+
+### Two settings of the site the platform does not work without
+
+Moodle 5.2 ships both of these the wrong way round for a public hub, and neither
+is part of the theme. A fresh install that skips them shows nobody the front page.
+
+| Setting | Where | Default in 5.2 | What Manas E-Lab needs |
+|---|---|---|---|
+| **Site home page** (`enablemyhome`) | *Site administration › Appearance › Navigation* | **Off** | **On.** With it off, `/index.php` sends anybody without a session straight to the log-in form and the public front page is never reached. It is also what makes *Home* an option for the default home page. |
+| **Force users to log in** (`forcelogin`) | *Site administration › Site security settings* | **On** | **Off.** With it on, the front page, the calls and the learning spaces are only visible to somebody who already has an account, which is the opposite of what the band of open calls is for. |
+
+The dashboard needs **Dashboard** (`enabledashboard`) on as well, which it is by
+default.
 
 ## 🔧 Settings
 
@@ -373,7 +390,7 @@ in this order:
 
 | The account | Sees |
 |---|---|
-| Administers the site, or holds a role of the *manager* archetype | Today in the laboratory, the activities waiting to be reviewed, and the panel that opens the management of spaces |
+| Administers the site, can administer the booking activity of the laboratory, or holds a role of the *manager* archetype at the level of the site | Today in the laboratory, the activities waiting to be reviewed, and the panel that opens the management of spaces |
 | Teaches a space of type *project* | The projects they accompany with how each one is doing, the work waiting for them, and their own bookings |
 | Is enrolled in a space of type *project* | The stages of the project with the one it is in, the activity waiting for them, their projects and their learning spaces |
 | Is enrolled in a learning space only | Their learning spaces |
@@ -381,6 +398,20 @@ in this order:
 
 The line under the greeting changes with each of the five, and every section that
 can be empty carries its own empty state with a way out.
+
+**Who runs the hub.** A manager role held in one course or in one category does
+not make anybody a manager of the hub: the manager dashboard shows the agenda of
+the laboratory and the way into its administration, so what it asks for is
+`mod/booking:updatebooking` on the booking activity named in the *Dashboard* tab
+— which a role assigned in the category above it also grants. Whoever holds a
+manager role only at the level of the site is a manager of the hub too. Everybody
+else keeps the dashboard of their own situation.
+
+**The addresses of the mentors.** The *My mentors* piece of the drawer offers a
+way to write to each mentor only when the reader may see the address: the mentor
+publishes it to everybody, or publishes it to the members of the space and the
+reader is one of them, or the reader holds `moodle/course:useremail` in the
+space. A mentor whose address is hidden still shows their name and their role.
 
 **Space types.** Which sections an account gets, and which card each space lands
 on, comes from the `spacetype` custom field of the course, whose six options the

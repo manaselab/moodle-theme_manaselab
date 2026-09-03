@@ -16,6 +16,8 @@
 
 namespace theme_manaselab\output;
 
+use core\context\course as context_course;
+use core\output\html_writer;
 use core\url;
 use theme_boost\output\core_renderer as boost_core_renderer;
 use theme_manaselab\manaselab;
@@ -33,6 +35,32 @@ use theme_manaselab\output\components\language_menu;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends boost_core_renderer {
+    /**
+     * @var string[] Layouts of the theme whose template carries the main landmark itself.
+     *
+     * On these two the theme paints the content of the page in its own layout, so
+     * the landmark of the core would enclose only what the core adds at the end and
+     * leave the bands and the sections outside every landmark.
+     */
+    private const OWN_MAIN_LANDMARK = ['frontpage', 'mydashboard'];
+
+    /**
+     * The placeholder of the content of the page, without the landmark of the core.
+     *
+     * The two layouts of self::OWN_MAIN_LANDMARK wrap everything they paint, this
+     * placeholder included, in a main element of their own; every other layout keeps
+     * the div the core prints, which is where the rest of the site declares it.
+     *
+     * @return string HTML with the placeholder of the main content.
+     */
+    public function main_content() {
+        if (!in_array($this->page->pagelayout, self::OWN_MAIN_LANDMARK, true)) {
+            return parent::main_content();
+        }
+
+        return html_writer::div($this->unique_main_content_token, 'manaselab-main-content');
+    }
+
     /**
      * Adds the language menu and the Create account button to the navbar plugin slot.
      *
@@ -95,7 +123,13 @@ class core_renderer extends boost_core_renderer {
             emblemurl: manaselab::get_eu_emblem_url($this->page->theme),
             contactemail: manaselab::get_contact_email(),
             logourl: $isfrontpage ? manaselab::get_footer_logo_url($this->page->theme) : null,
-            logoalt: $isfrontpage ? format_string($SITE->fullname) : '',
+            logoalt: $isfrontpage
+                ? format_string(
+                    $SITE->fullname,
+                    true,
+                    ['context' => context_course::instance(SITEID), 'escape' => false],
+                )
+                : '',
             tagline: $isfrontpage ? get_string('footer_tagline', manaselab::COMPONENT) : '',
             sociallinks: $isfrontpage ? manaselab::get_social_links() : [],
             platformlinks: $isfrontpage ? manaselab::get_platform_links() : [],

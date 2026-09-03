@@ -38,6 +38,9 @@ class reservation {
     /** @var string View of the booking activity that lists the bookings of the reader. */
     public const VIEW_MINE = 'mybooking';
 
+    /** @var int How many times the day reads over its own limit before it drops what nobody booked. */
+    private const DAY_OVERSCAN = 3;
+
     /**
      * Constructor.
      *
@@ -46,6 +49,7 @@ class reservation {
      * @param int|null $end      When the booking ends, or null when it has no date.
      * @param string   $location Where the equipment is, ready to print.
      * @param int      $places   How many places the option has.
+     * @param int      $booked   How many people have booked the option.
      */
     private function __construct(
         /** @var string Name of the equipment, ready to print. */
@@ -58,6 +62,8 @@ class reservation {
         public readonly string $location,
         /** @var int How many places the option has. */
         public readonly int $places,
+        /** @var int How many people have booked the option. */
+        public readonly int $booked = 0,
     ) {
     }
 
@@ -71,27 +77,54 @@ class reservation {
     }
 
     /**
-     * The bookings of one user, the soonest first.
+     * The bookings of one user that are still to come, the soonest first.
+     *
+     * A booking the reader has already used is not what the dashboard is for: it
+     * offers the whole list behind its own link. An option with no date at all is
+     * kept, because there is nothing that says it has passed.
      *
      * @param  int    $userid Identifier of the user.
      * @param  int    $limit  How many to return at most. Zero returns none.
      * @return self[]         The bookings.
      */
     public static function find_of_user(int $userid, int $limit): array {
-        return self::query($limit, $userid);
+        return self::query(
+            $limit,
+            $userid,
+            '(coursestarttime IS NULL OR coursestarttime = 0 OR coursestarttime >= :manaselabfrom)',
+            ['manaselabfrom' => time()],
+        );
     }
 
     /**
      * Every booking of the laboratory on one day, the soonest first.
+     *
+     * The query builder of the module only filters by who booked when it is given a
+     * user, so reading the laboratory as a whole returns every option published for
+     * the day, booked or not. The ones nobody booked are dropped here, which is why
+     * the day reads more rows than it shows.
      *
      * @param  int    $timestamp Any moment of the day to read.
      * @param  int    $limit     How many to return at most. Zero returns none.
      * @return self[]            The bookings.
      */
     public static function find_of_day(int $timestamp, int $limit): array {
-        $start = usergetmidnight($timestamp);
+        if ($limit < 1) {
+            return [];
+        }
 
-        return self::query($limit, null, $start, $start + DAYSECS);
+        $start = usergetmidnight($timestamp);
+        $options = self::query(
+            $limit * self::DAY_OVERSCAN,
+            null,
+            '(coursestarttime >= :manaselabfrom AND coursestarttime < :manaselabto)',
+            ['manaselabfrom' => $start, 'manaselabto' => $start + DAYSECS],
+            true,
+        );
+
+        $booked = array_values(array_filter($options, static fn(self $item): bool => $item->booked > 0));
+
+        return array_slice($booked, 0, $limit);
     }
 
     /**
@@ -118,13 +151,20 @@ class reservation {
     /**
      * Reads the options of the activity of the laboratory.
      *
-     * @param  int      $limit  How many to return at most.
-     * @param  int|null $userid Identifier of the user whose bookings are read, null for everybody.
-     * @param  int|null $from   Beginning of the window to read, null for no beginning.
-     * @param  int|null $to     End of the window to read, null for no end.
-     * @return self[]           The bookings.
+     * @param  int      $limit         How many to return at most.
+     * @param  int|null $userid        Identifier of the user whose bookings are read, null for everybody.
+     * @param  string   $additional    Extra condition of the query, already parenthesised.
+     * @param  array    $window        Parameters of that condition.
+     * @param  bool     $countbookings Whether each option carries how many people booked it.
+     * @return self[]                  The bookings.
      */
-    private static function query(int $limit, ?int $userid = null, ?int $from = null, ?int $to = null): array {
+    private static function query(
+        int $limit,
+        ?int $userid = null,
+        string $additional = '',
+        array $window = [],
+        bool $countbookings = false,
+    ): array {
         global $DB;
 
         if ($limit < 1 || !self::is_available()) {
@@ -136,13 +176,6 @@ class reservation {
 
         if ($instance === null) {
             return [];
-        }
-
-        $additional = '';
-        $window = [];
-        if ($from !== null && $to !== null) {
-            $additional = 'coursestarttime >= :manaselabfrom AND coursestarttime < :manaselabto';
-            $window = ['manaselabfrom' => $from, 'manaselabto' => $to];
         }
 
         [$fields, $sqlfrom, $where, $params] = booking::get_options_filter_sql(
@@ -160,27 +193,62 @@ class reservation {
 
         $records = $DB->get_records_sql(
             "SELECT $fields FROM $sqlfrom WHERE $where ORDER BY coursestarttime ASC",
-            $params + $window,
+            array_merge($params, $window),
             0,
             $limit,
         );
 
-        return array_map(self::from_record(...), array_values($records));
+        $options = array_values($records);
+        $booked = $countbookings
+            ? self::count_bookings(array_map(static fn(stdClass $option): int => (int) $option->id, $options))
+            : [];
+
+        return array_map(
+            static fn(stdClass $option): self => self::from_record($option, (int) ($booked[$option->id] ?? 0)),
+            $options,
+        );
+    }
+
+    /**
+     * How many people have booked each of a set of options.
+     *
+     * @param  int[] $optionids Identifiers of the options.
+     * @return array            The number of bookings by option identifier.
+     */
+    private static function count_bookings(array $optionids): array {
+        global $DB;
+
+        if ($optionids === []) {
+            return [];
+        }
+
+        [$insql, $params] = $DB->get_in_or_equal($optionids, SQL_PARAMS_NAMED, 'manaselabopt');
+        $params['manaselabbooked'] = MOD_BOOKING_STATUSPARAM_BOOKED;
+
+        return $DB->get_records_sql_menu(
+            "SELECT optionid, COUNT(1)
+               FROM {booking_answers}
+              WHERE optionid $insql AND waitinglist = :manaselabbooked
+           GROUP BY optionid",
+            $params,
+        );
     }
 
     /**
      * Turns one option of the booking module into a booking of the dashboard.
      *
      * @param  stdClass $record The option, as the query builder of the module returned it.
+     * @param  int      $booked How many people have booked it.
      * @return self             The booking.
      */
-    private static function from_record(stdClass $record): self {
+    private static function from_record(stdClass $record, int $booked = 0): self {
         return new self(
             name: format_string($record->text ?? ''),
             start: empty($record->coursestarttime) ? null : (int) $record->coursestarttime,
             end: empty($record->courseendtime) ? null : (int) $record->courseendtime,
             location: format_string($record->location ?? ''),
             places: (int) ($record->maxanswers ?? 0),
+            booked: $booked,
         );
     }
 }

@@ -18,6 +18,7 @@ namespace theme_manaselab\models;
 
 use core\context\course as context_course;
 use core_text;
+use core_user;
 use core_user\fields;
 use stdClass;
 
@@ -34,6 +35,9 @@ use stdClass;
 class mentoring {
     /** @var int How long a project counts as just created, in seconds. */
     public const NEW_PROJECT_WINDOW = 30 * DAYSECS;
+
+    /** @var string[] Archetypes of the roles that accompany a space. */
+    private const MENTOR_ARCHETYPES = ['editingteacher', 'teacher'];
 
     /**
      * Constructor.
@@ -84,6 +88,10 @@ class mentoring {
     /**
      * The mentors of one space.
      *
+     * The address of a mentor is only carried when the reader is allowed to see it,
+     * which the core decides with the preference of the mentor and the capability of
+     * the reader. A mentor whose address is hidden still shows their name and role.
+     *
      * @param  int    $courseid Identifier of the course.
      * @param  int    $limit    How many to return at most. Zero returns none.
      * @return self[]           The mentors, in the order the core lists them.
@@ -93,33 +101,47 @@ class mentoring {
             return [];
         }
 
-        $context = context_course::instance($courseid);
-        $roleids = [];
-        $rolenames = role_get_names($context, ROLENAME_ALIAS);
-
-        foreach (['editingteacher', 'teacher'] as $archetype) {
-            foreach (get_archetype_roles($archetype) ?: [] as $role) {
-                $roleids[] = (int) $role->id;
-            }
-        }
+        $roleids = roles::of_archetypes(self::MENTOR_ARCHETYPES);
 
         if ($roleids === []) {
             return [];
         }
 
+        $context = context_course::instance($courseid);
+        $rolenames = role_get_names($context, ROLENAME_ALIAS);
+        $canviewemail = has_capability('moodle/course:useremail', $context);
+        $ismember = is_enrolled($context);
+
         $names = fields::for_name()->get_sql('u', false, '', '', false)->selects;
-        $columns = 'ra.id AS raid, u.id, u.email, ra.roleid, r.sortorder, ' . $names;
+        $columns = 'ra.id AS raid, u.id, u.email, u.maildisplay, ra.roleid, r.sortorder, ' . $names;
 
         $mentors = [];
         foreach (get_role_users($roleids, $context, false, $columns, 'r.sortorder ASC, u.lastname ASC') as $user) {
             $rolename = $rolenames[$user->roleid]->localname ?? '';
-            $mentors[] = self::from_user($user, $rolename);
+            $mentors[] = self::from_user($user, $rolename, self::visible_email($user, $canviewemail, $ismember));
             if (count($mentors) >= $limit) {
                 break;
             }
         }
 
         return $mentors;
+    }
+
+    /**
+     * The address of one mentor, when the reader is allowed to see it.
+     *
+     * @param  stdClass $user         The mentor, as the core listed them.
+     * @param  bool     $canviewemail Whether the reader holds moodle/course:useremail in the space.
+     * @param  bool     $ismember     Whether the reader is enrolled in the space.
+     * @return string                 The address, or the empty string when it is not visible.
+     */
+    private static function visible_email(stdClass $user, bool $canviewemail, bool $ismember): string {
+        $maildisplay = (int) ($user->maildisplay ?? core_user::MAILDISPLAY_HIDE);
+        $visible = $canviewemail
+            || $maildisplay === core_user::MAILDISPLAY_EVERYONE
+            || ($maildisplay === core_user::MAILDISPLAY_COURSE_MEMBERS_ONLY && $ismember);
+
+        return $visible ? (string) ($user->email ?? '') : '';
     }
 
     /**
@@ -152,9 +174,10 @@ class mentoring {
      *
      * @param  stdClass $user     The user, as the core listed them.
      * @param  string   $rolename Role they hold in the space.
+     * @param  string   $email    Address of the mentor, empty when the reader may not see it.
      * @return self               The mentor.
      */
-    private static function from_user(stdClass $user, string $rolename): self {
+    private static function from_user(stdClass $user, string $rolename, string $email): self {
         $fullname = fullname($user);
         $initials = '';
 
@@ -165,7 +188,7 @@ class mentoring {
         return new self(
             fullname: $fullname,
             initials: $initials === '' ? core_text::strtoupper(core_text::substr($fullname, 0, 1)) : $initials,
-            email: (string) ($user->email ?? ''),
+            email: $email,
             rolename: $rolename,
         );
     }

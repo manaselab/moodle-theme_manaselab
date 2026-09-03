@@ -16,10 +16,12 @@
 
 namespace theme_manaselab\models;
 
+use core_cache\cache;
 use core_course\customfield\course_handler;
 use core_course_category;
 use core_course_list_element;
 use core_customfield\field_controller;
+use theme_manaselab\manaselab;
 
 /**
  * The course custom fields the bands of the platform read.
@@ -36,6 +38,9 @@ use core_customfield\field_controller;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_fields {
+    /** @var string Cache area of the theme that holds the bands built from courses. */
+    public const CACHE_AREA = 'bands';
+
     /** @var string Short name of the field that says what kind of space a course is. */
     public const SPACE_TYPE = 'spacetype';
 
@@ -217,6 +222,55 @@ class course_fields {
         }
 
         return array_intersect_key(self::$values, array_flip($courseids));
+    }
+
+    /**
+     * A band of the front page, read from the cache of the theme or built and stored.
+     *
+     * A band reads visible courses only and consults no session, enrolment or role,
+     * so one entry serves every reader. Publishing, editing or hiding a course purges
+     * the whole area through the invalidation events of the definition, and the time
+     * to live of five minutes covers a value written outside the course form.
+     *
+     * @param  string   $key   Name of the band, with the settings that shape it.
+     * @param  callable $build Builds the band when the cache has nothing.
+     * @return array           The band.
+     */
+    public static function cached(string $key, callable $build): array {
+        $cache = cache::make(manaselab::COMPONENT, self::CACHE_AREA);
+        $entry = self::cache_key($key);
+        $band = $cache->get($entry);
+
+        if ($band !== false) {
+            return $band;
+        }
+
+        $band = $build();
+        $cache->set($entry, $band);
+
+        return $band;
+    }
+
+    /**
+     * The key one band takes in the cache of the theme.
+     *
+     * The language is part of it because a band is ordered by the translated name of
+     * its courses. The definition takes simple keys, so anything else is folded away.
+     *
+     * @param  string $key Name of the band, with the settings that shape it.
+     * @return string      The key.
+     */
+    private static function cache_key(string $key): string {
+        return preg_replace('/[^a-z0-9_]/i', '_', $key . '_' . current_language());
+    }
+
+    /**
+     * Empties the cache of the bands.
+     *
+     * @return void
+     */
+    public static function purge_cache(): void {
+        cache::make(manaselab::COMPONENT, self::CACHE_AREA)->purge();
     }
 
     /**

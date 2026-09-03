@@ -14,7 +14,7 @@
 }
 
 .notloggedin .navbar-toggler {
-    display: none !important;
+    display: none !important; /* stylelint-disable-line declaration-no-important */
 }
 
 .navbar-brand {
@@ -95,7 +95,7 @@
 
 @include media-breakpoint-down(md) {
     .navbar.fixed-top .navbar-brand {
-        display: flex !important;
+        display: flex !important; /* stylelint-disable-line declaration-no-important */
         margin-inline-end: 0;
         flex: 0 1 auto;
         min-width: 0;

@@ -6,7 +6,9 @@ Feature: Institutional footer of the Manas E-Lab theme
 
   Background:
     Given the following config values are set as admin:
-      | theme | manaselab |
+      | theme        | manaselab |
+      | forcelogin   | 0         |
+      | enablemyhome | 1         |
     And the following "users" exist:
       | username | firstname | lastname | email              |
       | member   | Aida      | Nurlan   | member@example.com |
@@ -51,7 +53,7 @@ Feature: Institutional footer of the Manas E-Lab theme
 
   Scenario: The administrator gets the footer on an administration page
     Given I log in as "admin"
-    When I navigate to "Appearance > Theme selector" in site administration
+    When I navigate to "Appearance > Themes" in site administration
     Then I should see "101236593" in the ".manaselab-footer" "css_element"
 
   Scenario: Clearing the contact address drops the contact line, not the footer

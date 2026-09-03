@@ -111,32 +111,63 @@ class project {
      * @return self[]        The projects, or nothing when the site has not created the field.
      */
     public static function find_published(int $limit = self::DEFAULT_LIMIT): array {
-        $wanted = course_fields::get_option_value(course_fields::SPACE_TYPE, course_fields::TYPE_PROJECT);
-
-        if ($wanted === null || $limit < 1) {
+        if ($limit < 1) {
             return [];
         }
 
-        $projects = [];
-        foreach (course_fields::get_courses() as $course) {
+        return course_fields::cached(
+            "projects_{$limit}",
+            static fn(): array => self::query($limit),
+        );
+    }
+
+    /**
+     * Reads the projects of the showcase from the courses of the site.
+     *
+     * @param  int    $limit How many projects the band shows.
+     * @return self[]        The projects, in reading order.
+     */
+    private static function query(int $limit): array {
+        $wanted = course_fields::get_option_value(course_fields::SPACE_TYPE, course_fields::TYPE_PROJECT);
+
+        if ($wanted === null) {
+            return [];
+        }
+
+        $courses = course_fields::get_courses();
+        $names = [];
+        $fields = [];
+
+        foreach ($courses as $course) {
             $values = course_fields::get_values($course);
 
             if (!$course->visible || (int) ($values[course_fields::SPACE_TYPE] ?? 0) !== $wanted) {
                 continue;
             }
 
+            $names[$course->id] = format_string(
+                $course->fullname,
+                true,
+                ['context' => context_course::instance($course->id)],
+            );
+            $fields[$course->id] = $values;
+        }
+
+        core_collator::asort($names);
+
+        $projects = [];
+        foreach (array_slice(array_keys($names), 0, $limit) as $courseid) {
+            $values = $fields[$courseid];
             $projects[] = new self(
-                courseid: (int) $course->id,
-                name: (string) $course->fullname,
+                courseid: (int) $courseid,
+                name: (string) $courses[$courseid]->fullname,
                 need: (string) ($values[course_fields::PROJECT_NEED] ?? ''),
                 stage: self::read_option(course_fields::PROJECT_STAGE, $values, self::STAGES),
                 sector: self::read_option(course_fields::PROJECT_SECTOR, $values, self::SECTORS),
             );
         }
 
-        core_collator::asort_objects_by_method($projects, 'get_name');
-
-        return array_slice(array_values($projects), 0, $limit);
+        return $projects;
     }
 
     /**

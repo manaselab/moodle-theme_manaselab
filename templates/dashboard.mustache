@@ -125,38 +125,40 @@
                 </div>
             {{/showsitetools}}
 
-            <section class="manaselab-dashboard__col" aria-labelledby="manaselab-dashboard-heading">
-                <div class="manaselab-dashboard__intro">
-                    <h1 id="manaselab-dashboard-heading" class="manaselab-dashboard__greeting">{{greeting}}</h1>
-                    <p class="manaselab-dashboard__subtitle">{{subtitle}}</p>
-                </div>
-                {{{ sections }}}
-            </section>
+            <main class="manaselab-main">
+                <section class="manaselab-dashboard__col" aria-labelledby="manaselab-dashboard-heading">
+                    <div class="manaselab-dashboard__intro">
+                        <h1 id="manaselab-dashboard-heading" class="manaselab-dashboard__greeting">{{greeting}}</h1>
+                        <p class="manaselab-dashboard__subtitle">{{subtitle}}</p>
+                    </div>
+                    {{{ sections }}}
+                </section>
 
-            <div id="page-content" class="pb-3 d-print-block">
-                <div id="region-main-box">
-                    {{#hasregionmainsettingsmenu}}
-                        <div id="region-main-settings-menu" class="d-print-none">
-                            <div> {{{ regionmainsettingsmenu }}} </div>
-                        </div>
-                    {{/hasregionmainsettingsmenu}}
-                    <div id="region-main">
+                <div id="page-content" class="pb-3 d-print-block">
+                    <div id="region-main-box">
                         {{#hasregionmainsettingsmenu}}
-                            <div class="region_main_settings_menu_proxy"></div>
-                        {{/hasregionmainsettingsmenu}}
-                        {{{ output.course_content_header }}}
-                        {{#overflow}}
-                            <div class="container-fluid tertiary-navigation">
-                                <div class="navitem">
-                                    {{> core/tertiary_navigation_selector}}
-                                </div>
+                            <div id="region-main-settings-menu" class="d-print-none">
+                                <div> {{{ regionmainsettingsmenu }}} </div>
                             </div>
-                        {{/overflow}}
-                        {{{ output.main_content }}}
-                        {{{ output.course_content_footer }}}
+                        {{/hasregionmainsettingsmenu}}
+                        <div id="region-main">
+                            {{#hasregionmainsettingsmenu}}
+                                <div class="region_main_settings_menu_proxy"></div>
+                            {{/hasregionmainsettingsmenu}}
+                            {{{ output.course_content_header }}}
+                            {{#overflow}}
+                                <div class="container-fluid tertiary-navigation">
+                                    <div class="navitem">
+                                        {{> core/tertiary_navigation_selector}}
+                                    </div>
+                                </div>
+                            {{/overflow}}
+                            {{{ output.main_content }}}
+                            {{{ output.course_content_footer }}}
+                        </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
         {{> theme_boost/footer }}
     </div>

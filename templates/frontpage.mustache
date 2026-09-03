@@ -156,62 +156,64 @@
                 </div>
             {{/showsitetools}}
 
-            <section class="manaselab-frontpage__bands" aria-labelledby="manaselab-frontpage-heading">
-                <h1 id="manaselab-frontpage-heading" class="visually-hidden">{{heading}}</h1>
+            <main class="manaselab-main">
+                <section class="manaselab-frontpage__bands" aria-labelledby="manaselab-frontpage-heading">
+                    <h1 id="manaselab-frontpage-heading" class="visually-hidden">{{heading}}</h1>
 
-                {{#hashero}}
-                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--hero">
-                        <div class="manaselab-band__inner">{{{ heroblocks }}}</div>
-                    </div>
-                {{/hashero}}
+                    {{#hashero}}
+                        <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--hero">
+                            <div class="manaselab-band__inner">{{{ heroblocks }}}</div>
+                        </div>
+                    {{/hashero}}
 
-                {{{ calls }}}
+                    {{{ calls }}}
 
-                {{#hasabout}}
-                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--about">
-                        <div class="manaselab-band__inner">{{{ aboutblocks }}}</div>
-                    </div>
-                {{/hasabout}}
+                    {{#hasabout}}
+                        <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--about">
+                            <div class="manaselab-band__inner">{{{ aboutblocks }}}</div>
+                        </div>
+                    {{/hasabout}}
 
-                {{{ spaces }}}
+                    {{{ spaces }}}
 
-                {{{ projects }}}
+                    {{{ projects }}}
 
-                {{#hasnews}}
-                    <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--news">
-                        <div class="manaselab-band__inner">{{{ newsblocks }}}</div>
-                    </div>
-                {{/hasnews}}
-            </section>
+                    {{#hasnews}}
+                        <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--news">
+                            <div class="manaselab-band__inner">{{{ newsblocks }}}</div>
+                        </div>
+                    {{/hasnews}}
+                </section>
 
-            <div class="manaselab-frontpage__site">
-                <div class="manaselab-band__inner">
-                    <div id="page-content" class="pb-3 d-print-block">
-                        <div id="region-main-box">
-                            {{#hasregionmainsettingsmenu}}
-                                <div id="region-main-settings-menu" class="d-print-none">
-                                    <div> {{{ regionmainsettingsmenu }}} </div>
-                                </div>
-                            {{/hasregionmainsettingsmenu}}
-                            <div id="region-main">
+                <div class="manaselab-frontpage__site">
+                    <div class="manaselab-band__inner">
+                        <div id="page-content" class="pb-3 d-print-block">
+                            <div id="region-main-box">
                                 {{#hasregionmainsettingsmenu}}
-                                    <div class="region_main_settings_menu_proxy"></div>
-                                {{/hasregionmainsettingsmenu}}
-                                {{{ output.course_content_header }}}
-                                {{#overflow}}
-                                    <div class="container-fluid tertiary-navigation">
-                                        <div class="navitem">
-                                            {{> core/tertiary_navigation_selector}}
-                                        </div>
+                                    <div id="region-main-settings-menu" class="d-print-none">
+                                        <div> {{{ regionmainsettingsmenu }}} </div>
                                     </div>
-                                {{/overflow}}
-                                {{{ output.main_content }}}
-                                {{{ output.course_content_footer }}}
+                                {{/hasregionmainsettingsmenu}}
+                                <div id="region-main">
+                                    {{#hasregionmainsettingsmenu}}
+                                        <div class="region_main_settings_menu_proxy"></div>
+                                    {{/hasregionmainsettingsmenu}}
+                                    {{{ output.course_content_header }}}
+                                    {{#overflow}}
+                                        <div class="container-fluid tertiary-navigation">
+                                            <div class="navitem">
+                                                {{> core/tertiary_navigation_selector}}
+                                            </div>
+                                        </div>
+                                    {{/overflow}}
+                                    {{{ output.main_content }}}
+                                    {{{ output.course_content_footer }}}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
         {{> theme_boost/footer }}
     </div>

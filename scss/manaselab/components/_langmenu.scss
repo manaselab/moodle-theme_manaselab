@@ -61,10 +61,16 @@
     border-radius: var(--manaselab-radius-xs);
 }
 
-.manaselab-lang__item:hover {
+.manaselab-lang__item:hover,
+.manaselab-lang__item:focus {
     color: var(--manaselab-blue-800);
     background-color: var(--manaselab-alpha-hover);
     text-decoration: none;
+}
+
+.manaselab-lang__item:active {
+    color: var(--manaselab-blue-800);
+    background-color: var(--manaselab-alpha-press);
 }
 
 .manaselab-lang__item[aria-current="true"] {

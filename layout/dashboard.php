@@ -70,7 +70,7 @@ if ($manaselabvariant === variant::MANAGER) {
     $manaselabreviews = reviewqueue::find(
         array_map(
             fn(enrolment $item): int => $item->courseid,
-            enrolment::find_by_type($manaselabuserid, course_fields::TYPE_PROJECT, $manaselablimit),
+            mentoring::find_mentored_projects($manaselabuserid, $manaselablimit),
         ),
         $manaselablimit,
     );

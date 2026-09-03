@@ -72,10 +72,10 @@
             <div class="manaselab-card__role">{{{ role }}}</div>
         {{/hasrole}}
         <h3 class="manaselab-card__title">
-            {{#url}}<a href="{{ url }}">{{title}}</a>{{/url}}
-            {{^url}}{{title}}{{/url}}
+            {{#url}}<a href="{{ url }}">{{{ title }}}</a>{{/url}}
+            {{^url}}{{{ title }}}{{/url}}
         </h3>
-        {{#need}}<p class="manaselab-card__text clamp-2">{{.}}</p>{{/need}}
+        {{#need}}<p class="manaselab-card__text clamp-2">{{{ . }}}</p>{{/need}}
     </div>
     {{#hassector}}
         <div class="manaselab-card__footer">{{{ sector }}}</div>

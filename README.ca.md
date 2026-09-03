@@ -1,7 +1,7 @@
 <h1 align="center">Tema Manas E-Lab</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-informational" alt="Versió">
+  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Versió">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="Llicència">
@@ -21,11 +21,11 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 
 ## ✨ Què fa
 
-> **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
-> els components base, la capçalera, el peu institucional i les disposicions
-> d'accés, portada i escriptori i el reestilat de reserves ja hi són. De
-> l'objectiu de sota queda l'espai de projecte de la fase dos; aquest avís
-> desapareix quan la llista sigui certa.
+> **La versió 1.0.0 és la fita de preproducció de l'1 de setembre de 2026.** El
+> que no hi és pertany a les fases dos i tres: l'espai de projecte amb el seu
+> itinerari de fases, les fites de cada fase i tot el que depèn de la decisió
+> sobre l'aprovació de reserves (formulari de sol·licitud, estat pendent i cua
+> de treball del gestor del hub).
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
   declarats una sola vegada com a variables de Bootstrap i propietats
@@ -93,8 +93,7 @@ cobertura de glifs no depèn d'una xarxa externa.
    per consola: `php admin/cli/upgrade.php --non-interactive`).
 3. Purgar les memòries cau (**Administració del lloc › Desenvolupament › Purga
    les memòries cau** o `php admin/cli/purge_caches.php`).
-4. Seleccionar el tema a **Administració del lloc › Aparença › Selector de
-   temes**.
+4. Seleccionar el tema a **Administració del lloc › Aparença › Temes**.
 
 ## 🔧 Ajustos
 

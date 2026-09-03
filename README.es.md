@@ -1,7 +1,7 @@
 <h1 align="center">Tema Manas E-Lab</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-informational" alt="Versión">
+  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Versión">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="Licencia">
@@ -21,11 +21,11 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
 
 ## ✨ Qué hace
 
-> **La versión 0.1.0 está a medio construir.** El sistema visual, las
-> tipografías, los componentes base, la cabecera, el pie institucional y las
-> disposiciones de acceso, portada y escritorio y el reestilado de reservas ya
-> están. Del objetivo de abajo queda el espacio de proyecto de la fase dos; este
-> aviso desaparece cuando la lista sea cierta.
+> **La versión 1.0.0 es el hito de preproducción del 1 de septiembre de 2026.**
+> Lo que no está en ella es de las fases dos y tres: el espacio de proyecto con
+> su itinerario de fases, los hitos de cada fase y todo lo que depende de la
+> decisión sobre la aprobación de reservas (formulario de solicitud, estado
+> pendiente y cola de trabajo del gestor del hub).
 
 - **Sistema visual móvil primero** — color, tipografía, espaciado, forma y foco
   declarados una sola vez como variables de Bootstrap y propiedades
@@ -93,8 +93,7 @@ que la cobertura de glifos no depende de una red externa.
    (o por consola: `php admin/cli/upgrade.php --non-interactive`).
 3. Purgar las cachés (**Administración del sitio › Desarrollo › Purgar cachés** o
    `php admin/cli/purge_caches.php`).
-4. Seleccionar el tema en **Administración del sitio › Apariencia › Selector de
-   temas**.
+4. Seleccionar el tema en **Administración del sitio › Apariencia › Temas**.
 
 ## 🔧 Ajustes
 

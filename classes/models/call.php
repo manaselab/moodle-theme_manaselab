@@ -81,6 +81,19 @@ class call {
      * @return self[]           The calls, or nothing when the site has not created the fields.
      */
     public static function find_published(array $states): array {
+        return course_fields::cached(
+            'calls_' . implode('_', $states),
+            static fn(): array => self::query($states),
+        );
+    }
+
+    /**
+     * Reads the calls of the site from its courses.
+     *
+     * @param  string[] $states Visible states, in the order they are grouped by.
+     * @return self[]           The calls, in reading order.
+     */
+    private static function query(array $states): array {
         $calltype = course_fields::get_option_value(course_fields::SPACE_TYPE, course_fields::TYPE_CALL);
 
         if ($calltype === null) {

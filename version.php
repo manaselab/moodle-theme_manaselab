@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026083100;
+$plugin->version = 2026090300;
 $plugin->requires = 2026041000;
 $plugin->supported = [502, 502];
 $plugin->component = 'theme_manaselab';
-$plugin->release = '0.1.0';
-$plugin->maturity = MATURITY_ALPHA;
+$plugin->release = '1.0.0';
+$plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = [
     'theme_boost' => 2026042000,
 ];

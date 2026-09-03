@@ -206,22 +206,13 @@ class enrolment {
      * @return string|null         mentor for a teaching role, owner for one that takes part, null for anything else.
      */
     public function get_role_key(int $userid): ?string {
-        $roleids = [];
-        foreach (get_user_roles(context_course::instance($this->courseid), $userid, false) as $role) {
-            $roleids[(int) $role->roleid] = true;
-        }
-
-        if ($roleids === []) {
+        if (roles::of_user_in_course($this->courseid, $userid) === []) {
             return null;
         }
 
         foreach (self::ROLE_ARCHETYPES as $key => $archetypes) {
-            foreach ($archetypes as $archetype) {
-                foreach (get_archetype_roles($archetype) ?: [] as $role) {
-                    if (isset($roleids[(int) $role->id])) {
-                        return $key;
-                    }
-                }
+            if (roles::has_archetype_in_course($this->courseid, $userid, $archetypes)) {
+                return $key;
             }
         }
 

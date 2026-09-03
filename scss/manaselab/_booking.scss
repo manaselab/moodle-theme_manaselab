@@ -220,6 +220,7 @@ $manaselab-equipment-types: (
 
 .path-mod-booking .rows-container {
     display: grid;
+    /* stylelint-disable-next-line csstree/validator */
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     column-gap: var(--manaselab-space-7);
     row-gap: var(--manaselab-space-3);

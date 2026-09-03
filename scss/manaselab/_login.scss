@@ -97,7 +97,7 @@
 }
 
 .pagelayout-login .loginform > .d-lg-none {
-    display: block !important;
+    display: block !important; /* stylelint-disable-line declaration-no-important */
 }
 
 .manaselab-login-main {

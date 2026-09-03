@@ -23,9 +23,11 @@ use core_courseformat\local\overview\overviewfactory;
 /**
  * The activities of a set of spaces that have work waiting to be reviewed.
  *
- * The count of each activity comes from the overview of its own module, which is
- * the only public reading of that number, and it costs one instance of the module
- * per activity: the scan stops at MAX_ACTIVITIES and the caller caps the rows.
+ * What is waiting comes from the alert count of the actions overview of each
+ * module, which is the number the module itself reports as needing attention and
+ * which it only reports to whoever can act on it. It costs one instance of the
+ * module per activity, so the scan stops at MAX_ACTIVITIES and the caller caps
+ * the rows.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -33,7 +35,7 @@ use core_courseformat\local\overview\overviewfactory;
  */
 class reviewqueue {
     /** @var int How many activities are inspected before the scan gives up. */
-    public const MAX_ACTIVITIES = 20;
+    public const MAX_ACTIVITIES = 10;
 
     /**
      * Constructor.
@@ -119,13 +121,13 @@ class reviewqueue {
      */
     private static function read(cm_info $cm, string $spacename): ?self {
         $overview = overviewfactory::create($cm);
-        $item = $overview->get_extra_overview_items()['submissions'] ?? null;
+        $actions = $overview->get_actions_overview();
 
-        if ($item === null) {
+        if ($actions === null) {
             return null;
         }
 
-        $count = (int) $item->get_value();
+        $count = $actions->get_alert_count();
 
         if ($count < 1) {
             return null;
