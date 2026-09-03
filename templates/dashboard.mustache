@@ -1,0 +1,176 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/dashboard
+
+    Dashboard of the platform.
+
+    The shell of the page is the one of theme_boost/drawers: the same navbar, the
+    same block drawer on the right and the same content region, which is where the
+    blocks of "Customise this page" are painted and which has to be rendered or the
+    core discards whatever my/index.php wrote. What changes is the middle: one
+    column with the greeting and the sections of the variant.
+
+    The page header of the core is only rendered while editing, because it carries
+    the button that resets the page and the settings menu.
+
+    Context variables required for this template:
+    * output - The core renderer.
+    * bodyattributes - Attributes of the body element.
+    * sitename - Short name of the site, already formatted.
+    * greeting - Greeting of the user, already translated.
+    * subtitle - Line under the greeting, already translated.
+    * sections - Sections of the central column, already rendered.
+    * sidepreblocks - Blocks of the drawer, already rendered.
+    * hasblocks - Whether the drawer has anything to show.
+    * addblockbutton - Button that adds a block, already rendered.
+    * blockdraweropen - Whether the drawer shows open.
+    * forceblockdraweropen - Whether the drawer opens against the preference.
+    * primarymoremenu - Primary navigation.
+    * mobileprimarynav - Primary navigation of the mobile header.
+    * usermenu - User menu.
+    * langmenu - Language menu of the core, emptied by the theme.
+    * showsitetools - Whether the page header of the core is rendered.
+    * secondarymoremenu - Secondary navigation.
+    * overflow - Tertiary navigation.
+    * hasregionmainsettingsmenu - Whether there is a settings menu.
+    * regionmainsettingsmenu - The settings menu, already rendered.
+
+    Example context (json):
+    {
+        "sitename": "Manas E-Lab",
+        "greeting": "Welcome back, Aida",
+        "subtitle": "What is waiting for you today, and what comes next.",
+        "sections": "",
+        "hasblocks": false,
+        "blockdraweropen": false,
+        "showsitetools": false
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper" class="d-print-block">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    {{> theme_boost/navbar }}
+    {{#hasblocks}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-blocks{{/id}}
+            {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
+            {{$drawercontent}}
+                <div class="d-print-none">
+                    {{{ addblockbutton }}}
+                    {{{ sidepreblocks }}}
+                </div>
+            {{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+            {{$forceopen}}{{#forceblockdraweropen}}1{{/forceblockdraweropen}}{{/forceopen}}
+            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+            {{$tooltipplacement}}left{{/tooltipplacement}}
+            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+            {{$closebuttonicon}}
+                <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+            {{/closebuttonicon}}
+        {{/ theme_boost/drawer}}
+    {{/hasblocks}}
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
+        <div id="topofscroll" class="main-inner manaselab-dashboard">
+            {{#hasblocks}}
+                <div class="drawer-toggles d-flex">
+                    <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
+                        <button
+                            class="btn btn-icon icon-size-3"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-blocks"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="right"
+                            title="{{#str}}opendrawerblocks, core{{/str}}"
+                        >
+                            <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>
+                            <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                            <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                        </button>
+                    </div>
+                </div>
+            {{/hasblocks}}
+
+            {{#showsitetools}}
+                <div class="manaselab-dashboard__tools">
+                    {{{ output.full_header }}}
+                    {{#secondarymoremenu}}
+                        <div class="secondary-navigation d-print-none">
+                            {{> core/moremenu}}
+                        </div>
+                    {{/secondarymoremenu}}
+                </div>
+            {{/showsitetools}}
+
+            <main class="manaselab-main">
+                <section class="manaselab-dashboard__col" aria-labelledby="manaselab-dashboard-heading">
+                    <div class="manaselab-dashboard__intro">
+                        <h1 id="manaselab-dashboard-heading" class="manaselab-dashboard__greeting">{{greeting}}</h1>
+                        <p class="manaselab-dashboard__subtitle">{{subtitle}}</p>
+                    </div>
+                    {{{ sections }}}
+                </section>
+
+                <div id="page-content" class="pb-3 d-print-block">
+                    <div id="region-main-box">
+                        {{#hasregionmainsettingsmenu}}
+                            <div id="region-main-settings-menu" class="d-print-none">
+                                <div> {{{ regionmainsettingsmenu }}} </div>
+                            </div>
+                        {{/hasregionmainsettingsmenu}}
+                        <div id="region-main">
+                            {{#hasregionmainsettingsmenu}}
+                                <div class="region_main_settings_menu_proxy"></div>
+                            {{/hasregionmainsettingsmenu}}
+                            {{{ output.course_content_header }}}
+                            {{#overflow}}
+                                <div class="container-fluid tertiary-navigation">
+                                    <div class="navitem">
+                                        {{> core/tertiary_navigation_selector}}
+                                    </div>
+                                </div>
+                            {{/overflow}}
+                            {{{ output.main_content }}}
+                            {{{ output.course_content_footer }}}
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        {{> theme_boost/footer }}
+    </div>
+    {{{ output.standard_after_main_region_html }}}
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

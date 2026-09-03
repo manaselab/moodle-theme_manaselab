@@ -220,6 +220,7 @@ $manaselab-equipment-types: (
 
 .path-mod-booking .rows-container {
     display: grid;
+    /* stylelint-disable-next-line csstree/validator */
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     column-gap: var(--manaselab-space-7);
     row-gap: var(--manaselab-space-3);
@@ -372,6 +373,20 @@ $manaselab-equipment-types: (
     color: var(--manaselab-neutral-700);
     background-color: var(--manaselab-neutral-100);
     border-radius: var(--manaselab-radius-pill);
+}
+
+.path-mod-booking .wunderbyte-table-list .bookings:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .minanswers:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .dayofweektime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .location:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .institution:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .responsiblecontact:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .bookingopeningtime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .bookingclosingtime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .showdates:has(> span[style*="display:none"]) {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
 }
 
 .path-mod-booking .mod-booking-row .teacher,

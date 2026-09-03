@@ -11,7 +11,7 @@ body.pagelayout-frontpage #page.drawers .main-inner {
     border-radius: 0;
 }
 
-body.pagelayout-frontpage #page.drawers div[role="main"] {
+body.pagelayout-frontpage #page.drawers .manaselab-main-content {
     padding-inline: 0;
 }
 
@@ -51,6 +51,10 @@ body.pagelayout-frontpage #page.drawers div[role="main"] {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--manaselab-grid-gap);
+    }
+
+    .manaselab-frontpage__region--news .manaselab-frontpage__blocks > span[id^="sb-"] {
+        position: absolute;
     }
 }
 
@@ -207,6 +211,6 @@ body.pagelayout-frontpage #page.drawers div[role="main"] {
     padding-block: var(--manaselab-space-9) 0;
 }
 
-.manaselab-frontpage__site [role="main"] > br {
+.manaselab-frontpage__site .manaselab-main-content > br {
     display: none;
 }

@@ -1,7 +1,7 @@
 <h1 align="center">Tema Manas E-Lab</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-informational" alt="Versió">
+  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Versió">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="Llicència">
@@ -21,11 +21,11 @@ catàleg de reserves i les taules que fa servir es reestilen només amb CSS.
 
 ## ✨ Què fa
 
-> **La versió 0.1.0 està a mig construir.** El sistema visual, les tipografies,
-> els components base, la capçalera, el peu institucional i les disposicions
-> d'accés i portada i el reestilat de reserves ja hi són; la disposició
-> d'escriptori, encara no. Tot el que apareix a sota és l'objectiu; aquest avís
-> desapareix quan la llista sigui certa.
+> **La versió 1.0.0 és la fita de preproducció de l'1 de setembre de 2026.** El
+> que no hi és pertany a les fases dos i tres: l'espai de projecte amb el seu
+> itinerari de fases, les fites de cada fase i tot el que depèn de la decisió
+> sobre l'aprovació de reserves (formulari de sol·licitud, estat pendent i cua
+> de treball del gestor del hub).
 
 - **Sistema visual mòbil primer** — color, tipografia, espaiat, forma i focus
   declarats una sola vegada com a variables de Bootstrap i propietats
@@ -93,8 +93,7 @@ cobertura de glifs no depèn d'una xarxa externa.
    per consola: `php admin/cli/upgrade.php --non-interactive`).
 3. Purgar les memòries cau (**Administració del lloc › Desenvolupament › Purga
    les memòries cau** o `php admin/cli/purge_caches.php`).
-4. Seleccionar el tema a **Administració del lloc › Aparença › Selector de
-   temes**.
+4. Seleccionar el tema a **Administració del lloc › Aparença › Temes**.
 
 ## 🔧 Ajustos
 
@@ -111,7 +110,7 @@ curs**, en una categoria anomenada *Manas E-Lab*:
 
 | Camp | Nom curt | Tipus | Opcions |
 |---|---|---|---|
-| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project` |
+| Space type | `spacetype` | Menú desplegable | `call`, `training`, `project`, `mentoring`, `community`, `event` |
 | Call status | `callstatus` | Menú desplegable | `draft`, `soon`, `open`, `closed`, `resolved`, `archived` |
 | Call opens | `callopens` | Data | — |
 | Call closes | `callcloses` | Data | — |
@@ -132,9 +131,9 @@ definició del camp treu els seus cursos de la banda, en silenci. Reordenar les
 opcions és segur.
 
 La columna *Camp* de dalt és només el que el lloc veu a l'editor de camps;
-escriu-la en l'idioma en què es mantingui el lloc. Les tres opcions de `spacetype`
-es llegeixen: `call` alimenta la banda de convocatòries, `training` la d'espais
-d'aprenentatge i `project` l'aparador. Fins que els camps existeixin, cada banda
+escriu-la en l'idioma en què es mantingui el lloc. De les sis opcions de `spacetype` la portada en llegeix
+tres: `call` alimenta la banda de convocatòries, `training` la d'espais
+d'aprenentatge i `project` l'aparador. L'escriptori les llegeix totes. Fins que els camps existeixin, cada banda
 mostra el seu estat buit.
 
 **Què necessita una targeta de l'aparador i de què prescindeix.** Un projecte és
@@ -369,6 +368,86 @@ sobreviu a l'editor.
 </div>
 ```
 
+## 🧭 L'escriptori
+
+L'àrea personal de la plataforma és l'escriptori de Moodle amb una disposició
+pròpia: una columna de seccions al centre i el calaix de blocs a la dreta, que neix
+obert i després es queda com el lector el deixi.
+
+**Què mostra la columna central depèn de què tingui ja el compte.** El tema ho
+resol sol, a partir dels rols del lloc i de les matriculacions de l'usuari, en
+aquest ordre:
+
+| El compte | Veu |
+|---|---|
+| Administra el lloc, o té un rol de l'arquetip *gestor* | Avui al laboratori, les activitats que esperen revisió i el plafó que obre la gestió d'espais |
+| Fa classe en un espai de tipus *projecte* | Els projectes que acompanya amb com va cada un, la feina que l'espera i les seves pròpies reserves |
+| Està matriculat en un espai de tipus *projecte* | Les etapes del projecte amb la que és en curs, l'activitat que l'espera, els seus projectes i els seus espais de formació |
+| Només està matriculat en espais de formació | Els seus espais de formació |
+| Encara no té res | Tres rutes per començar: les convocatòries, els espais de formació i la comunitat |
+
+La línia de sota la salutació canvia amb cada una de les cinc, i cada secció que pot
+quedar-se buida porta el seu propi estat buit amb una sortida.
+
+**Tipus d'espai.** Quines seccions rep un compte, i a quina targeta cau cada espai,
+surt del camp personalitzat de curs `spacetype`, les sis opcions del qual llegeix el
+tema per la seva clau neutra: `call`, `training`, `project`, `mentoring`, `community`
+i `event`. Un camp de tipus *Llista* desa la **posició** de l'opció, així que les
+opcions noves s'afegeixen al **final** de la llista i mai pel mig: inserir-ne una
+desplaça tots els espais ja classificats.
+
+**El paràmetre.** Pestanya *Escriptori* dels paràmetres del tema: l'**activitat de
+reserves del laboratori**, amb l'`id` que apareix a l'adreça d'aquesta activitat.
+L'escriptori en llegeix les reserves, i mentre valgui zero les seccions i la peça
+del calaix que mostren reserves simplement no hi són.
+
+**Què ha de configurar el lloc un cop.** L'escriptori de Moodle porta quatre blocs
+propis (*Vista general de cursos*, *Línia de temps*, *Calendari* i *Elements
+consultats recentment*), i dos d'ells cauen al centre de la pantalla, sobre les
+seccions del tema. A *Administració del lloc → Aparença → Escriptori per defecte*:
+
+1. Esborrar aquests quatre blocs.
+2. Afegir **Propers esdeveniments** al calaix dret: és el bloc de calendari del
+   nucli, i el tema el reestila fins a la llista de dates del disseny.
+3. Afegir un bloc de **Text** al calaix dret amb el text d'ajuda i contacte, i
+   posar-li títol. Tots dos són més avall, a punt per enganxar a la vista de codi
+   font de l'editor, amb les seves etiquetes d'idioma.
+4. Guardar. Qui ja hagués obert el seu escriptori es queda amb la seva pròpia còpia
+   de la pàgina: els blocs nous li arriben després de *Restablir la pàgina*.
+
+*Els meus mentors*, *Les meves reserves* i *Convocatòries obertes* **no** són blocs
+que calgui afegir: els pinta el tema al calaix amb el mateix marc que un bloc real.
+Ningú els ha de col·locar i, en canvi, el lector no els pot moure, amagar ni
+treure.
+
+Títol d'aquest bloc:
+
+```html
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+```
+
+Contingut d'aquest bloc:
+
+```html
+<p>
+  <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
+  <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
+  <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
+  <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+</p>
+<p>
+  <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
+    <span lang="en" class="multilang">Write to elab@manas.edu.kg</span>
+    <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
+    <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
+    <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+  </a>
+</p>
+```
+
+**Què encara no hi és.** Les fites de l'etapa en curs (el vocabulari no està
+tancat), els missatges de l'escriptori i la cua de reserves pendents d'aprovació.
+
 ## 🧰 Reserva d'equips
 
 El catàleg del Manas Makers Lab és l'activitat *Reserva* de `mod_booking` amb
@@ -408,18 +487,25 @@ per això el pas 2 no és opcional.
    Reserves › Camps personalitzats**: una categoria, un camp de tipus *Llista* amb
    nom curt `equiptype` i una opció per tipus de màquina.
 2. A l'activitat de reserves, afegir-lo als **dos** paràmetres de camps
-   personalitzats del formulari: el d'*opcions de filtre* —és el que escriu
-   `data-equiptype` a cada targeta, que és el que acoloreix el tema, i a més
-   construeix el filtre per tipus— **i** el de *camps que es mostren*, que és el que
-   imprimeix el nom dins la píndola. Tots dos són al formulari de l'activitat, no
-   als paràmetres del lloc.
+   personalitzats del formulari: el d'*opcions de filtre*, que registra el camp com
+   a atribut de dades de la targeta i construeix el filtre per tipus, **i** el de
+   *camps que es mostren*, que és el que posa el valor a la fila. Cap dels dos és
+   opcional, i fallen de manera diferent: només amb el primer no s'escriu mai
+   `data-equiptype` i la banda de color no apareix; només amb el segon s'imprimeix
+   el nom però res no l'acoloreix. Tots dos són al formulari de l'activitat, no als
+   paràmetres del lloc.
 3. **Purgar les memòries cau.** El plugin desa en memòria cau la llista de camps
    personalitzats i no la invalida quan se'n crea o es reanomena un, així que el
    formulari de l'activitat no oferirà un camp acabat de crear fins a la purga.
 
-Ja en aquest formulari: el botó **Reservar** de la targeta només existeix si
-`booknow` és entre els camps que mostra la llista. No hi és per defecte, i sense
-ell cal entrar a la fitxa de l'equip per reservar.
+Un camp de tipus *Llista* desa la **posició** de l'opció triada, no el seu text.
+Una màquina importada des d'un full de càlcul es queda amb el text, i aleshores
+per a la plataforma no té tipus: ni banda, ni nom, i falta al filtre. Cal obrir
+cada màquina importada un cop i triar-ne el tipus al formulari.
+
+El botó **Reservar** de la targeta no necessita cap paràmetre: el plugin afegeix
+`booknow` ell mateix als camps de la llista, i per això no és entre les opcions
+d'aquest formulari.
 
 El nom curt és l'únic paràmetre: és a la primera línia de
 `scss/manaselab/_booking.scss` (`$manaselab-equipment-field`), i els set tipus són
@@ -428,13 +514,31 @@ canviar un to és editar una línia allà. Les **etiquetes de les opcions del ca
 són les claus d'aquest mapa**, així que si es reanomena una etiqueta cal
 actualitzar el mapa.
 
+### Dos paràmetres del lloc i una cadena
+
+- **El títol d'una màquina ha d'obrir a la mateixa pestanya.** *Administració del
+  lloc › Plugins › Mòduls d'activitat › Reserves › Comportament al fer clic al
+  títol d'una opció de reserva* → *Obrir a la mateixa finestra*. Per defecte obre
+  una pestanya nova sense avisar, que en un mòbil sembla que s'ha perdut el
+  catàleg.
+- **L'avís del compte que no pot reservar.** Si es retira *Reservar opcions*
+  (`mod/booking:choose`) al rol d'estudiant a l'activitat, el plugin substitueix el
+  botó pel seu propi missatge, *No right to book*, amb el mateix avís verd que fa
+  servir per a *Reservat*: el tema no els pot distingir per CSS, així que és la
+  redacció la que ha de fer la feina. Escriure qui pot reservar i on demanar accés
+  a **Administració del lloc › Idioma › Personalització d'idioma**, component
+  `mod_booking`, cadenes `bocondcapbookingchoosenotavailable` (al catàleg) i
+  `bocondcapbookingchoosefullnotavailable` (a la fitxa de l'equip). Totes dues
+  s'imprimeixen com a HTML, així que un enllaç `mailto:` a l'adreça institucional
+  funciona.
+
 ### Què no pot fer la versió lliure, i què es configura al seu lloc
 
 | Què es volia | Com es resol aquí |
 |---|---|
 | Una fotografia de la màquina al catàleg | No és possible a la vista de llista de la versió lliure. La imatge de l'opció **sí** que es veu a la fitxa, dins de la descripció. La targeta obre amb una banda de color al seu lloc. |
 | Les paraules *Complet* / *Queden poques places*, o *1 unitat disponible* | Paràmetre de pagament. La versió lliure imprimeix la fracció `reservades/total`, que diu el mateix amb paraules; el tema hi afegeix la icona d'estat per classe. El tema no escriu mai aquest text en CSS: una cadena en una fulla d'estils no es tradueix. |
-| *Temps màxim de reserva* i *Requereix formació* a la targeta | No són camps natius. Dos camps personalitzats més de l'opció, creats i mostrats com `equiptype`, es converteixen en dues píndoles més sense tocar el tema. |
+| *Temps màxim de reserva* i *Requereix formació* a la targeta | No són camps natius. Dos camps personalitzats més de l'opció, creats i mostrats com `equiptype`, surten sols a la targeta, amb la seva icona. Surten com a text, no com a píndoles: el tema enumera les columnes que converteix en píndola, així que un camp nou és una classe més en aquesta llista de `scss/manaselab/_booking.scss`. |
 | Una icona per tipus d'equip a la **fitxa** | El tema pinta icona i to al catàleg, on el tipus va escrit a la fila. A la fitxa el tipus és text pla sense marca pròpia, així que allà tots els tipus comparteixen una icona neutra. |
 | *Les meves reserves* en una altra pàgina del lloc | La pestanya de l'activitat, enllaçada directament: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Els codis curts del plugin necessiten la versió de pagament. |
 | Amagar el logotip del fabricant | Paràmetre de pagament, i es queda visible a propòsit: és l'atribució del programari lliure sobre el qual funciona la plataforma. El tema només li dóna aire i un to discret. |

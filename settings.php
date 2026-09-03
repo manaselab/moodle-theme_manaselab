@@ -76,6 +76,20 @@ if ($ADMIN->fulltree) {
 
     $settings->add($page);
 
+    // Dashboard: what the personal area reads that the theme cannot derive on its own.
+    $page = new admin_settingpage('theme_manaselab_dashboard', get_string('dashboardsettings', 'theme_manaselab'));
+
+    $setting = new admin_setting_configtext(
+        'theme_manaselab/' . manaselab::SETTING_BOOKING_CMID,
+        get_string('dashboard_booking_cmid', 'theme_manaselab'),
+        get_string('dashboard_booking_cmid_desc', 'theme_manaselab'),
+        0,
+        PARAM_INT
+    );
+    $page->add($setting);
+
+    $settings->add($page);
+
     // Institutional footer: what every page of the site shows below the content.
     $page = new admin_settingpage('theme_manaselab_footer', get_string('footersettings', 'theme_manaselab'));
 

@@ -16,6 +16,7 @@
 
 namespace theme_manaselab\output;
 
+use core\context\course as context_course;
 use core\output\named_templatable;
 use core\output\renderable;
 use core\output\renderer_base;
@@ -97,7 +98,13 @@ class login_view implements named_templatable, renderable, templatable {
             // The renderer itself, so the template can print main_content and the standard slots.
             'output' => $output,
             'bodyattributes' => $this->bodyattributes,
-            'sitename' => format_string($SITE->fullname),
+            // The template prints it as the text alternative of the logo and as the brand,
+            // so it arrives unescaped and the template escapes it exactly once.
+            'sitename' => format_string(
+                $SITE->fullname,
+                true,
+                ['context' => context_course::instance(SITEID), 'escape' => false],
+            ),
             'homeurl' => (new url('/'))->out(false),
             'haslogo' => $logourl !== false,
             'logourl' => $logourl === false ? '' : $logourl->out(false),

@@ -2,10 +2,11 @@
 
 All notable changes to this plugin are documented here.
 
-## Unreleased
+## 1.0.0 — 3 September 2026
 
-Scaffolding of the theme. Not published yet: the entries below are consolidated
-into the first release section when 0.1.0 is tagged.
+First release. It is the preproduction milestone of 1 September 2026: the visual
+system, the public front page, sign in and sign up, the dashboard in its five
+variants and the CSS restyling of the booking catalogue.
 
 ### Added
 
@@ -127,7 +128,38 @@ into the first release section when 0.1.0 is tagged.
 - **A third front page setting** — how many learning spaces the band shows, 6 by
   default. This band offers no link to the rest.
 
+- **The project showcase reads real data** — the third band of the front page
+  reads the courses classified as projects, with the stage of the five stage
+  itinerary, the sector and one sentence saying what the team is looking for,
+  from three more course custom fields (`projectstage`, `projectsector`,
+  `projectneed`). Thirteen sectors and five stages, as neutral English keys
+  translated by the theme.
+- **The dashboard, in its five variants** — its own layout on the `mydashboard`
+  key: a column of sections and the right drawer. The variant comes from what
+  the account already has, and each one reads only its own data. Five models
+  (enrolments with their space type, variant, next step, review queue and
+  mentoring) and six components (section, phase track, start card, work row,
+  person row and dark panel).
+- **Three pieces of the theme in the drawer of the dashboard** — my mentors, my
+  bookings and open calls, painted as fake blocks: nobody has to place them and
+  the reader cannot move or remove them.
+- **Bookings of the laboratory on the dashboard** — read through the API of
+  `mod_booking`, never its code. One setting, the booking activity of the
+  laboratory, and nothing is shown until it is set.
+- **CSS restyling of the booking catalogue** — `mod_booking` and
+  `local_wunderbyte_table` are dressed with the visual system from
+  `_booking.scss`, scoped to `.path-mod-booking`, without touching one line of
+  either plugin and without a single `!important`.
+- **A cache of its own for the bands built from courses** (`db/caches.php`) —
+  the front page and the drawer read visible courses only and consult no
+  session, enrolment or role, so one entry serves every reader. It is emptied
+  whenever a course or a category changes, and lives at most five minutes.
+- **Tests of the data layer** — the ten models, the cards and the dashboard have
+  unit tests, and the front page and the dashboard have Behat features of their
+  own.
+
 ### Changed
+
 
 - **The header is configuration, not code.** The theme no longer inserts the four
   platform items into the primary navigation: the `primary_extend` callback and
@@ -145,7 +177,60 @@ into the first release section when 0.1.0 is tagged.
   burger are hidden by CSS while there is no session, since neither custom menu
   items nor the core items can be limited to signed-in users.
 
+### Fixed
+
+- **The manager dashboard belongs to whoever runs the laboratory.** It used to
+  be given to anybody holding a role of the *manager* archetype in any context,
+  so a manager of one course lost their own dashboard and was shown the agenda
+  of the laboratory instead. It now asks for `mod/booking:updatebooking` on the
+  booking activity, or for a manager role at the level of the site.
+- **The address of a mentor follows the preference of the mentor.** The drawer
+  used to offer a way to write to every teacher of the project regardless of
+  their *Email display* setting. It now shows the address only when the mentor
+  publishes it, or publishes it to the members of the space and the reader is
+  one of them, or the reader holds `moodle/course:useremail`.
+- **Names are escaped once.** A course, an activity or a piece of equipment
+  whose name carries an ampersand used to reach the page as `&amp;`, because the
+  output of `format_string()` was escaped a second time by the template.
+- **The work waiting to be reviewed is the work waiting to be graded.** The
+  review queue used to count every submission, graded or not, which also marked
+  a project as *waiting for review* when there was nothing left to do.
+- **Your bookings are the ones still to come.** The section and the drawer piece
+  used to show the six oldest bookings of the account instead of the next ones.
+- **Today in the laboratory shows bookings.** It used to list every slot
+  published for the day, booked or not, under a heading that said otherwise.
+- **The content of the front page and of the dashboard is inside the main
+  landmark.** Both templates carry their own `main` element, so the bands and
+  the sections are no longer outside every landmark of the page.
+- **The language menu can be walked with the arrow keys**, which needs the
+  `dropdown-item` class Bootstrap looks for.
+- **This month and news sit side by side.** The band put its two blocks one above
+  the other on a wide screen. Moodle adds the target of the skip link of each
+  block, an empty span, next to the block itself, and each of those spans was
+  taking a cell of the two column grid. They are out of the flow now, and they are
+  still the anchor the skip link jumps to.
+
+### Performance
+
+- The front page used to read **every course of the site** on every request,
+  with its summary and its custom fields, and to count the activities of every
+  learning space before cutting the band. It now reads through the cache above,
+  orders and cuts first, and only then counts activities.
+- The dashboard used to repeat that same full reading on every load, for the
+  open calls of the drawer.
+- The roles of the site are read once per request instead of once per space, the
+  review queue inspects ten activities instead of twenty, and the six global
+  `!important` of the page surface are gone.
+
 ### Notes
+
+- **Two settings of the site the platform does not work without**, neither of them
+  part of the theme: *Site home page* (`enablemyhome`), which Moodle 5.2 ships
+  **off** and which has to be **on** or the public front page redirects every
+  visitor to the log-in form; and *Force users to log in* (`forcelogin`), which
+  Moodle 5.2 ships **on** and which has to be **off** or nothing of the front page
+  is public. Both are in the README.
+
 
 - Requires Moodle 5.2 (supported: 5.2 only). Purge the caches after installing.
 - The theme stores no personal data and adds no capability, database table or
@@ -174,8 +259,6 @@ into the first release section when 0.1.0 is tagged.
   string, so `core_calendar/upcoming_mini` is overridden to put the day and the
   month where the activity icon was. It is the only template of the core the theme
   overrides, and it changes nothing but that element.
-- The project showcase band still ships with an empty array: its data layer is a
-  separate piece of work, so it shows its empty state.
 - `spacelangs` is a short text field, not a multi-select: Moodle has no
   multi-select course field type. A key the theme does not know is dropped, so a
   typo takes that language off the card and leaves the rest. A drop-down menu

@@ -36,6 +36,8 @@
     * hasimage - Whether the project has an image.
     * imageurl - Address of the image.
     * imagealt - Text alternative of the image, empty when decorative.
+    * hasrole - Whether the card says how the reader relates to the project.
+    * role - HTML of that tag, already rendered.
 
     Example context (json):
     {
@@ -66,11 +68,14 @@
                 <div>{{{ stage }}}</div>
             {{/hasstage}}
         {{/hasimage}}
+        {{#hasrole}}
+            <div class="manaselab-card__role">{{{ role }}}</div>
+        {{/hasrole}}
         <h3 class="manaselab-card__title">
-            {{#url}}<a href="{{ url }}">{{title}}</a>{{/url}}
-            {{^url}}{{title}}{{/url}}
+            {{#url}}<a href="{{ url }}">{{{ title }}}</a>{{/url}}
+            {{^url}}{{{ title }}}{{/url}}
         </h3>
-        {{#need}}<p class="manaselab-card__text clamp-2">{{.}}</p>{{/need}}
+        {{#need}}<p class="manaselab-card__text clamp-2">{{{ . }}}</p>{{/need}}
     </div>
     {{#hassector}}
         <div class="manaselab-card__footer">{{{ sector }}}</div>

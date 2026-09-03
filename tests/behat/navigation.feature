@@ -8,15 +8,19 @@ Feature: Header of the Manas E-Lab theme
   # are custom menu items of the site, not code of the theme, so they are not
   # asserted here. What this feature covers is what the theme itself adds.
 
-  # The two scenarios that assert the language menu need the Behat build to carry
-  # a second language pack: on a site with a single translation the core exports
-  # no menu, and the menu of the theme is built on that same answer, so nothing is
-  # printed for anybody.
+  # The language menu itself is not asserted here. It only exists on a site with
+  # more than one translation, and a Behat run has one; what is asserted is that
+  # the copy the core prints in the bar stays empty, which is what the theme does
+  # to it. Who gets a menu, and what each row carries, is covered by the unit
+  # tests of \theme_manaselab\output\components\language_menu and of
+  # core_renderer::navbar_plugin_output(), which can fake a second translation.
 
   Background:
     Given the following config values are set as admin:
       | theme        | manaselab |
       | registerauth | email     |
+      | forcelogin   | 0         |
+      | enablemyhome | 1         |
     And the following "users" exist:
       | username | firstname | lastname | email              |
       | member   | Aida      | Nurlan   | member@example.com |
@@ -25,7 +29,6 @@ Feature: Header of the Manas E-Lab theme
     When I am on site homepage
     Then "Create new account" "link" should exist in the ".manaselab-navbar-signup" "css_element"
     And I should see "Log in" in the "#usernavigation" "css_element"
-    And ".manaselab-lang" "css_element" should exist in the "#usernavigation" "css_element"
     And ".langmenu" "css_element" should not exist
 
   @javascript
@@ -45,7 +48,6 @@ Feature: Header of the Manas E-Lab theme
     Given I log in as "member"
     When I am on site homepage
     Then ".manaselab-navbar-signup" "css_element" should not exist
-    And ".manaselab-lang" "css_element" should exist in the "#usernavigation" "css_element"
     And ".langmenu" "css_element" should not exist
 
   Scenario: With registration closed the account button disappears

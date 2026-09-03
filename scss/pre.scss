@@ -116,6 +116,7 @@ $manaselab-space-13: 96px;
 
 $manaselab-container-max: 1200px;
 $manaselab-container-prose: 720px;
+$manaselab-container-dashboard: 760px;
 $manaselab-viewport-min: 320px;
 $manaselab-grid-gap: $manaselab-space-5;
 
@@ -327,6 +328,7 @@ $navbar-height: 80px;
 
     --manaselab-container-max: #{$manaselab-container-max};
     --manaselab-container-prose: #{$manaselab-container-prose};
+    --manaselab-container-dashboard: #{$manaselab-container-dashboard};
     --manaselab-viewport-min: #{$manaselab-viewport-min};
     --manaselab-grid-gap: #{$manaselab-grid-gap};
 

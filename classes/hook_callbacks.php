@@ -17,6 +17,12 @@
 namespace theme_manaselab;
 
 use core\hook\output\before_http_headers;
+use theme_manaselab\models\call;
+use theme_manaselab\models\course_fields;
+use theme_manaselab\models\enrolment;
+use theme_manaselab\models\mentoring;
+use theme_manaselab\models\reservation;
+use theme_manaselab\output\drawer_blocks;
 
 /**
  * Hook callbacks of the Manas E-Lab theme.
@@ -56,5 +62,35 @@ class hook_callbacks {
         if ($page->pagelayout !== 'login' && in_array($page->pagetype, self::SIGNIN_PAGETYPES, true)) {
             $page->set_pagelayout('login');
         }
+
+        if ($page->pagelayout === 'mydashboard' && isloggedin() && !isguestuser()) {
+            self::add_drawer_blocks($hook);
+        }
+    }
+
+    /**
+     * Adds the pieces of the theme to the right drawer of the dashboard.
+     *
+     * This is where those pieces read their data. It has to happen before the
+     * layout asks the core for the blocks of the region, which is the moment the
+     * core closes it for good (lib/blocklib.php:612-616).
+     *
+     * @param  before_http_headers $hook The output hook.
+     * @return void
+     */
+    private static function add_drawer_blocks(before_http_headers $hook): void {
+        global $USER;
+
+        $userid = (int) $USER->id;
+        $limit = manaselab::DASHBOARD_LIMIT;
+        $projects = enrolment::find_by_type($userid, course_fields::TYPE_PROJECT, 1);
+        $mentors = $projects === [] ? [] : mentoring::find_mentors_of($projects[0]->courseid, $limit);
+
+        drawer_blocks::inject(
+            $hook->renderer,
+            $mentors,
+            reservation::find_of_user($userid, $limit),
+            array_slice(call::find_published(manaselab::get_frontpage_call_states()), 0, $limit),
+        );
     }
 }

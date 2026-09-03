@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/list_row
+
+    One row of a list of work of the dashboard.
+
+    Context variables required for this template:
+    * title - Heading of the row.
+    * lines - Lines under the heading, in reading order.
+    * hasstate - Whether the row carries a state.
+    * state - HTML of the state pill, already rendered.
+    * haschip - Whether the row opens with a chip.
+    * chip - Text of that chip.
+    * hasicon - Whether the row opens with an icon.
+    * icon - Font Awesome classes of that icon.
+    * hasaction - Whether the row offers an action.
+    * actionlabel - Label of that action.
+    * actionurl - Target of that action.
+
+    Example context (json):
+    {
+        "title": "Creality K2 3D Printer",
+        "lines": ["Wednesday, 9 September 2026 · 11:00-13:00", "Makerspace · Ground floor, Bay B"],
+        "hasstate": true,
+        "state": "<span>Confirmed</span>",
+        "haschip": false,
+        "chip": "",
+        "hasicon": false,
+        "icon": "",
+        "hasaction": false,
+        "actionlabel": "",
+        "actionurl": null
+    }
+}}
+<div class="manaselab-row">
+    {{#haschip}}
+        <p class="manaselab-row__chip">{{chip}}</p>
+    {{/haschip}}
+    {{#hasicon}}
+        <span class="manaselab-row__icon">
+            <i class="{{icon}}" aria-hidden="true"></i>
+        </span>
+    {{/hasicon}}
+    <div class="manaselab-row__body">
+        <p class="manaselab-row__title">{{{ title }}}</p>
+        {{#lines}}
+            <p class="manaselab-row__line">{{{ . }}}</p>
+        {{/lines}}
+    </div>
+    <div class="manaselab-row__aside">
+        {{#hasstate}}{{{ state }}}{{/hasstate}}
+        {{#hasaction}}
+            <a class="btn btn-outline-primary btn-sm" href="{{ actionurl }}">{{actionlabel}}</a>
+        {{/hasaction}}
+    </div>
+</div>

@@ -52,6 +52,12 @@ class manaselab {
     /** @var string Address the institutional footer offers when the setting is left alone. */
     public const DEFAULT_CONTACT_EMAIL = 'elab@manas.edu.kg';
 
+    /** @var int How many items one section of the dashboard shows at most. */
+    public const DASHBOARD_LIMIT = 6;
+
+    /** @var int How many rows a list of work of the dashboard shows at most. */
+    public const DASHBOARD_ROWS = 10;
+
     /** @var string[] Social networks the front page footer can link to, in display order. */
     public const SOCIAL_NETWORKS = ['facebook', 'instagram', 'linkedin', 'youtube'];
 
@@ -69,6 +75,9 @@ class manaselab {
 
     /** @var string Setting that holds how many projects the showcase of the front page shows. */
     public const SETTING_PROJECT_LIMIT = 'frontpage_project_limit';
+
+    /** @var string Setting that holds the booking activity of the laboratory the dashboard reads. */
+    public const SETTING_BOOKING_CMID = 'dashboard_booking_cmid';
 
     /**
      * The configured target of one of the areas of the platform.
@@ -242,6 +251,17 @@ class manaselab {
         $limit = (int) get_config(self::COMPONENT, self::SETTING_PROJECT_LIMIT);
 
         return $limit > 0 ? $limit : project::DEFAULT_LIMIT;
+    }
+
+    /**
+     * The booking activity of the laboratory the dashboard reads its bookings from.
+     *
+     * @return int|null The course module identifier, or null when the site has not set it.
+     */
+    public static function get_dashboard_booking_cmid(): ?int {
+        $cmid = (int) get_config(self::COMPONENT, self::SETTING_BOOKING_CMID);
+
+        return $cmid > 0 ? $cmid : null;
     }
 
     /**

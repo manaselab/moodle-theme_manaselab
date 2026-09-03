@@ -95,33 +95,75 @@ class space {
      * @return self[]        The spaces, or nothing when the site has not created the field.
      */
     public static function find_by_type(string $type, int $limit = self::DEFAULT_LIMIT): array {
-        $wanted = course_fields::get_option_value(course_fields::SPACE_TYPE, $type);
-
-        if ($wanted === null || $limit < 1) {
+        if ($limit < 1) {
             return [];
         }
 
-        $spaces = [];
-        foreach (course_fields::get_courses() as $course) {
+        return course_fields::cached(
+            "spaces_{$type}_{$limit}",
+            static fn(): array => self::query($type, $limit),
+        );
+    }
+
+    /**
+     * Reads the spaces of one kind from the courses of the site.
+     *
+     * The band is ordered before it is cut, and only the cards that survive the cut
+     * are built: counting the units of a course reads its activities, which is the
+     * most expensive thing this model does and is wasted on a course nobody sees.
+     *
+     * @param  string $type  Option of the space type field.
+     * @param  int    $limit How many spaces the band shows.
+     * @return self[]        The spaces, in reading order.
+     */
+    private static function query(string $type, int $limit): array {
+        $wanted = course_fields::get_option_value(course_fields::SPACE_TYPE, $type);
+
+        if ($wanted === null) {
+            return [];
+        }
+
+        $courses = course_fields::get_courses();
+        $names = [];
+        $fields = [];
+
+        foreach ($courses as $course) {
             $values = course_fields::get_values($course);
 
             if (!$course->visible || (int) ($values[course_fields::SPACE_TYPE] ?? 0) !== $wanted) {
                 continue;
             }
 
+            $names[$course->id] = self::sort_name($course);
+            $fields[$course->id] = $values;
+        }
+
+        core_collator::asort($names);
+
+        $spaces = [];
+        foreach (array_slice(array_keys($names), 0, $limit) as $courseid) {
+            $course = $courses[$courseid];
             $spaces[] = new self(
                 courseid: (int) $course->id,
                 name: (string) $course->fullname,
                 summary: (string) $course->summary,
                 summaryformat: (int) $course->summaryformat,
                 units: self::count_units($course),
-                languages: self::read_languages($values[course_fields::SPACE_LANGS] ?? null),
+                languages: self::read_languages($fields[$courseid][course_fields::SPACE_LANGS] ?? null),
             );
         }
 
-        core_collator::asort_objects_by_method($spaces, 'get_name');
+        return $spaces;
+    }
 
-        return array_slice(array_values($spaces), 0, $limit);
+    /**
+     * The name a course is ordered by, which is the one the card prints.
+     *
+     * @param  core_course_list_element $course The course.
+     * @return string                           The full name, filtered in its own context.
+     */
+    private static function sort_name(core_course_list_element $course): string {
+        return format_string($course->fullname, true, ['context' => context_course::instance($course->id)]);
     }
 
     /**

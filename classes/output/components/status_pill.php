@@ -56,6 +56,20 @@ class status_pill implements named_templatable, renderable, templatable {
         'stage5_consolidation' => ['success', 'fa-solid fa-chart-line'],
     ];
 
+    /** @var array<string, array{0: string, 1: string}> How a project is doing: tone and icon per state. */
+    private const HEALTH_STATES = [
+        'justcreated' => ['neutral', 'fa-regular fa-circle'],
+        'ontrack' => ['success', 'fa-solid fa-circle-check'],
+        'waitingreview' => ['review', 'fa-solid fa-triangle-exclamation'],
+    ];
+
+    /** @var array<string, array{0: string, 1: string}> States of a piece of work: tone and icon per state. */
+    private const TASK_STATES = [
+        'toreview' => ['review', 'fa-solid fa-arrow-up'],
+        'scheduled' => ['info', 'fa-solid fa-clock'],
+        'confirmed' => ['success', 'fa-solid fa-circle-check'],
+    ];
+
     /** @var array<string, array{0: string, 1: string}> Call states: tone and icon per state. */
     private const CALL_STATES = [
         'draft' => ['neutral', 'fa-solid fa-pen-ruler'],
@@ -124,6 +138,30 @@ class status_pill implements named_templatable, renderable, templatable {
      */
     public static function for_project_stage(string $stage, bool $block = false): self {
         return self::from_vocabulary(self::PROJECT_STAGES, 'project', $stage, $block);
+    }
+
+    /**
+     * The pill that says how a project the reader mentors is doing.
+     *
+     * @param  string $state justcreated, ontrack or waitingreview.
+     * @param  bool   $block Whether the pill takes the full width of its container.
+     * @return self
+     * @throws coding_exception If the state is not part of the vocabulary.
+     */
+    public static function for_health_state(string $state, bool $block = false): self {
+        return self::from_vocabulary(self::HEALTH_STATES, 'health', $state, $block);
+    }
+
+    /**
+     * The pill of one state of a piece of work of the dashboard.
+     *
+     * @param  string $state toreview, scheduled or confirmed.
+     * @param  bool   $block Whether the pill takes the full width of its container.
+     * @return self
+     * @throws coding_exception If the state is not part of the vocabulary.
+     */
+    public static function for_task_state(string $state, bool $block = false): self {
+        return self::from_vocabulary(self::TASK_STATES, 'task', $state, $block);
     }
 
     /**
