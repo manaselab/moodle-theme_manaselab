@@ -374,6 +374,20 @@ $manaselab-equipment-types: (
     border-radius: var(--manaselab-radius-pill);
 }
 
+.path-mod-booking .wunderbyte-table-list .bookings:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .minanswers:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .dayofweektime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .location:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .institution:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .responsiblecontact:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .bookingopeningtime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .bookingclosingtime:has(> span[style*="display:none"]),
+.path-mod-booking .wunderbyte-table-list .showdates:has(> span[style*="display:none"]) {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+}
+
 .path-mod-booking .mod-booking-row .teacher,
 .path-mod-booking .mod-booking-row > div > span[class] {
     font-size: var(--manaselab-fs-300);
