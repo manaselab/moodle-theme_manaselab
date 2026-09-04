@@ -68,7 +68,15 @@
     box-shadow: var(--manaselab-shadow-1);
 }
 
+.drawer.drawer-right .block > .card-body > .d-flex:has(> .card-title) {
+    margin-inline: calc(var(--manaselab-space-5) * -1);
+    padding-inline: var(--manaselab-space-5);
+    padding-block-end: var(--manaselab-space-4);
+    border-block-end: 1px solid var(--manaselab-neutral-100);
+}
+
 .drawer.drawer-right .block .card-title {
+    margin-block-end: 0;
     font-size: var(--manaselab-fs-500);
 }
 

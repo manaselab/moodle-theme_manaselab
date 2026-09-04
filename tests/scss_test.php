@@ -182,6 +182,23 @@ final class scss_test extends advanced_testcase {
     }
 
     /**
+     * The phase track of the dashboard reads down on a phone and across from the medium breakpoint up.
+     */
+    public function test_scss_turns_the_phase_track_vertical_on_small_screens(): void {
+        $this->resetAfterTest();
+
+        $css = $this->get_theme_css();
+
+        $this->assertStringContainsString('.manaselab-phase{position:relative;display:grid;', $css);
+        $this->assertStringContainsString('.manaselab-phase:not(:last-child)::before{position:absolute;', $css);
+        $this->assertMatchesRegularExpression(
+            '/@media \(min-width:768px\)\{[^@]*\.manaselab-phase\{display:flex/',
+            $css,
+            'The horizontal phase track does not reach the compiled CSS inside the medium media query',
+        );
+    }
+
+    /**
      * The eight subset faces are declared and point at the theme's own font files.
      */
     public function test_scss_declares_the_self_hosted_faces(): void {

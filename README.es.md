@@ -296,6 +296,16 @@ Si está desactivado no falla nada ni avisa nadie: el bloque pinta **todas** las
 versiones seguidas, así que el titular del héroe de la portada pública se lee
 cinco veces del tirón. Es un fallo silencioso y muy visible a la vez.
 
+**Y tiene que aplicarse a cabeceras, no solo a contenido.** En la columna
+*Aplicar a* de esa misma página, elige *Contenido y encabezados*. El **título** de
+un bloque pasa por `format_string()`, que solo lanza los filtros marcados para
+cabeceras, así que con el ajuste por defecto el título del bloque de ayuda del
+escritorio saca sus cinco versiones pegadas en una sola línea. Medido en el sitio
+de desarrollo, con el filtro activo solo para contenido:
+`Need help?Нужна помощь?Жардам керекпи?…`. El **cuerpo** de un bloque pasa por
+`format_text()` y se filtra de las dos formas, y por eso las bandas de la portada
+salen bien mientras un título no.
+
 Las cadenas del tema (`lang/`) y los elementos de menú personalizados de la
 cabecera no dependen de este filtro: tienen su propio mecanismo de idioma.
 
@@ -423,17 +433,18 @@ ocultarlos ni quitarlos.
 Título de ese bloque:
 
 ```html
-<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span><span lang="es" class="multilang">¿Necesitas ayuda?</span>
 ```
 
 Contenido de ese bloque:
 
 ```html
-<p>
+<p class="manaselab-fs-200 text-body-secondary">
   <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
   <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
   <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
   <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+  <span lang="es" class="multilang">Una sola dirección para todo: acceso, reservas y candidaturas. El equipo del hub responde en un máximo de dos días laborables.</span>
 </p>
 <p>
   <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
@@ -441,9 +452,17 @@ Contenido de ese bloque:
     <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
     <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
     <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+    <span lang="es" class="multilang">Escribe a elab@manas.edu.kg</span>
   </a>
 </p>
 ```
+
+Las dos clases del primer párrafo son la letra pequeña atenuada del diseño: la
+escala de tamaños del tema y el gris atenuado de Bootstrap, que el tema retiñe.
+La raya bajo el título la pinta el tema en todos los bloques del cajón, así que el
+HTML que se pega no la trae. El bloque se lee en cinco idiomas: quien navegue en
+catalán ve el inglés, porque el filtro multiidioma cae en la primera versión del
+grupo.
 
 **Lo que todavía no está.** Los hitos de la etapa en curso (el vocabulario no está
 cerrado), los mensajes del escritorio y la cola de reservas pendientes de
