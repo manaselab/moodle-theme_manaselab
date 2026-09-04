@@ -297,6 +297,16 @@ Si està desactivat no falla res ni avisa ningú: el bloc pinta **totes** les
 versions seguides, així que el titular de l'heroi de la portada pública es
 llegeix cinc vegades seguides. És una fallada silenciosa i molt visible alhora.
 
+**I s'ha d'aplicar a capçaleres, no només a contingut.** A la columna *Aplicar a*
+d'aquesta mateixa pàgina, tria *Contingut i encapçalaments*. El **títol** d'un bloc
+passa per `format_string()`, que només llança els filtres marcats per a capçaleres,
+així que amb l'ajust per defecte el títol del bloc d'ajuda de l'escriptori treu les
+seves cinc versions enganxades en una sola línia. Mesurat al lloc de
+desenvolupament, amb el filtre actiu només per a contingut:
+`Need help?Нужна помощь?Жардам керекпи?…`. El **cos** d'un bloc passa per
+`format_text()` i es filtra de les dues maneres, i per això les bandes de la
+portada surten bé mentre un títol no.
+
 Les cadenes del tema (`lang/`) i els elements de menú personalitzats de la
 capçalera no depenen d'aquest filtre: tenen el seu propi mecanisme d'idioma.
 
@@ -423,17 +433,18 @@ treure.
 Títol d'aquest bloc:
 
 ```html
-<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span><span lang="es" class="multilang">¿Necesitas ayuda?</span>
 ```
 
 Contingut d'aquest bloc:
 
 ```html
-<p>
+<p class="manaselab-fs-200 text-body-secondary">
   <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
   <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
   <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
   <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+  <span lang="es" class="multilang">Una sola dirección para todo: acceso, reservas y candidaturas. El equipo del hub responde en un máximo de dos días laborables.</span>
 </p>
 <p>
   <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
@@ -441,9 +452,17 @@ Contingut d'aquest bloc:
     <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
     <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
     <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+    <span lang="es" class="multilang">Escribe a elab@manas.edu.kg</span>
   </a>
 </p>
 ```
+
+Les dues classes del primer paràgraf són la lletra petita atenuada del disseny:
+l'escala de mides del tema i el gris atenuat de Bootstrap, que el tema retenyeix.
+La ratlla sota el títol la pinta el tema a tots els blocs del calaix, així que
+l'HTML que es pega no la porta. El bloc es llegeix en cinc idiomes: qui navegui
+en català veu l'anglès, perquè el filtre multiidioma cau en la primera versió
+del grup.
 
 **Què encara no hi és.** Les fites de l'etapa en curs (el vocabulari no està
 tancat), els missatges de l'escriptori i la cua de reserves pendents d'aprovació.

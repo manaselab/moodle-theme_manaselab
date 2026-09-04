@@ -307,6 +307,15 @@ If it is off nothing breaks and nothing warns: the block prints **every** versio
 one after the other, so the hero headline of the public front page reads five
 times in a row. It is a silent failure and a very visible one.
 
+**And it has to apply to headings, not only to content.** In the *Apply to* column
+of that same page, pick *Content and headings*. A block **title** goes through
+`format_string()`, which runs only the filters marked for headings, so with the
+default setting the title of the help block of the dashboard prints its five
+versions glued into a single line. Measured on the development site, whose filter
+was on for content only: `Need help?Нужна помощь?Жардам керекпи?…`. The **body** of
+a block goes through `format_text()` and is filtered either way, which is why the
+bands of the front page look right while a title does not.
+
 The strings of the theme (`lang/`) and the custom menu items of the header do not
 depend on this filter; they have their own language mechanism.
 
@@ -446,17 +455,18 @@ them, and in exchange the reader cannot move, hide or remove them.
 Title of that block:
 
 ```html
-<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span>
+<span lang="en" class="multilang">Need help?</span><span lang="ru" class="multilang">Нужна помощь?</span><span lang="ky" class="multilang">Жардам керекпи?</span><span lang="tr" class="multilang">Yardım mı gerekiyor?</span><span lang="es" class="multilang">¿Necesitas ayuda?</span>
 ```
 
 Content of that block:
 
 ```html
-<p>
+<p class="manaselab-fs-200 text-body-secondary">
   <span lang="en" class="multilang">One address for everything: access, bookings, applications. The hub team answers within two working days.</span>
   <span lang="ru" class="multilang">Один адрес для всего: доступ, бронирования, заявки. Команда хаба отвечает в течение двух рабочих дней.</span>
   <span lang="ky" class="multilang">Бардыгы үчүн бир дарек: кирүү, брондоо, арыздар. Хабдын командасы эки жумуш күнүнүн ичинде жооп берет.</span>
   <span lang="tr" class="multilang">Her şey için tek adres: erişim, rezervasyonlar, başvurular. Merkez ekibi iki iş günü içinde yanıtlar.</span>
+  <span lang="es" class="multilang">Una sola dirección para todo: acceso, reservas y candidaturas. El equipo del hub responde en un máximo de dos días laborables.</span>
 </p>
 <p>
   <a class="btn btn-outline-primary btn-sm" href="mailto:elab@manas.edu.kg">
@@ -464,9 +474,17 @@ Content of that block:
     <span lang="ru" class="multilang">Написать на elab@manas.edu.kg</span>
     <span lang="ky" class="multilang">elab@manas.edu.kg дарегине жазыңыз</span>
     <span lang="tr" class="multilang">elab@manas.edu.kg adresine yazın</span>
+    <span lang="es" class="multilang">Escribe a elab@manas.edu.kg</span>
   </a>
 </p>
 ```
+
+The two classes on the first paragraph are the small muted print of the design:
+the size scale of the theme and the muted colour of Bootstrap, which the theme
+retints. The divider under the title is painted by the theme for every block of
+the drawer, so the HTML that is pasted does not carry it. The block reads in five
+languages: whoever browses in Catalan gets the English, because the multilang
+filter falls back to the first version of the group.
 
 **What is not there yet.** The milestones of the current stage (the vocabulary is
 not closed), the messages of the dashboard, and the queue of bookings waiting for

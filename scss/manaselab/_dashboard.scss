@@ -132,38 +132,39 @@ body.pagelayout-mydashboard #page-content {
 
 .manaselab-phases {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: var(--manaselab-space-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--manaselab-space-5);
     margin-block-end: 0;
 }
 
 .manaselab-phase {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--manaselab-space-2);
-    align-items: center;
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--manaselab-space-4);
+    row-gap: var(--manaselab-space-1);
+    align-items: start;
+    text-align: start;
 }
 
-.manaselab-phase:not(:first-child)::before {
+.manaselab-phase:not(:last-child)::before {
     position: absolute;
-    inset-block-start: 11px;
-    inset-inline-end: 50%;
-    width: calc(100% + var(--manaselab-space-4));
-    height: 2px;
+    inset-block-start: 24px;
+    inset-inline-start: 11px;
+    width: 2px;
+    height: calc(100% + var(--manaselab-space-5) - 24px);
     content: "";
     background-color: var(--manaselab-neutral-200);
 }
 
-.manaselab-phase--done:not(:first-child)::before,
-.manaselab-phase--current:not(:first-child)::before {
+.manaselab-phase--done:not(:last-child)::before {
     background-color: var(--manaselab-green-600);
 }
 
 .manaselab-phase__marker {
     position: relative;
     z-index: 1;
+    grid-row: span 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -212,6 +213,28 @@ body.pagelayout-mydashboard #page-content {
 
 .manaselab-phase--current .manaselab-phase__state {
     color: var(--manaselab-amber-600);
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-phases {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: var(--manaselab-space-4);
+    }
+
+    .manaselab-phase {
+        display: flex;
+        flex-direction: column;
+        gap: var(--manaselab-space-2);
+        align-items: center;
+        text-align: center;
+    }
+
+    .manaselab-phase:not(:last-child)::before {
+        inset-block-start: 11px;
+        inset-inline-start: 50%;
+        width: calc(100% + var(--manaselab-space-4));
+        height: 2px;
+    }
 }
 
 .manaselab-card__role {
