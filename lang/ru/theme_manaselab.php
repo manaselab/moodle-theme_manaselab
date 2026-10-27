@@ -31,6 +31,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['accessibility_url'] = 'URL заявления о доступности';
 $string['accessibility_url_desc'] = 'Страница с заявлением о доступности сайта, ссылка на которую стоит в подвале главной страницы. Оставьте пустым, чтобы скрыть ссылку.';
+// Accessibility, 1.2.0: draft translation, pending review.
+$string['booking_search_label'] = 'Поиск по каталогу';
 $string['card_call_action'] = 'Читать конкурс';
 $string['card_call_action_name'] = 'Читать конкурс: {$a}';
 $string['card_call_closes'] = 'Закрывается {$a}';
@@ -192,6 +194,19 @@ $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'Тема Manas E-Lab не хранит никаких персональных данных пользователей.';
 $string['privacy_url'] = 'URL политики конфиденциальности';
 $string['privacy_url_desc'] = 'Страница с политикой конфиденциальности сайта, ссылка на которую стоит в подвале главной страницы. Оставьте пустым, чтобы скрыть ссылку.';
+// Project header: draft translation, pending review.
+$string['projectheader_edit'] = 'Редактировать мой проект'; // Draft, 1.2.0.
+$string['projectheader_eyebrow'] = 'Пространство проекта';
+$string['projectheader_mentors'] = 'Наставники';
+$string['projectheader_mentors_empty'] = 'Наставник пока не назначен. Команда хаба назначит его после регистрации проекта.';
+$string['projectheader_nextstep_none'] = 'Сейчас вас ничего не ждёт.';
+$string['projectheader_progress'] = 'Ваш прогресс';
+$string['projectheader_sector'] = 'Сектор';
+$string['projectheader_stage'] = 'Этап';
+$string['projectheader_stage_empty'] = 'Этап пока не указан';
+$string['projectheader_team'] = 'Команда';
+$string['projectheader_team_all'] = 'Вся команда';
+$string['projectheader_team_empty'] = 'В команде пока никого нет.';
 $string['region-manaselab-about'] = 'Главная страница: что такое Manas E-Lab';
 $string['region-manaselab-hero'] = 'Главная страница: баннер';
 $string['region-manaselab-news'] = 'Главная страница: этот месяц и новости';
@@ -213,6 +228,13 @@ $string['social_instagram'] = 'Instagram';
 $string['social_linkedin'] = 'LinkedIn';
 $string['social_url_desc'] = 'Адрес профиля проекта в {$a}, ссылка на который стоит в подвале главной страницы. Оставьте пустым, чтобы скрыть ссылку.';
 $string['social_youtube'] = 'YouTube';
+// Space types: draft translation, pending review.
+$string['spacetype_call'] = 'Конкурс';
+$string['spacetype_community'] = 'Сообщество';
+$string['spacetype_event'] = 'Мероприятие';
+$string['spacetype_mentoring'] = 'Наставничество';
+$string['spacetype_project'] = 'Проект';
+$string['spacetype_training'] = 'Обучение';
 $string['state_call_archived'] = 'В архиве';
 $string['state_call_closed'] = 'Закрыт';
 $string['state_call_draft'] = 'Черновик';

@@ -136,6 +136,8 @@ class frontpage_view implements named_templatable, renderable, templatable {
             'heading' => get_string('frontpage_heading', manaselab::COMPONENT),
             'hashero' => $heroblocks !== '',
             'heroblocks' => $heroblocks,
+            // When the hero brings its own visible h1, the hidden one steps aside.
+            'herohasheading' => preg_match('/<h1[\s>]/i', $heroblocks) === 1,
             'hasabout' => $aboutblocks !== '',
             'aboutblocks' => $aboutblocks,
             'hasnews' => $newsblocks !== '',

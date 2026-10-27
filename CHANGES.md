@@ -2,6 +2,154 @@
 
 All notable changes to this plugin are documented here.
 
+## 1.2.0 — 26 October 2026
+
+The fixes of the accessibility audit of task 24 (`AUDITORIA-ACCESIBILIDAD.md`)
+whose proposal was the theme, and the button to edit a project (P-071).
+
+### Added
+
+- **Edit my project** — the header of a project carries a button to
+  `/local/manaselabproject/edit.php?courseid=<id>` for whoever holds
+  `local/manaselabproject:editproject` in the course, which the site gives to the
+  project lead. Without the plugin, or without its capability, there is no button
+  and nothing else changes: the renderer checks the component directory and the
+  capability before asking for it. The link is built by the theme because the
+  copy of the project template does not rewrite links to local plugins, and on a
+  phone the course menu is out of sight (P-071).
+- **`theme_manaselab/a11y`**, a small AMD module that adds attributes to markup
+  the theme does not own, without overriding a template or changing a value:
+  - on the sign-up form of the core, `type="email"`, `inputmode` and
+    `autocomplete` for the purpose of each field (`given-name`, `family-name`,
+    `email`, `username`, `new-password`, `address-level2`, `country`), and the
+    password rules tied to the password with `aria-describedby`. The form keeps
+    the validation of Moodle (`novalidate`), not that of the browser (A-17);
+  - on the pages of `mod_booking`, an accessible name for the search field of
+    `local_wunderbyte_table`, which only had a placeholder. Fields the table draws
+    later are labelled as they appear (A-07).
+- **Strings** — `booking_search_label` and `projectheader_edit` in `en` and `es`;
+  `ca`, `ru`, `ky` and `tr` are draft translations, marked as such.
+- **`manaselab::is_dashboard()`**, the one test of whether a page is the
+  dashboard, used by the layout, the hook and the renderer.
+
+### Fixed
+
+- **Messages painted the whole dashboard (A-01).** `message/index.php` uses the
+  `mydashboard` layout too, and the theme gave that layout to the dashboard: the
+  greeting, the next step and the projects came first and the chat 1,500 pixels
+  below, under an h1 «Welcome back». The dashboard is now painted only on page
+  type `my-index`; every other page on that layout gets the drawers layout of
+  Boost, keeps the main landmark of the core and reads none of the data of the
+  dashboard. The pieces of the drawer follow the same rule.
+- **Floating buttons covered content on a phone (A-02).** Below 768 pixels Boost
+  pins the toggles of the course index and of the block drawer to the bottom of
+  the viewport, and shows the help button of the footer from 576 pixels; the
+  three sat on top of text and action buttons. Of the options of the audit, the
+  theme takes the simplest that cannot overlap anything: the toggles go back into
+  the flow, as a row of their own at the top of the content, and the help button
+  is hidden in favour of the footer content it opens, which Boost already prints
+  in place on narrow screens. Moving the toggles into the navbar would need the
+  navbar template of Boost overridden, and a lateral margin of 56 pixels would
+  take 112 of the 375 pixels of a phone on every page. The price is that the
+  toggles do not follow the scroll: to open a drawer the reader goes back to the
+  top of the page. CSS only, in `_a11y.scss`.
+- **Touch targets below 44 pixels (A-04).** The notification and message icons,
+  the burger and the user menu, link and subtle buttons, the manual completion
+  button, *Collapse all*, the links of the core footer and *Show dates* of the
+  booking catalogue get a 44 pixel minimum height. The breadcrumb and the section
+  titles keep their size and get a transparent 44 pixel hit area. The chevrons of
+  the course index and the help icons of forms sit against their neighbours, so
+  they get the 24 pixels of WCAG 2.5.8 instead, and the edit mode switch grows to
+  44 × 24.
+- **Booking catalogue below 4.5:1 (A-08).** The pills of the data row (places,
+  waiting list, *Show dates*) move from `neutral-100` to `neutral-25` with a
+  `neutral-200` outline, and *Show dates* is written in `blue-700`: 5.03:1 to
+  6.69:1, measured on the page.
+- **The view tabs of the booking catalogue showed no focus (A-09).** They get the
+  three pixel ring back. Their English label (*Classic view*) is a string of the
+  plugin: configuration, not theme.
+- **Focus on the dark panel of the manager dashboard (A-12)** is drawn with the
+  white ring of dark surfaces instead of a 2.7:1 blue.
+- **Form fields did not reach 3:1 (A-13).** The border of fields and selects is
+  `neutral-500` (4.52:1 on white), the border of checkboxes too, and hovering
+  darkens it to `neutral-600`.
+- **Two h1 on the sign-up page (A-17).** `core_renderer::render_login_signup_form()`
+  prints the form of the core without its «New account» heading; the layout
+  already carries the h1 of the page. The CSS rule that hid it is gone.
+- **«Switch to the standard theme» on Android (A-18).** `theme_switch_links()`
+  returns nothing.
+- **The visible title of the front page can be its h1 (A-19).** When the hero
+  block brings an h1 of its own, the hidden h1 of the template steps aside and the
+  stack of bands is named with `aria-label`. The block itself is content: its
+  title has to change from `h2` to `h1` (see the README).
+- **Focus of the links of the core (A-20).** Plain links and `.aalink` lose the
+  light background and the dark line Boost draws on focus and take the ring of
+  the visual system, like everything else.
+
+### Performance (A-03)
+
+- **Typefaces cut to the weights in use.** The variable fonts now carry Montserrat
+  from 600 to 800 and Open Sans from 400 to 700, instead of 100–900 and 300–800,
+  with `font-display: swap` as before: 311 KB to 211 KB for the eight files (−32 %),
+  and the latin pair a Spanish page downloads from 84 KB to 57 KB.
+- **Hero image** cropped to the 16:9 the hero shows, 960 × 540 and progressive:
+  140 KB to 55 KB. The URL is the same.
+- **Footer images** (logo and emblem) load lazily.
+- **Course images of the cards: not done.** The only reduced sizes the core
+  serves for a course image are its previews, `thumb` (90 × 90) and `bigthumb`
+  (250 × 250), forced onto a square canvas: blurred and letterboxed on a card 343
+  to 400 pixels wide. The weight of those images is content: upload them at 800
+  pixels wide and under 60 KB.
+- Front page, local, signed in, 375 pixels: 33 requests and 2,834 KB before,
+  32 and 2,445 KB after. The part of the theme is about 245 KB: hero −85 KB, fonts
+  −27 KB, footer logo −133 KB on the first view. The rest of the difference is the
+  data of the page, which changed between the two readings.
+
+## 1.1.0 — 22 October 2026
+
+### Added
+
+- **Project header** — every page of a course whose space type is `project`
+  (page layouts `course` and `incourse`) opens with a header of the project: the
+  course overview image, the name, the stage as a pill, the sector as a tag, the
+  team (roles of archetype `student`, up to eight, with a link to the participants
+  page for the rest), the mentors (archetypes `editingteacher` and `teacher`, up to
+  three, with a mail link when the address is visible to the reader), and, for
+  whoever the course reports completion on, the progress in the course and the
+  first activity still pending as *Your next step*. A missing stage, a missing
+  mentor, an empty team and an up-to-date member each say so in a sentence. The
+  team is only listed to readers who hold `moodle/course:viewparticipants`.
+- **Where it is hooked** — `core_renderer::full_header()` returns the page header
+  of the core followed by the project header, so it sits below the breadcrumb and
+  above the secondary navigation without overriding a template of the core or of
+  Boost. When the heading of the page is the name of the course,
+  `core_renderer::context_header()` drops the heading of the core and the project
+  header carries the h1, so the name is read once. Any other page keeps its own
+  heading and the name in the header is a paragraph.
+- **Models** — `project::for_course()` reads the project of one course whoever is
+  reading, hidden or not; `project::sector_of()` and `project::stage_of()` are the
+  public readers of the two vocabularies; `mentoring::find_team_of()` lists the
+  team with the same rules as the mentors.
+- **Strings** — eleven `projectheader_*` strings in `en` and `es`; `ca`, `ru`,
+  `ky` and `tr` are draft translations, marked as such in the file.
+- **Space type names** — `spacetype_<key>` for the six options of `spacetype`
+  (`call`, `training`, `project`, `mentoring`, `community`, `event`), in the six
+  languages (`ca`, `ru`, `ky`, `tr` as drafts). The theme does not print them
+  itself: they are there for the course search of `local_tipmultiselect`, which
+  reads them through its `keylabels` setting (`spacetype|theme_manaselab|spacetype_`).
+
+### Fixed
+
+- **Unknown sector on the dashboard** — `dashboard_view::build_sector_tag()`
+  took any key the field stored, so an option the site added to `projectsector`
+  on its own printed `[[sector_<key>]]` on the cards of the dashboard. It now goes
+  through `project::sector_of()`, the same vocabulary check as the front page, and
+  drops the tag (P-017).
+- **Unknown stage on the dashboard** — the next step card had the same gap with
+  `projectstage`: an unknown stage drew a track with every stage pending. It now
+  goes through `project::stage_of()` and draws no track, as for a project with no
+  stage.
+
 ## 1.0.0 — 3 September 2026
 
 First release. It is the preproduction milestone of 1 September 2026: the visual

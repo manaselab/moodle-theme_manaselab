@@ -121,4 +121,48 @@ final class hook_callbacks_test extends advanced_testcase {
 
         $this->assertSame('standard', $PAGE->pagelayout);
     }
+
+    /**
+     * The sign-up form asks for the module that adds the purpose of its fields.
+     */
+    public function test_the_sign_up_form_gets_the_accessibility_module(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $this->set_up_page('manaselab', 'login-signup');
+
+        $this->call_before_http_headers();
+
+        $this->assertStringContainsString('enhanceSignup', $PAGE->requires->get_end_code());
+    }
+
+    /**
+     * The pages of the booking activity get a name for the search of their tables.
+     */
+    public function test_the_booking_pages_get_a_label_for_their_search(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $this->set_up_page('manaselab', 'mod-booking-view');
+
+        $this->call_before_http_headers();
+
+        $code = $PAGE->requires->get_end_code();
+        $this->assertStringContainsString('labelSearch', $code);
+        $this->assertStringContainsString(get_string('booking_search_label', 'theme_manaselab'), $code);
+    }
+
+    /**
+     * Any other page asks for nothing.
+     */
+    public function test_another_page_gets_no_accessibility_module(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $this->set_up_page('manaselab', 'site-index');
+
+        $this->call_before_http_headers();
+
+        $this->assertStringNotContainsString('theme_manaselab/a11y', $PAGE->requires->get_end_code());
+    }
 }

@@ -29,6 +29,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['accessibility_url'] = 'URL de la declaració d\'accessibilitat';
 $string['accessibility_url_desc'] = 'Pàgina amb la declaració d\'accessibilitat del lloc, enllaçada des del peu de la portada. Deixa-la buida per amagar l\'enllaç.';
+// Accessibility, 1.2.0: draft translation, pending review.
+$string['booking_search_label'] = 'Cerca al catàleg';
 $string['card_call_action'] = 'Llegir la convocatòria';
 $string['card_call_action_name'] = 'Llegir la convocatòria: {$a}';
 $string['card_call_closes'] = 'Tanca el {$a}';
@@ -190,6 +192,19 @@ $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'El tema Manas E-Lab no emmagatzema cap dada personal de cap usuari.';
 $string['privacy_url'] = 'URL de la política de privacitat';
 $string['privacy_url_desc'] = 'Pàgina amb la política de privacitat del lloc, enllaçada des del peu de la portada. Deixa-la buida per amagar l\'enllaç.';
+// Project header: draft translation, pending review.
+$string['projectheader_edit'] = 'Edita el meu projecte'; // Draft, 1.2.0.
+$string['projectheader_eyebrow'] = 'Espai de projecte';
+$string['projectheader_mentors'] = 'Mentors';
+$string['projectheader_mentors_empty'] = 'Encara no hi ha cap mentor assignat. L\'equip del hub n\'assigna un quan el projecte queda registrat.';
+$string['projectheader_nextstep_none'] = 'Ara mateix no tens res pendent.';
+$string['projectheader_progress'] = 'El teu progrés';
+$string['projectheader_sector'] = 'Sector';
+$string['projectheader_stage'] = 'Etapa';
+$string['projectheader_stage_empty'] = 'Etapa encara sense definir';
+$string['projectheader_team'] = 'Equip';
+$string['projectheader_team_all'] = 'Veure tot l\'equip';
+$string['projectheader_team_empty'] = 'Encara no s\'ha unit ningú a l\'equip.';
 $string['region-manaselab-about'] = 'Portada: què és Manas E-Lab';
 $string['region-manaselab-hero'] = 'Portada: heroi';
 $string['region-manaselab-news'] = 'Portada: aquest mes i notícies';
@@ -211,6 +226,13 @@ $string['social_instagram'] = 'Instagram';
 $string['social_linkedin'] = 'LinkedIn';
 $string['social_url_desc'] = 'Adreça del perfil de {$a} del projecte, enllaçada des del peu de la portada. Deixa-la buida per amagar l\'enllaç.';
 $string['social_youtube'] = 'YouTube';
+// Space types: draft translation, pending review.
+$string['spacetype_call'] = 'Convocatòria';
+$string['spacetype_community'] = 'Comunitat';
+$string['spacetype_event'] = 'Esdeveniment';
+$string['spacetype_mentoring'] = 'Mentoria';
+$string['spacetype_project'] = 'Projecte';
+$string['spacetype_training'] = 'Formació';
 $string['state_call_archived'] = 'Arxivada';
 $string['state_call_closed'] = 'Tancada';
 $string['state_call_draft'] = 'Esborrany';

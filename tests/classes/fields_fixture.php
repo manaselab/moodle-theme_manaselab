@@ -39,9 +39,13 @@ trait fields_fixture {
     /**
      * Creates the eight course custom fields the platform reads.
      *
+     * The sectors can be widened to stand for a site that added an option of its
+     * own to the field, which the theme has no word for.
+     *
+     * @param  string[] $sectors Options of the sector field, in order.
      * @return void
      */
-    protected function create_manaselab_fields(): void {
+    protected function create_manaselab_fields(array $sectors = project::SECTORS): void {
         $generator = $this->getDataGenerator();
         $categoryid = $generator->create_custom_field_category([
             'name' => 'Manas E-Lab',
@@ -54,7 +58,7 @@ trait fields_fixture {
             course_fields::SPACE_TYPE => course_fields::TYPES,
             course_fields::CALL_STATUS => call::STATES,
             course_fields::PROJECT_STAGE => project::STAGES,
-            course_fields::PROJECT_SECTOR => project::SECTORS,
+            course_fields::PROJECT_SECTOR => $sectors,
         ];
         foreach ($selects as $shortname => $options) {
             $generator->create_custom_field([

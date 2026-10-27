@@ -31,6 +31,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['accessibility_url'] = 'Erişilebilirlik beyanı URL adresi';
 $string['accessibility_url_desc'] = 'Sitenin erişilebilirlik beyanı sayfası; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
+// Accessibility, 1.2.0: draft translation, pending review.
+$string['booking_search_label'] = 'Katalogda ara';
 $string['card_call_action'] = 'Çağrıyı oku';
 $string['card_call_action_name'] = 'Çağrıyı oku: {$a}';
 $string['card_call_closes'] = '{$a} tarihinde kapanır';
@@ -192,6 +194,19 @@ $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'Manas E-Lab teması hiçbir kullanıcıya ait kişisel veri saklamaz.';
 $string['privacy_url'] = 'Gizlilik politikası URL adresi';
 $string['privacy_url_desc'] = 'Sitenin gizlilik politikası sayfası; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
+// Project header: draft translation, pending review.
+$string['projectheader_edit'] = 'Projemi düzenle'; // Draft, 1.2.0.
+$string['projectheader_eyebrow'] = 'Proje alanı';
+$string['projectheader_mentors'] = 'Mentorlar';
+$string['projectheader_mentors_empty'] = 'Henüz atanmış bir mentor yok. Proje kaydedildikten sonra merkez ekibi bir mentor atar.';
+$string['projectheader_nextstep_none'] = 'Şu anda sizi bekleyen bir şey yok.';
+$string['projectheader_progress'] = 'İlerlemeniz';
+$string['projectheader_sector'] = 'Sektör';
+$string['projectheader_stage'] = 'Aşama';
+$string['projectheader_stage_empty'] = 'Aşama henüz belirlenmedi';
+$string['projectheader_team'] = 'Ekip';
+$string['projectheader_team_all'] = 'Tüm ekibi gör';
+$string['projectheader_team_empty'] = 'Henüz ekibe kimse katılmadı.';
 $string['region-manaselab-about'] = 'Ana sayfa: Manas E-Lab nedir';
 $string['region-manaselab-hero'] = 'Ana sayfa: tanıtım alanı';
 $string['region-manaselab-news'] = 'Ana sayfa: bu ay ve haberler';
@@ -213,6 +228,13 @@ $string['social_instagram'] = 'Instagram';
 $string['social_linkedin'] = 'LinkedIn';
 $string['social_url_desc'] = 'Projenin {$a} profilinin adresi; ana sayfanın alt bilgisinden bağlantı verilir. Bağlantıyı gizlemek için boş bırakın.';
 $string['social_youtube'] = 'YouTube';
+// Space types: draft translation, pending review.
+$string['spacetype_call'] = 'Çağrı';
+$string['spacetype_community'] = 'Topluluk';
+$string['spacetype_event'] = 'Etkinlik';
+$string['spacetype_mentoring'] = 'Mentorluk';
+$string['spacetype_project'] = 'Proje';
+$string['spacetype_training'] = 'Eğitim';
 $string['state_call_archived'] = 'Arşivlendi';
 $string['state_call_closed'] = 'Kapandı';
 $string['state_call_draft'] = 'Taslak';

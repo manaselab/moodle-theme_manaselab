@@ -19,6 +19,7 @@ namespace theme_manaselab;
 use coding_exception;
 use core\output\theme_config;
 use core\url;
+use moodle_page;
 use theme_manaselab\models\call;
 use theme_manaselab\models\project;
 use theme_manaselab\models\space;
@@ -78,6 +79,23 @@ class manaselab {
 
     /** @var string Setting that holds the booking activity of the laboratory the dashboard reads. */
     public const SETTING_BOOKING_CMID = 'dashboard_booking_cmid';
+
+    /** @var string Page type of the dashboard, the only page the dashboard layout of the theme paints. */
+    public const DASHBOARD_PAGETYPE = 'my-index';
+
+    /**
+     * Whether a page is the dashboard, and not just a page on the dashboard layout.
+     *
+     * The core puts more than one page on the `mydashboard` layout: message/index.php
+     * does too. The dashboard of the theme belongs to /my/ only, so the layout alone
+     * is not enough to tell.
+     *
+     * @param  moodle_page $page The page.
+     * @return bool              True on the dashboard.
+     */
+    public static function is_dashboard(moodle_page $page): bool {
+        return $page->pagelayout === 'mydashboard' && $page->pagetype === self::DASHBOARD_PAGETYPE;
+    }
 
     /**
      * The configured target of one of the areas of the platform.

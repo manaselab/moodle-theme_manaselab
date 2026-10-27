@@ -122,4 +122,47 @@ final class core_renderer_test extends advanced_testcase {
 
         $this->assertStringNotContainsString('manaselab-lang', $this->get_renderer()->navbar_plugin_output());
     }
+
+    /**
+     * The footer never offers to leave for the standard theme, phone or not.
+     */
+    public function test_there_is_no_link_to_the_standard_theme(): void {
+        $this->resetAfterTest();
+        \core_useragent::instance(true, 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36');
+
+        $this->assertSame('', $this->get_renderer()->theme_switch_links());
+    }
+
+    /**
+     * Messages share the layout of the dashboard, and keep the main landmark of the core.
+     */
+    public function test_messages_keep_the_main_landmark_of_the_core(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $PAGE->set_context(\core\context\system::instance());
+        $PAGE->set_url('/message/index.php');
+        $PAGE->set_pagelayout('mydashboard');
+        $PAGE->set_pagetype('message-index');
+
+        $this->assertStringContainsString('role="main"', $this->get_renderer()->main_content());
+    }
+
+    /**
+     * The dashboard itself wraps its content in a main element of its own.
+     */
+    public function test_the_dashboard_brings_its_own_main_landmark(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $PAGE->set_context(\core\context\system::instance());
+        $PAGE->set_url('/my/index.php');
+        $PAGE->set_pagelayout('mydashboard');
+        $PAGE->set_pagetype('my-index');
+
+        $html = $this->get_renderer()->main_content();
+
+        $this->assertStringNotContainsString('role="main"', $html);
+        $this->assertStringContainsString('manaselab-main-content', $html);
+    }
 }

@@ -103,6 +103,20 @@ final class mentoring_test extends advanced_testcase {
     }
 
     /**
+     * The team is whoever takes part with a student role, never the mentors.
+     */
+    public function test_the_team_is_the_students_of_the_space(): void {
+        $this->create_mentor(core_user::MAILDISPLAY_EVERYONE);
+        $member = $this->create_member_and_read_as_them();
+
+        $team = mentoring::find_team_of((int) $this->project->id, 6);
+
+        $this->assertCount(1, $team);
+        $this->assertSame(fullname($member), $team[0]->fullname);
+        $this->assertSame([], mentoring::find_team_of((int) $this->project->id, 0));
+    }
+
+    /**
      * A request for no mentors reads nothing at all.
      */
     public function test_a_request_for_no_mentors_reads_nothing(): void {

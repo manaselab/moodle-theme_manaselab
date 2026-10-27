@@ -1,0 +1,165 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/project_header
+
+    Header of a project space, on top of every page of the course.
+
+    The name is the h1 of the page when the renderer has taken the heading of the
+    core away; otherwise the core keeps its h1 and the name is a paragraph, so a
+    page never carries two. The image is decorative: the name is right next to it.
+
+    The progress is a word as well as a bar, so it reads the same in greyscale.
+
+    Context variables required for this template:
+    * title - Name of the project, ready to print.
+    * isheading - Whether the name is the main heading of the page.
+    * hasimage - Whether the project has an image.
+    * imageurl - Address of the image.
+    * hasstage - Whether the project has a stage.
+    * stage - HTML of the stage pill, already rendered.
+    * hassector - Whether the project has a sector.
+    * sector - HTML of the sector tag, already rendered.
+    * hasmentors - Whether the project has mentors.
+    * mentors - HTML of the mentor rows, already rendered.
+    * showteam - Whether the reader may see the team.
+    * hasteam - Whether the team has anybody.
+    * team - Members of the team, each with fullname and initials.
+    * teamurl - Page with the whole team, null when the header lists everyone.
+    * showprogress - Whether the reader follows the itinerary.
+    * progress - Whole percentage of the reader.
+    * shownextstep - Whether the next step block is shown.
+    * hasnextstep - Whether an activity is waiting for the reader.
+    * nextstepaction - Label of the link to that activity, ready to print.
+    * nextstepurl - Address of that activity.
+    * editurl - Form that edits the profile of the project, null when the reader gets no button.
+
+    Example context (json):
+    {
+        "title": "Cold chain for smallholder dairy farms",
+        "isheading": false,
+        "hasimage": false,
+        "imageurl": "",
+        "hasstage": false,
+        "stage": "",
+        "hassector": false,
+        "sector": "",
+        "hasmentors": false,
+        "mentors": "",
+        "showteam": true,
+        "hasteam": true,
+        "team": [{"fullname": "Aigerim Sadykova", "initials": "AS"}],
+        "teamurl": null,
+        "showprogress": true,
+        "progress": 40,
+        "shownextstep": true,
+        "hasnextstep": true,
+        "nextstepaction": "Go to Customer interviews",
+        "nextstepurl": "https://example.com/mod/assign/view.php?id=1",
+        "editurl": "https://example.com/local/manaselabproject/edit.php?courseid=1"
+    }
+}}
+<section class="card manaselab-card manaselab-card--accent manaselab-projhead" aria-labelledby="{{uniqid}}-manaselab-projhead-title">
+    <div class="manaselab-projhead__main">
+        {{#hasimage}}
+            <div class="manaselab-projhead__media">
+                <img src="{{imageurl}}" alt="" loading="lazy">
+            </div>
+        {{/hasimage}}
+        <div class="manaselab-projhead__body">
+            <p class="manaselab-projhead__eyebrow">{{#str}}projectheader_eyebrow, theme_manaselab{{/str}}</p>
+            {{#isheading}}
+                <h1 id="{{uniqid}}-manaselab-projhead-title" class="manaselab-projhead__title">{{{ title }}}</h1>
+            {{/isheading}}
+            {{^isheading}}
+                <p id="{{uniqid}}-manaselab-projhead-title" class="manaselab-projhead__title">{{{ title }}}</p>
+            {{/isheading}}
+            <dl class="manaselab-projhead__facts">
+                <div class="manaselab-projhead__fact">
+                    <dt>{{#str}}projectheader_stage, theme_manaselab{{/str}}</dt>
+                    <dd>
+                        {{#hasstage}}{{{ stage }}}{{/hasstage}}
+                        {{^hasstage}}<span class="manaselab-projhead__empty">{{#str}}projectheader_stage_empty, theme_manaselab{{/str}}</span>{{/hasstage}}
+                    </dd>
+                </div>
+                {{#hassector}}
+                    <div class="manaselab-projhead__fact">
+                        <dt>{{#str}}projectheader_sector, theme_manaselab{{/str}}</dt>
+                        <dd>{{{ sector }}}</dd>
+                    </div>
+                {{/hassector}}
+            </dl>
+            {{#editurl}}
+                <div class="manaselab-projhead__edit">
+                    <a class="btn btn-outline-primary" href="{{ . }}">{{#str}}projectheader_edit, theme_manaselab{{/str}}</a>
+                </div>
+            {{/editurl}}
+            {{#showprogress}}
+                <div class="manaselab-projhead__progress">
+                    <p class="manaselab-projhead__label" id="{{uniqid}}-manaselab-projhead-progress">{{#str}}projectheader_progress, theme_manaselab{{/str}}</p>
+                    <div class="progress" role="progressbar" aria-labelledby="{{uniqid}}-manaselab-projhead-progress" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: {{progress}}%"></div>
+                    </div>
+                    <p class="manaselab-projhead__progress-value">{{#str}}dashboard_space_progress, theme_manaselab, {{progress}}{{/str}}</p>
+                </div>
+            {{/showprogress}}
+            {{#shownextstep}}
+                <div class="manaselab-projhead__nextstep">
+                    <p class="manaselab-projhead__label">{{#str}}dashboard_nextstep_eyebrow, theme_manaselab{{/str}}</p>
+                    {{#hasnextstep}}
+                        <a class="btn btn-primary" href="{{ nextstepurl }}">{{{ nextstepaction }}}</a>
+                    {{/hasnextstep}}
+                    {{^hasnextstep}}
+                        <p class="manaselab-projhead__empty">{{#str}}projectheader_nextstep_none, theme_manaselab{{/str}}</p>
+                    {{/hasnextstep}}
+                </div>
+            {{/shownextstep}}
+        </div>
+    </div>
+    <div class="manaselab-projhead__people">
+        {{#showteam}}
+            <div class="manaselab-projhead__group">
+                <h2 class="manaselab-projhead__group-title">{{#str}}projectheader_team, theme_manaselab{{/str}}</h2>
+                {{#hasteam}}
+                    <ul class="manaselab-projhead__team list-unstyled">
+                        {{#team}}
+                            <li class="manaselab-projhead__member">
+                                <span class="manaselab-person__avatar" aria-hidden="true">{{initials}}</span>
+                                <span class="manaselab-projhead__member-name">{{fullname}}</span>
+                            </li>
+                        {{/team}}
+                    </ul>
+                    {{#teamurl}}
+                        <a class="btn btn-link manaselab-projhead__more" href="{{ . }}">{{#str}}projectheader_team_all, theme_manaselab{{/str}}</a>
+                    {{/teamurl}}
+                {{/hasteam}}
+                {{^hasteam}}
+                    <p class="manaselab-projhead__empty">{{#str}}projectheader_team_empty, theme_manaselab{{/str}}</p>
+                {{/hasteam}}
+            </div>
+        {{/showteam}}
+        <div class="manaselab-projhead__group">
+            <h2 class="manaselab-projhead__group-title">{{#str}}projectheader_mentors, theme_manaselab{{/str}}</h2>
+            {{#hasmentors}}
+                <div class="manaselab-projhead__mentors">{{{ mentors }}}</div>
+            {{/hasmentors}}
+            {{^hasmentors}}
+                <p class="manaselab-projhead__empty">{{#str}}projectheader_mentors_empty, theme_manaselab{{/str}}</p>
+            {{/hasmentors}}
+        </div>
+    </div>
+</section>

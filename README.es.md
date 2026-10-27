@@ -1,7 +1,7 @@
 <h1 align="center">Tema Manas E-Lab</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Versión">
+  <img src="https://img.shields.io/badge/version-1.2.0-informational" alt="Versión">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="Licencia">
@@ -38,7 +38,7 @@ catálogo de reservas y las tablas que usa se reestilan solo con CSS.
   en todas las páginas de navegación.
 - **Accesibilidad como puerta** — contraste mínimo de texto 4,5:1, foco de 3 px
   en todo elemento interactivo, objetivos táctiles de 44 px y ningún estado
-  señalado solo por color.
+  señalado solo por color. En móvil ningún botón flota sobre el contenido.
 
 ## 🧭 Casos de uso
 
@@ -319,7 +319,11 @@ cambio del sistema visual les llega también.
 
 **Héroe** — región *Portada: héroe*. La imagen se lee de `pix/hero-image.jpg` del
 tema, así que viaja con el código y no hay que subirla; se sustituye el fichero y
-la URL se queda igual. Si Moodle no está en la raíz del dominio, prefija
+la URL se queda igual. Desde la 1.2.0 es un JPEG progresivo de 960 × 540 (16:9,
+el formato en que se muestra) y 55 KB; una imagen nueva debería quedarse en esa
+medida. El título del héroe es el **`h1`** de la portada: mientras el bloque lo
+traiga, el tema retira su `h1` oculto. Un bloque pegado antes de la 1.2.0 lleva
+`h2` y hay que cambiarlo a `h1` en la vista de código fuente. Si Moodle no está en la raíz del dominio, prefija
 `/login/…` y `/theme/image.php` con el subdirectorio.
 ```html
 <div class="manaselab-hero">
@@ -327,7 +331,7 @@ la URL se queda igual. Si Moodle no está en la raíz del dominio, prefija
 
     <p class="manaselab-band__eyebrow"><span lang="en" class="multilang">Erasmus+ · Kyrgyz-Turkish Manas University</span><span lang="ru" class="multilang">Erasmus+ · Кыргызско-Турецкий университет «Манас»</span><span lang="ky" class="multilang">Erasmus+ · Кыргыз-Түрк «Манас» университети</span><span lang="tr" class="multilang">Erasmus+ · Kırgız-Türk Manas Üniversitesi</span><span lang="es" class="multilang">Erasmus+ · Universidad Kirguís-Turca de Manas</span></p>
 
-    <h2 class="manaselab-hero__title"><span lang="en" class="multilang">Build your idea at</span><span lang="ru" class="multilang">Создай свою идею в</span><span lang="ky" class="multilang">Идеяңды ушул жерде кур:</span><span lang="tr" class="multilang">Fikrini burada geliştir:</span><span lang="es" class="multilang">Construye tu idea en</span> <span class="manaselab-hero__brand">Manas E-Lab</span></h2>
+    <h1 class="manaselab-hero__title"><span lang="en" class="multilang">Build your idea at</span><span lang="ru" class="multilang">Создай свою идею в</span><span lang="ky" class="multilang">Идеяңды ушул жерде кур:</span><span lang="tr" class="multilang">Fikrini burada geliştir:</span><span lang="es" class="multilang">Construye tu idea en</span> <span class="manaselab-hero__brand">Manas E-Lab</span></h1>
 
     <p class="manaselab-hero__lead"><span lang="en" class="multilang">Free learning spaces, mentoring and a Makerspace for students and graduates in Kyrgyzstan. Apply to an open call.</span><span lang="ru" class="multilang">Бесплатные учебные пространства, менторство и Makerspace для студентов и выпускников Кыргызстана. Подайте заявку на открытый конкурс.</span><span lang="ky" class="multilang">Кыргызстандын студенттери жана бүтүрүүчүлөрү үчүн бекер окуу мейкиндиктери, насаатчылык жана Makerspace. Ачык конкурска арыз бериңиз.</span><span lang="tr" class="multilang">Kırgızistan'daki öğrenciler ve mezunlar için ücretsiz eğitim alanları, mentorluk ve bir Makerspace. Açık bir çağrıya başvurun.</span><span lang="es" class="multilang">Espacios de formación gratuitos, mentoría y un Makerspace para estudiantes y titulados de Kirguistán. Presenta tu candidatura a una convocatoria abierta.</span></p>
 
@@ -468,11 +472,58 @@ grupo.
 cerrado), los mensajes del escritorio y la cola de reservas pendientes de
 aprobación.
 
+## 🗂️ El espacio de proyecto
+
+*Desde la versión 1.1.0.* Un curso cuyo `spacetype` es `project` abre todas sus
+páginas —la del curso y la de cada actividad— con una **cabecera del proyecto**
+que pinta el tema. El curso sigue siendo un curso de Moodle con el formato que
+tenga; la cabecera solo se pone encima. Ningún otro tipo de curso la lleva.
+
+| Pieza | De dónde sale | Si no hay nada |
+|---|---|---|
+| Imagen | La imagen de resumen del curso | No se pinta hueco: el nombre ocupa el ancho |
+| Nombre | El nombre completo del curso | — |
+| Etapa | `projectstage`, como píldora (`state_project_<clave>`) | «Etapa sin definir todavía» |
+| Sector | `projectsector`, como etiqueta (`sector_<clave>`) | Sin etiqueta |
+| Equipo | Quien tiene en el curso un rol de arquetipo *estudiante*; hasta ocho, y un enlace a *Participantes* si hay más | «Nadie se ha unido todavía al equipo.» |
+| Mentores | Quien tiene un rol de arquetipo *profesor* o *profesor sin permiso de edición*; hasta tres, con enlace de correo si quien lee puede ver la dirección | «Todavía no hay mentor asignado…» |
+| Tu progreso | El porcentaje de finalización del curso del lector | Sin bloque si el curso no rastrea finalización |
+| Tu próximo paso | La primera actividad con finalización que el lector no ha completado | «Ahora mismo no tienes nada pendiente.» |
+| Editar mi proyecto | Botón al formulario de `local_manaselabproject` (`/local/manaselabproject/edit.php?courseid=<id>`), *desde la 1.2.0* | Sin botón |
+
+**Quién ve qué.** Etapa, sector y mentores los ve cualquiera que pueda abrir el
+curso. El equipo solo se lista a quien tiene `moodle/course:viewparticipants`,
+la misma puerta que la página de participantes. El progreso y el próximo paso
+solo aparecen a quien el curso incluye en sus informes de finalización
+(`moodle/course:isincompletionreports`, es decir, al equipo): un mentor o un
+administrador no los ve. La página de matriculación de un proyecto
+(`enrol/index.php`) también usa la disposición `incourse`, así que quien todavía
+no es miembro ve ahí la cabecera, sin equipo y sin progreso: la misma
+información que la vitrina de la portada, más los mentores, que Moodle ya muestra
+como contactos del curso.
+
+**El botón «Editar mi proyecto».** Solo lo ve quien tiene
+`local/manaselabproject:editproject` en el curso, que el sitio da al rol de líder
+del proyecto (y al gestor). Si `local_manaselabproject` no está instalado, o su
+capacidad no existe, no hay botón y la cabecera no cambia. Va en la cabecera y no
+en el contenido del curso porque la copia de la plantilla no reescribe los
+enlaces a plugins locales, y en móvil el menú del curso queda escondido.
+
+**Etapas y sectores que el tema no conoce.** Una opción añadida a `projectstage`
+o a `projectsector` que no esté en `classes/models/project.php` se trata como si
+no hubiera valor, igual que en la portada y en el escritorio: nunca se pinta
+`[[sector_…]]`.
+
+**Lo que el sitio tiene que configurar.** Nada nuevo: los campos de curso de
+*Ajustes › Portada*, la imagen del curso, la finalización del curso activada para
+el progreso y el próximo paso, y los roles con sus arquetipos.
+
 ## 🧰 Reserva de equipos
 
 El catálogo del Manas Makers Lab es la actividad *Reserva* de `mod_booking` con
-`local_wunderbyte_table`. **El tema solo lo reestila con CSS**: no sobrescribe ni
-una plantilla de esos plugins y no cambia ningún comportamiento. Los dos pueden
+`local_wunderbyte_table`. **El tema solo lo reestila con CSS** y, desde la 1.2.0,
+da un nombre accesible a su buscador con un atributo `aria-label`: no sobrescribe
+ni una plantilla de esos plugins y no cambia ningún comportamiento. Los dos pueden
 no estar instalados y el tema sigue funcionando.
 
 Lo que pinta el tema: las pestañas exteriores e interiores del catálogo, el panel
@@ -593,7 +644,50 @@ ajustes se borran con el plugin.
   primario entero y su hamburguesa móvil para visitantes (`.notloggedin`), porque
   la cabecera pública del diseño no lleva menú. El único
   hook que conserva el tema es `before_http_headers`, que pone las pantallas de
-  aviso del flujo de acceso en la disposición de acceso.
+  aviso del flujo de acceso en la disposición de acceso, llena el cajón del
+  escritorio y pide el módulo `theme_manaselab/a11y` donde hace falta.
+- **La disposición `mydashboard` no es solo el escritorio.** El núcleo también la
+  usa en `message/index.php`. `layout/dashboard.php` pinta el escritorio solo si
+  `manaselab::is_dashboard()` (disposición `mydashboard` y tipo de página
+  `my-index`); cualquier otra página de esa disposición recibe la disposición
+  `drawers` de Boost tal cual, sin leer datos del escritorio. El hook que llena el
+  cajón y el `main` propio del renderer siguen la misma regla.
+- **En móvil nada flota sobre el contenido.** Por debajo de 768 px, `_a11y.scss`
+  saca del nivel fijo los botones de los cajones (índice del curso y bloques) y los
+  deja en una fila propia al principio del contenido, y oculta el botón «?» del
+  pie, cuyo contenido Boost ya pinta en la página en pantallas estrechas. Se
+  descartaron llevar los botones a la barra superior (habría que sobrescribir la
+  plantilla de la barra de Boost) y reservar un margen lateral de 56 px (112 de
+  los 375 px de un móvil en todas las páginas). El precio: los botones no siguen
+  el desplazamiento; para abrir un cajón hay que volver arriba.
+- **Objetivos táctiles de controles ajenos.** `_a11y.scss` da 44 px de alto
+  mínimo a iconos de la barra, menú de usuario, botones de enlace, finalización
+  manual, «Colapsar todo», enlaces del pie del núcleo y «Mostrar fechas» de
+  Reservas. Miga de pan y títulos de sección conservan su tamaño y reciben un área
+  táctil transparente de 44 px (`::after`). Los chevrones del índice y los iconos
+  de ayuda de los formularios están pegados a su vecino y se quedan en 24 px, el
+  mínimo de WCAG 2.5.8; el interruptor de edición mide 44 × 24.
+- **Atributos de accesibilidad en marcado ajeno: `amd/src/a11y.js`.** El hook
+  `before_http_headers` lo carga en el registro (`login-signup`: `type`,
+  `inputmode` y `autocomplete` de cada campo, y la política de contraseña unida al
+  campo con `aria-describedby`) y en las páginas de `mod_booking` (nombre
+  accesible del buscador de `local_wunderbyte_table`). Solo añade atributos: no
+  sobrescribe plantillas ni cambia valores. Tras editar `amd/src/` hay que
+  compilar: `npx grunt amd --root=public/theme/manaselab`.
+- **El renderer quita dos cosas del núcleo.** `render_login_signup_form()` pinta el
+  formulario de registro sin el `h1` «Nueva cuenta» (la disposición ya lleva el
+  suyo) y `theme_switch_links()` devuelve vacío, así que en Android el pie no
+  ofrece «Cambiar al tema estándar».
+- **Fuentes recortadas a los pesos que se usan.** Montserrat va de 600 a 800 y Open
+  Sans de 400 a 700 (variables, `font-display: swap`). Un peso fuera del rango se
+  pinta con el extremo más cercano. Ampliarlo es volver a recortar los ficheros a
+  partir de los originales con `fontTools` (`python -m fontTools.varLib.instancer
+  original.woff2 wght=400:800 -o fonts/…`), no tocar las declaraciones.
+- **Las imágenes de las tarjetas son las del curso, a tamaño original.** Las
+  únicas versiones reducidas que sirve el núcleo son `thumb` (90 × 90) y
+  `bigthumb` (250 × 250) sobre lienzo cuadrado, que en una tarjeta de 343–400 px
+  salen borrosas y con bandas. El peso es contenido: subir imágenes de 800 px de
+  ancho y como mucho 60 KB.
 - **El tema lleva capa de datos, en `classes/models/`.** Un tema con lógica de
   dominio es atípico en Moodle y quien herede este no la esperará ahí. Es un
   cambio consciente: la alternativa era un cuarto plugin que transferir en 2027.
@@ -603,7 +697,9 @@ ajustes se borran con el plugin.
   renderables reciben modelos y las plantillas pintan. Un campo personalizado de
   tipo selección guarda la **posición** de la opción dentro del campo, no la
   opción, y por eso toda comparación pasa por
-  `course_fields::get_option_value()` en lugar de comparar cadenas.
+  `course_fields::get_option_value()` en lugar de comparar cadenas. La etapa y el
+  sector, además, pasan siempre por `project::stage_of()` y `project::sector_of()`,
+  que descartan una clave que el vocabulario del tema no conoce.
 - **La cabecera extiende el renderer de Boost.** `theme_manaselab\output\core_renderer`
   extiende `theme_boost\output\core_renderer`, no `\core_renderer`, para que los
   cinco métodos que sobrescribe Boost sigan funcionando. Añade el botón «Crear
@@ -629,6 +725,19 @@ ajustes se borran con el plugin.
   depende de la posición del elemento en la lista; una entrada duplicada en un
   desplegable sale más barata que una regla que se rompe el día que el núcleo
   reordena ese menú.
+- **La cabecera del proyecto se engancha en `full_header()`.**
+  `core_renderer::full_header()` devuelve la cabecera de página del núcleo seguida
+  de `theme_manaselab\output\components\project_header`, solo en las disposiciones
+  `course` e `incourse` de un curso proyecto. Así queda debajo de la miga de pan y
+  encima de la navegación secundaria en la página del curso y en todas las de
+  actividad, sin sobrescribir ninguna plantilla del núcleo ni de Boost. Se descartó
+  `main_content()` porque en una actividad la cabecera caería entre la cabecera de
+  la actividad y su contenido, y un formato de curso propio, porque obligaría a
+  cambiar el formato de cada proyecto (decisión de [C] §06). Para que el nombre
+  no se lea dos veces, cuando el título de la página es el nombre del curso
+  `core_renderer::context_header()` devuelve vacío y el `h1` lo lleva la cabecera
+  del proyecto; en cualquier otra página el núcleo conserva su `h1` y el nombre de
+  la cabecera es un párrafo. Los estilos están en `scss/manaselab/_project.scss`.
 - **El pie institucional lo pinta un método del renderer.**
   `core_renderer::standard_after_main_region_html()` llama al padre y añade el
   pie, que Boost pinta debajo de `#page` en las disposiciones drawers, columns1 y

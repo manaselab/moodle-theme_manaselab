@@ -428,16 +428,19 @@ class dashboard_view implements named_templatable, renderable, templatable {
     }
 
     /**
-     * The sector tag of one space, when it has a sector.
+     * The sector tag of one space, when it has a sector the theme can name.
+     *
+     * The key goes through the vocabulary of the project, as on the front page, so
+     * an option the site added to the field on its own drops the tag instead of
+     * printing the placeholder of a string that does not exist.
      *
      * @param  enrolment         $space The space.
-     * @return taxonomy_tag|null        The tag, or null when the space has no sector.
+     * @return taxonomy_tag|null        The tag, or null when the space has no sector or an unknown one.
      */
     private static function build_sector_tag(enrolment $space): ?taxonomy_tag {
-        $stored = $space->get_field(course_fields::PROJECT_SECTOR);
-        $sector = $stored === null || (int) $stored === 0
-            ? null
-            : course_fields::get_option_key(course_fields::PROJECT_SECTOR, (int) $stored);
+        $sector = project::sector_of([
+            course_fields::PROJECT_SECTOR => $space->get_field(course_fields::PROJECT_SECTOR),
+        ]);
 
         return $sector === null
             ? null
@@ -462,10 +465,9 @@ class dashboard_view implements named_templatable, renderable, templatable {
             return '';
         }
 
-        $stored = $project->get_field(course_fields::PROJECT_STAGE);
-        $current = $stored === null || (int) $stored === 0
-            ? null
-            : course_fields::get_option_key(course_fields::PROJECT_STAGE, (int) $stored);
+        $current = project::stage_of([
+            course_fields::PROJECT_STAGE => $project->get_field(course_fields::PROJECT_STAGE),
+        ]);
 
         if ($current === null) {
             return '';

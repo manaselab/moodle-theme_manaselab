@@ -31,6 +31,15 @@ $manaselab-equipment-types: (
     border-radius: var(--manaselab-radius-sm);
 }
 
+// The plugin takes the outline off the icon-only view tabs (Classic view and the
+// rest), so the keyboard lost them. They get the ring of the visual system back.
+.path-mod-booking .nav-link[id^="booking-view-tabs"]:focus-visible,
+.path-mod-booking [id^="booking-view-tabs"] .nav-link:focus-visible,
+.path-mod-booking .booking-earmark-nav .nav-link:focus-visible {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
 .path-mod-booking .booking-earmark-nav .nav-link.active {
     color: var(--manaselab-neutral-0);
     background-color: var(--manaselab-blue-600);
@@ -371,8 +380,17 @@ $manaselab-equipment-types: (
     font-size: var(--manaselab-fs-200);
     line-height: var(--manaselab-lh-normal);
     color: var(--manaselab-neutral-700);
-    background-color: var(--manaselab-neutral-100);
+    // The lightest neutral, outlined: the green of the places, the green the plugin
+    // writes for the waiting list and the link to the dates all clear 4.5:1 on it,
+    // where neutral-100 left them between 4.15 and 4.44.
+    background-color: var(--manaselab-neutral-25);
+    border: 1px solid var(--manaselab-neutral-200);
     border-radius: var(--manaselab-radius-pill);
+}
+
+.path-mod-booking .wunderbyte-table-list .showdates a,
+.path-mod-booking .wunderbyte-table-list .showdates .btn-link {
+    color: var(--manaselab-blue-700);
 }
 
 .path-mod-booking .wunderbyte-table-list .bookings:has(> span[style*="display:none"]),
@@ -387,6 +405,7 @@ $manaselab-equipment-types: (
     padding: 0;
     margin: 0;
     background-color: transparent;
+    border: 0;
 }
 
 .path-mod-booking .mod-booking-row .teacher,

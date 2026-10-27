@@ -108,3 +108,12 @@ Feature: Dashboard of the Manas E-Lab theme
     When I visit "/my/index.php"
     Then I should see "R&D Manas" in the "#manaselab-dashboard-spaces" "css_element"
     And I should not see "R&amp;D Manas"
+
+  @javascript
+  Scenario: Messages share the layout of the dashboard but not the dashboard
+    Given I log in as "founder"
+    When I visit "/message/index.php"
+    Then "#manaselab-dashboard-heading" "css_element" should not exist
+    And I should not see "Welcome back, Chyngyz"
+    And "[data-region='message-drawer']" "css_element" should exist
+    And "#region-main [role='main']" "css_element" should exist

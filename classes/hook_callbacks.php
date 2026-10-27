@@ -44,6 +44,10 @@ class hook_callbacks {
     /**
      * Puts the notice screens of the sign-in flow on the sign-in layout.
      *
+     * It also fills the drawer of the dashboard, and asks for the accessibility
+     * attributes the theme adds to the sign-up form of the core and to the search of
+     * the booking catalogue (theme_manaselab/a11y).
+     *
      * This runs before the renderer resolves the layout file
      * (lib/classes/output/core_renderer.php:836 against :860), which is the last
      * moment the page layout can still be changed.
@@ -63,8 +67,18 @@ class hook_callbacks {
             $page->set_pagelayout('login');
         }
 
-        if ($page->pagelayout === 'mydashboard' && isloggedin() && !isguestuser()) {
+        if (manaselab::is_dashboard($page) && isloggedin() && !isguestuser()) {
             self::add_drawer_blocks($hook);
+        }
+
+        if ($page->pagetype === 'login-signup') {
+            $page->requires->js_call_amd('theme_manaselab/a11y', 'enhanceSignup');
+        }
+
+        if (str_starts_with($page->pagetype, 'mod-booking-')) {
+            $page->requires->js_call_amd('theme_manaselab/a11y', 'labelSearch', [
+                get_string('booking_search_label', manaselab::COMPONENT),
+            ]);
         }
     }
 
