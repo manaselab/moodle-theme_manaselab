@@ -5,6 +5,28 @@
     outline-offset: var(--manaselab-focus-offset);
 }
 
+// Boost gives plain and .aalink links a focus of its own — a light background and
+// a dark line below, with the outline made transparent — and its selectors outweigh
+// the rule above. Those links take the ring of the visual system like everything
+// else (recently accessed items, activity links, the titles of booking options).
+.aalink,
+a.autolink,
+#page-footer a:not([class]),
+.arrow_link,
+a:not([class]),
+.activityinstance > a {
+    &.focus,
+    &:focus {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+        outline-offset: var(--manaselab-focus-offset);
+    }
+}
+
 .btn-icon {
     min-height: var(--manaselab-target-min);
     min-width: var(--manaselab-target-min);
@@ -27,6 +49,105 @@
 .btn {
     white-space: normal;
     overflow-wrap: break-word;
+}
+
+// Targets of the core and of plugins that fall below the floor. Where the control
+// can grow without moving anything it grows; where it sits inside a line of text or
+// a tight row it keeps its size and gets a transparent hit area of 44 pixels, which
+// is part of the element for the pointer but takes no room in the layout.
+@mixin manaselab-hit-area {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, var(--manaselab-target-min));
+        height: max(100%, var(--manaselab-target-min));
+        transform: translate(-50%, -50%);
+    }
+}
+
+.popover-region-toggle,
+.navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--manaselab-target-min);
+    min-height: var(--manaselab-target-min);
+}
+
+#user-menu-toggle,
+.btn-link,
+[class*="btn-subtle-"],
+[data-action="toggle-manual-completion"],
+.section-collapsemenu,
+.collapseoptiondatesbutton,
+.footer-section a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--manaselab-target-min);
+}
+
+.breadcrumb-item a,
+.course-section-header .sectionname a {
+    @include manaselab-hit-area;
+}
+
+// The chevrons of the course index sit right against the link of their section,
+// and the help icons of a form right against its field, so a 44 pixel area would
+// swallow part of their neighbour. They get the 24 pixels of WCAG 2.5.8 instead.
+a.btn[data-bs-toggle="popover"],
+.courseindex-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+}
+
+// The switch is drawn by Bootstrap from the size of the input; 44 by 24 is the
+// largest it gets without changing its shape.
+.form-switch .form-check-input {
+    width: 2.75rem;
+    height: 1.5rem;
+}
+
+// Nothing floats over the content on a narrow screen. Below 768px Boost pins the
+// toggles of the two drawers to the bottom of the viewport and shows the help
+// button of the footer from 576px, and all three sit on top of whatever scrolls
+// under them. The toggles go back into the flow, as a row of their own at the top
+// of the content, and the help button gives way to the footer content it opens,
+// which Boost already prints in place for narrow screens.
+@include media-breakpoint-down(md) {
+    .drawer-toggles {
+        z-index: auto;
+        gap: var(--manaselab-space-3);
+        margin-block: var(--manaselab-space-3) var(--manaselab-space-4);
+    }
+
+    .drawer-toggles .drawer-toggler {
+        position: static;
+    }
+
+    #page.drawers.scroll-down .drawer-toggles .drawer-toggler {
+        visibility: visible;
+        transform: none;
+    }
+
+    .drawer-toggles .drawer-toggler .btn {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .jsenabled .btn-footer-popover {
+        display: none;
+    }
+
+    .jsenabled #page-footer .footer-content-popover {
+        display: block;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

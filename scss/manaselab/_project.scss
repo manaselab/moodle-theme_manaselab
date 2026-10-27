@@ -1,0 +1,191 @@
+// Header of a project space, on top of every page of a course of type project.
+//
+// Mobile first: one column, image on top, the people below. From the medium
+// breakpoint the image sits to the left of the name and the team and the mentors
+// go side by side.
+
+.manaselab-projhead {
+    margin-block-end: var(--manaselab-space-6);
+}
+
+.manaselab-projhead__main {
+    display: flex;
+    flex-direction: column;
+}
+
+// On a phone the image is a band, not a poster: the content of the course has to
+// stay within reach of the first screen.
+.manaselab-projhead__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 180px;
+    object-fit: cover;
+}
+
+.manaselab-projhead__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-4);
+    min-width: 0;
+    padding: var(--manaselab-space-5);
+}
+
+.manaselab-projhead__eyebrow,
+.manaselab-projhead__label {
+    margin: 0;
+    font-size: var(--manaselab-fs-100);
+    font-weight: var(--manaselab-fw-bold);
+    letter-spacing: var(--manaselab-ls-caps);
+    color: var(--manaselab-blue-700);
+    text-transform: uppercase;
+}
+
+.manaselab-projhead__title {
+    margin: 0;
+    font-family: var(--manaselab-font-display);
+    font-size: var(--manaselab-fs-700);
+    font-weight: var(--manaselab-fw-bold);
+    line-height: var(--manaselab-lh-snug);
+    color: var(--manaselab-neutral-900);
+    overflow-wrap: break-word;
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-projhead__title {
+        font-size: var(--manaselab-fs-800);
+    }
+}
+
+.manaselab-projhead__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3) var(--manaselab-space-6);
+    margin: 0;
+}
+
+.manaselab-projhead__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-2);
+    min-width: 0;
+}
+
+.manaselab-projhead__fact dt {
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-projhead__fact dd {
+    margin: 0;
+}
+
+.manaselab-projhead__empty {
+    margin: 0;
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-projhead__progress,
+.manaselab-projhead__nextstep {
+    display: flex;
+    flex-direction: column;
+    gap: var(--manaselab-space-2);
+}
+
+.manaselab-projhead__progress .progress {
+    height: 8px;
+    background-color: var(--manaselab-neutral-100);
+}
+
+.manaselab-projhead__progress .progress-bar {
+    background-color: var(--manaselab-blue-500);
+}
+
+.manaselab-projhead__progress-value {
+    margin: 0;
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-projhead__nextstep .btn {
+    align-self: flex-start;
+    max-width: 100%;
+}
+
+.manaselab-projhead__edit .btn {
+    max-width: 100%;
+}
+
+.manaselab-projhead__people {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--manaselab-space-5);
+    padding: var(--manaselab-space-5);
+    border-top: 1px solid var(--manaselab-neutral-100);
+}
+
+.manaselab-projhead__group-title {
+    margin-block-end: var(--manaselab-space-3);
+    font-size: var(--manaselab-fs-300);
+    font-weight: var(--manaselab-fw-bold);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-projhead__team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3) var(--manaselab-space-5);
+    margin: 0;
+}
+
+.manaselab-projhead__member {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-3);
+    min-width: 0;
+    font-size: var(--manaselab-fs-200);
+    color: var(--manaselab-neutral-900);
+}
+
+.manaselab-projhead__member-name {
+    overflow-wrap: anywhere;
+}
+
+.manaselab-projhead__more {
+    min-height: 44px;
+    padding-inline: 0;
+}
+
+.manaselab-projhead__mentors .manaselab-person {
+    padding-block: var(--manaselab-space-3);
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-projhead__main {
+        flex-direction: row;
+    }
+
+    .manaselab-projhead__media {
+        flex: 0 0 34%;
+        max-width: 320px;
+    }
+
+    .manaselab-projhead__media img {
+        height: 100%;
+        max-height: none;
+        aspect-ratio: 4 / 3;
+        border-top-left-radius: var(--manaselab-radius-md);
+    }
+
+    .manaselab-projhead__body {
+        flex: 1;
+        padding: var(--manaselab-space-6);
+    }
+
+    .manaselab-projhead__people {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-inline: var(--manaselab-space-6);
+    }
+}

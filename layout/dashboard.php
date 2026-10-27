@@ -20,7 +20,9 @@
  * The shell is the one of theme/boost/layout/drawers.php, which is the layout this
  * page uses in Boost, with the block drawer kept and the central column replaced.
  * This is where the page reads data: the variant of the dashboard comes from the
- * enrolments and the roles of the user.
+ * enrolments and the roles of the user. Only the dashboard itself (page type
+ * my-index) is painted here; any other page on the mydashboard layout is handed to
+ * the drawers layout of Boost.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -38,6 +40,13 @@ use theme_manaselab\models\variant;
 use theme_manaselab\output\dashboard_view;
 
 defined('MOODLE_INTERNAL') || die();
+
+// The core puts other pages on this layout too (message/index.php). Those get the
+// drawers layout of Boost, as they would without the theme, and read nothing here.
+if (!manaselab::is_dashboard($PAGE)) {
+    require($CFG->dirroot . '/theme/boost/layout/drawers.php');
+    return;
+}
 
 $manaselabuserid = (int) $USER->id;
 $manaselablimit = manaselab::DASHBOARD_LIMIT;

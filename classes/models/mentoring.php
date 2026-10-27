@@ -23,10 +23,11 @@ use core_user\fields;
 use stdClass;
 
 /**
- * Who accompanies whom: the projects a mentor follows and the mentors of a team.
+ * Who accompanies whom: the projects a mentor follows, the mentors of a team and the team itself.
  *
  * A mentor is not the owner of a space but somebody with a teaching role in it,
- * so both readings start from the roles of the course and never from a field.
+ * and a member of the team somebody with a student role, so every reading starts
+ * from the roles of the course and never from a field.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -38,6 +39,9 @@ class mentoring {
 
     /** @var string[] Archetypes of the roles that accompany a space. */
     private const MENTOR_ARCHETYPES = ['editingteacher', 'teacher'];
+
+    /** @var string[] Archetypes of the roles that make up the team of a space. */
+    private const TEAM_ARCHETYPES = ['student'];
 
     /**
      * Constructor.
@@ -97,11 +101,37 @@ class mentoring {
      * @return self[]           The mentors, in the order the core lists them.
      */
     public static function find_mentors_of(int $courseid, int $limit): array {
+        return self::find_people_of($courseid, self::MENTOR_ARCHETYPES, $limit);
+    }
+
+    /**
+     * The team of one space: whoever takes part in it with a student role.
+     *
+     * The team is read with the same rules as the mentors, so a member carries an
+     * address only when the reader is allowed to see it.
+     *
+     * @param  int    $courseid Identifier of the course.
+     * @param  int    $limit    How many to return at most. Zero returns none.
+     * @return self[]           The members, in the order the core lists them.
+     */
+    public static function find_team_of(int $courseid, int $limit): array {
+        return self::find_people_of($courseid, self::TEAM_ARCHETYPES, $limit);
+    }
+
+    /**
+     * The people of one space who hold a role of the given archetypes.
+     *
+     * @param  int      $courseid   Identifier of the course.
+     * @param  string[] $archetypes Archetypes of the roles to read.
+     * @param  int      $limit      How many to return at most. Zero returns none.
+     * @return self[]               The people, in the order the core lists them.
+     */
+    private static function find_people_of(int $courseid, array $archetypes, int $limit): array {
         if ($limit < 1) {
             return [];
         }
 
-        $roleids = roles::of_archetypes(self::MENTOR_ARCHETYPES);
+        $roleids = roles::of_archetypes($archetypes);
 
         if ($roleids === []) {
             return [];

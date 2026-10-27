@@ -207,6 +207,16 @@ body.pagelayout-frontpage #page.drawers .manaselab-main-content {
     color: var(--manaselab-text-on-dark-muted);
 }
 
+// The blue ring of the visual system reads 2.7:1 on the dark panel, below the 3:1
+// of WCAG 1.4.11, so anything focused on it gets the white ring of dark surfaces.
+.manaselab-panel--dark :focus-visible,
+.manaselab-panel--dark a:focus-visible,
+.manaselab-panel--dark .btn:focus-visible {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color-on-dark);
+    outline-offset: var(--manaselab-focus-offset);
+    box-shadow: none;
+}
+
 .manaselab-frontpage__site {
     padding-block: var(--manaselab-space-9) 0;
 }

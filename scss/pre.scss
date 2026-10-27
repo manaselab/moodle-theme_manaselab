@@ -195,7 +195,8 @@ $btn-border-radius: $manaselab-radius-sm;
 $btn-border-radius-sm: $manaselab-radius-sm;
 $btn-border-radius-lg: $manaselab-radius-sm;
 
-$input-border-color: $manaselab-neutral-300;
+// neutral-500 on white is 4.52:1; the 3:1 of WCAG 1.4.11 is what a field needs to be seen.
+$input-border-color: $manaselab-neutral-500;
 $input-focus-border-color: $manaselab-blue-600;
 $input-placeholder-color: $manaselab-neutral-500;
 $input-border-radius: $manaselab-radius-sm;
@@ -204,7 +205,7 @@ $input-border-radius-lg: $manaselab-radius-sm;
 $form-label-color: $manaselab-neutral-800;
 $form-label-font-weight: $manaselab-fw-medium;
 $form-check-input-width: 1.25em;
-$form-check-input-border: 2px solid $manaselab-neutral-300;
+$form-check-input-border: 2px solid $manaselab-neutral-500;
 
 $card-border-color: $manaselab-neutral-200;
 $card-box-shadow: $manaselab-shadow-1;

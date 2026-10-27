@@ -45,6 +45,7 @@
     * langmenu - Language menu of the core, emptied by the theme.
     * hashero - Whether the hero region has anything to show.
     * heroblocks - HTML of the blocks of the hero region.
+    * herohasheading - Whether the hero carries a visible h1, which then replaces the hidden one.
     * calls - HTML of the open calls band, already rendered.
     * hasabout - Whether the about region has anything to show.
     * aboutblocks - HTML of the blocks of the about region.
@@ -76,6 +77,7 @@
         "forceblockdraweropen": false,
         "hashero": false,
         "heroblocks": "",
+        "herohasheading": false,
         "calls": "<section>Open calls</section>",
         "hasabout": false,
         "aboutblocks": "",
@@ -157,8 +159,10 @@
             {{/showsitetools}}
 
             <main class="manaselab-main">
-                <section class="manaselab-frontpage__bands" aria-labelledby="manaselab-frontpage-heading">
-                    <h1 id="manaselab-frontpage-heading" class="visually-hidden">{{heading}}</h1>
+                <section class="manaselab-frontpage__bands" {{^herohasheading}}aria-labelledby="manaselab-frontpage-heading"{{/herohasheading}}{{#herohasheading}}aria-label="{{heading}}"{{/herohasheading}}>
+                    {{^herohasheading}}
+                        <h1 id="manaselab-frontpage-heading" class="visually-hidden">{{heading}}</h1>
+                    {{/herohasheading}}
 
                     {{#hashero}}
                         <div class="manaselab-band manaselab-frontpage__region manaselab-frontpage__region--hero">

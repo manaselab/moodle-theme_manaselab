@@ -1,7 +1,7 @@
 <h1 align="center">Manas E-Lab theme</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-informational" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.2.0-informational" alt="Version">
   <a href="https://moodle.org"><img src="https://img.shields.io/badge/Moodle-5.2-orange?logo=moodle" alt="Moodle"></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="License">
@@ -337,7 +337,7 @@ keep the URL. If Moodle is not at the root of the domain, prefix `/login/…` an
 
     <p class="manaselab-band__eyebrow"><span lang="en" class="multilang">Erasmus+ · Kyrgyz-Turkish Manas University</span><span lang="ru" class="multilang">Erasmus+ · Кыргызско-Турецкий университет «Манас»</span><span lang="ky" class="multilang">Erasmus+ · Кыргыз-Түрк «Манас» университети</span><span lang="tr" class="multilang">Erasmus+ · Kırgız-Türk Manas Üniversitesi</span><span lang="es" class="multilang">Erasmus+ · Universidad Kirguís-Turca de Manas</span></p>
 
-    <h2 class="manaselab-hero__title"><span lang="en" class="multilang">Build your idea at</span><span lang="ru" class="multilang">Создай свою идею в</span><span lang="ky" class="multilang">Идеяңды ушул жерде кур:</span><span lang="tr" class="multilang">Fikrini burada geliştir:</span><span lang="es" class="multilang">Construye tu idea en</span> <span class="manaselab-hero__brand">Manas E-Lab</span></h2>
+    <h1 class="manaselab-hero__title"><span lang="en" class="multilang">Build your idea at</span><span lang="ru" class="multilang">Создай свою идею в</span><span lang="ky" class="multilang">Идеяңды ушул жерде кур:</span><span lang="tr" class="multilang">Fikrini burada geliştir:</span><span lang="es" class="multilang">Construye tu idea en</span> <span class="manaselab-hero__brand">Manas E-Lab</span></h1>
 
     <p class="manaselab-hero__lead"><span lang="en" class="multilang">Free learning spaces, mentoring and a Makerspace for students and graduates in Kyrgyzstan. Apply to an open call.</span><span lang="ru" class="multilang">Бесплатные учебные пространства, менторство и Makerspace для студентов и выпускников Кыргызстана. Подайте заявку на открытый конкурс.</span><span lang="ky" class="multilang">Кыргызстандын студенттери жана бүтүрүүчүлөрү үчүн бекер окуу мейкиндиктери, насаатчылык жана Makerspace. Ачык конкурска арыз бериңиз.</span><span lang="tr" class="multilang">Kırgızistan'daki öğrenciler ve mezunlar için ücretsiz eğitim alanları, mentorluk ve bir Makerspace. Açık bir çağrıya başvurun.</span><span lang="es" class="multilang">Espacios de formación gratuitos, mentoría y un Makerspace para estudiantes y titulados de Kirguistán. Presenta tu candidatura a una convocatoria abierta.</span></p>
 

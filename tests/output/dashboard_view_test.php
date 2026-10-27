@@ -19,7 +19,14 @@ namespace theme_manaselab\output;
 use advanced_testcase;
 use coding_exception;
 use core\context\system as context_system;
+use core\output\renderer_base;
+use ReflectionMethod;
+use theme_manaselab\models\course_fields;
+use theme_manaselab\models\enrolment;
+use theme_manaselab\models\project;
 use theme_manaselab\models\variant;
+use theme_manaselab\output\components\taxonomy_tag;
+use theme_manaselab\tests\fields_fixture;
 
 /**
  * Unit tests for the dashboard of the platform.
@@ -32,6 +39,8 @@ use theme_manaselab\models\variant;
  * @covers     \theme_manaselab\output\frontpage_view
  */
 final class dashboard_view_test extends advanced_testcase {
+    use fields_fixture;
+
     /**
      * Puts the page in a state where a renderable can be built.
      */
@@ -40,8 +49,17 @@ final class dashboard_view_test extends advanced_testcase {
 
         parent::setUp();
         $this->resetAfterTest();
+        $this->manaselab_reset();
         $PAGE->set_context(context_system::instance());
         $PAGE->set_url('/my/');
+    }
+
+    /**
+     * Leaves nothing of this test behind for the next one.
+     */
+    protected function tearDown(): void {
+        $this->manaselab_reset();
+        parent::tearDown();
     }
 
     /**
@@ -66,6 +84,52 @@ final class dashboard_view_test extends advanced_testcase {
     public function test_an_unknown_variant_is_rejected(): void {
         $this->expectException(coding_exception::class);
         new dashboard_view(variant: 'superuser');
+    }
+
+    /**
+     * The sector tag of a card names a known sector and drops an unknown one.
+     *
+     * An option the site added to the field on its own used to reach the card as
+     * the placeholder of a string that does not exist, [[sector_spacetech]].
+     */
+    public function test_the_sector_tag_drops_an_unknown_sector(): void {
+        $sectors = [...project::SECTORS, 'spacetech'];
+        $this->create_manaselab_fields($sectors);
+        $user = $this->getDataGenerator()->create_user();
+        foreach (['Cold chain' => 'agrifood', 'Cubesat' => 'spacetech'] as $name => $sector) {
+            $course = $this->getDataGenerator()->create_course([
+                'fullname' => $name,
+                'customfield_' . course_fields::SPACE_TYPE => $this->manaselab_option(
+                    course_fields::TYPES,
+                    course_fields::TYPE_PROJECT,
+                ),
+                'customfield_' . course_fields::PROJECT_SECTOR => $this->manaselab_option($sectors, $sector),
+            ]);
+            $this->getDataGenerator()->enrol_user($user->id, $course->id, 'student');
+        }
+        $this->manaselab_reset();
+
+        [$known, $unknown] = enrolment::find((int) $user->id);
+        $method = new ReflectionMethod(dashboard_view::class, 'build_sector_tag');
+
+        $tag = $method->invoke(null, $known);
+        $this->assertInstanceOf(taxonomy_tag::class, $tag);
+        $this->assertSame(
+            get_string('sector_agrifood', 'theme_manaselab'),
+            $tag->export_for_template($this->get_output())['label'],
+        );
+        $this->assertNull($method->invoke(null, $unknown));
+    }
+
+    /**
+     * The renderer the tests export with.
+     *
+     * @return renderer_base The core renderer of the page.
+     */
+    private function get_output(): renderer_base {
+        global $PAGE;
+
+        return $PAGE->get_renderer('core');
     }
 
     /**

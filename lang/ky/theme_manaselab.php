@@ -31,6 +31,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['accessibility_url'] = 'Жеткиликтүүлүк жөнүндө билдирүүнүн URL дареги';
 $string['accessibility_url_desc'] = 'Сайттын жеткиликтүүлүгү жөнүндө билдирүү барагы; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
+// Accessibility, 1.2.0: draft translation, pending review.
+$string['booking_search_label'] = 'Каталогдон издөө';
 $string['card_call_action'] = 'Конкурсту окуу';
 $string['card_call_action_name'] = 'Конкурсту окуу: {$a}';
 $string['card_call_closes'] = '{$a} жабылат';
@@ -192,6 +194,19 @@ $string['pluginname'] = 'Manas E-Lab';
 $string['privacy:metadata'] = 'Manas E-Lab темасы эч бир колдонуучунун жеке маалыматын сактабайт.';
 $string['privacy_url'] = 'Купуялык саясатынын URL дареги';
 $string['privacy_url_desc'] = 'Сайттын купуялык саясаты барагы; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
+// Project header: draft translation, pending review.
+$string['projectheader_edit'] = 'Долбоорумду түзөтүү'; // Draft, 1.2.0.
+$string['projectheader_eyebrow'] = 'Долбоор мейкиндиги';
+$string['projectheader_mentors'] = 'Насаатчылар';
+$string['projectheader_mentors_empty'] = 'Насаатчы азырынча дайындала элек. Долбоор катталгандан кийин хабдын командасы дайындайт.';
+$string['projectheader_nextstep_none'] = 'Азыр сизди күтүп турган эч нерсе жок.';
+$string['projectheader_progress'] = 'Сиздин жылыш';
+$string['projectheader_sector'] = 'Сектор';
+$string['projectheader_stage'] = 'Этап';
+$string['projectheader_stage_empty'] = 'Этап азырынча белгилене элек';
+$string['projectheader_team'] = 'Команда';
+$string['projectheader_team_all'] = 'Бүт команданы көрүү';
+$string['projectheader_team_empty'] = 'Командага азырынча эч ким кошула элек.';
 $string['region-manaselab-about'] = 'Башкы бет: Manas E-Lab эмне';
 $string['region-manaselab-hero'] = 'Башкы бет: баннер';
 $string['region-manaselab-news'] = 'Башкы бет: бул ай жана жаңылыктар';
@@ -213,6 +228,13 @@ $string['social_instagram'] = 'Instagram';
 $string['social_linkedin'] = 'LinkedIn';
 $string['social_url_desc'] = 'Долбоордун {$a} тармагындагы профилинин дареги; башкы беттин футеринен шилтеме берилет. Шилтемени жашыруу үчүн бош калтырыңыз.';
 $string['social_youtube'] = 'YouTube';
+// Space types: draft translation, pending review.
+$string['spacetype_call'] = 'Конкурс';
+$string['spacetype_community'] = 'Коомчулук';
+$string['spacetype_event'] = 'Иш-чара';
+$string['spacetype_mentoring'] = 'Насаатчылык';
+$string['spacetype_project'] = 'Долбоор';
+$string['spacetype_training'] = 'Окутуу';
 $string['state_call_archived'] = 'Архивделген';
 $string['state_call_closed'] = 'Жабык';
 $string['state_call_draft'] = 'Каралама';

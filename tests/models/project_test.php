@@ -180,4 +180,86 @@ final class project_test extends advanced_testcase {
 
         $this->assertSame('R&amp;D Manas', $projects[0]->get_name());
     }
+
+    /**
+     * A sector the site added to the field on its own is dropped, not trusted.
+     */
+    public function test_an_unknown_sector_is_dropped(): void {
+        $sectors = [...project::SECTORS, 'spacetech'];
+        $this->create_manaselab_fields($sectors);
+        $courseid = (int) $this->getDataGenerator()->create_course([
+            'fullname' => 'Cubesat',
+            'customfield_' . course_fields::SPACE_TYPE => $this->manaselab_option(
+                course_fields::TYPES,
+                course_fields::TYPE_PROJECT,
+            ),
+            'customfield_' . course_fields::PROJECT_SECTOR => $this->manaselab_option($sectors, 'spacetech'),
+        ])->id;
+        $this->manaselab_read_as_visitor();
+
+        $this->assertNull(project::sector_of(course_fields::get_values_of([$courseid])[$courseid]));
+        $this->assertNull(project::find_published()[0]->sector);
+        $this->assertNull(project::for_course($courseid)->sector);
+    }
+
+    /**
+     * The readers of the vocabulary answer with the key, or with nothing.
+     */
+    public function test_the_readers_of_the_vocabulary_answer_with_the_key(): void {
+        $this->create_manaselab_fields();
+        $courseid = $this->create_project('Cold chain', 'stage2_validation', 'agrifood');
+        $this->manaselab_reset();
+
+        $values = course_fields::get_values_of([$courseid])[$courseid];
+
+        $this->assertSame('agrifood', project::sector_of($values));
+        $this->assertSame('stage2_validation', project::stage_of($values));
+        $this->assertNull(project::sector_of([]));
+        $this->assertNull(project::stage_of([course_fields::PROJECT_STAGE => 0]));
+    }
+
+    /**
+     * The project of one course is read whoever is reading, hidden or not.
+     */
+    public function test_the_project_of_a_course_is_read_even_hidden(): void {
+        $this->create_manaselab_fields();
+        $courseid = (int) $this->getDataGenerator()->create_course([
+            'fullname' => 'Hidden project',
+            'visible' => 0,
+            'customfield_' . course_fields::SPACE_TYPE => $this->manaselab_option(
+                course_fields::TYPES,
+                course_fields::TYPE_PROJECT,
+            ),
+            'customfield_' . course_fields::PROJECT_STAGE => $this->manaselab_option(project::STAGES, 'stage3_mvp'),
+        ])->id;
+        $this->manaselab_reset();
+
+        $project = project::for_course($courseid);
+
+        $this->assertNotNull($project);
+        $this->assertSame('Hidden project', $project->get_name());
+        $this->assertSame('stage3_mvp', $project->stage);
+        $this->assertNull($project->sector);
+    }
+
+    /**
+     * A course of another type, the front page or a site without the fields hold no project.
+     */
+    public function test_only_a_project_course_holds_a_project(): void {
+        $plain = (int) $this->getDataGenerator()->create_course()->id;
+        $this->assertNull(project::for_course($plain));
+
+        $this->create_manaselab_fields();
+        $training = (int) $this->getDataGenerator()->create_course([
+            'customfield_' . course_fields::SPACE_TYPE => $this->manaselab_option(
+                course_fields::TYPES,
+                course_fields::TYPE_TRAINING,
+            ),
+        ])->id;
+        $this->manaselab_reset();
+
+        $this->assertNull(project::for_course($training));
+        $this->assertNull(project::for_course($plain));
+        $this->assertNull(project::for_course(SITEID));
+    }
 }

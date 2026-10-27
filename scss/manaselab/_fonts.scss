@@ -1,4 +1,9 @@
 // Self-hosted Montserrat and Open Sans, one face per unicode subset.
+//
+// Both are variable fonts cut down to the weights the theme uses: Montserrat
+// (display) 600 to 800 and Open Sans (body) 400 to 700. A weight outside the range
+// is drawn at the nearest end of it. Widening a range means cutting the files again
+// from the originals of the foundry, not editing these declarations.
 
 $manaselab-subset-latin:
     u+0000-00ff,
@@ -58,7 +63,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Montserrat";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600 800;
     font-display: swap;
     src: url("[[font:theme|montserrat-latin.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-latin;
@@ -67,7 +72,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Montserrat";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600 800;
     font-display: swap;
     src: url("[[font:theme|montserrat-latin-ext.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-latin-ext;
@@ -76,7 +81,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Montserrat";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600 800;
     font-display: swap;
     src: url("[[font:theme|montserrat-cyrillic.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-cyrillic;
@@ -85,7 +90,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Montserrat";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 600 800;
     font-display: swap;
     src: url("[[font:theme|montserrat-cyrillic-ext.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-cyrillic-ext;
@@ -94,7 +99,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
-    font-weight: 300 800;
+    font-weight: 400 700;
     font-display: swap;
     src: url("[[font:theme|opensans-latin.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-latin;
@@ -103,7 +108,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
-    font-weight: 300 800;
+    font-weight: 400 700;
     font-display: swap;
     src: url("[[font:theme|opensans-latin-ext.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-latin-ext;
@@ -112,7 +117,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
-    font-weight: 300 800;
+    font-weight: 400 700;
     font-display: swap;
     src: url("[[font:theme|opensans-cyrillic.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-cyrillic;
@@ -121,7 +126,7 @@ $manaselab-subset-cyrillic-ext:
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
-    font-weight: 300 800;
+    font-weight: 400 700;
     font-display: swap;
     src: url("[[font:theme|opensans-cyrillic-ext.woff2]]") format("woff2");
     unicode-range: $manaselab-subset-cyrillic-ext;
