@@ -561,7 +561,7 @@ actualitzar el mapa.
 | Una icona per tipus d'equip a la **fitxa** | El tema pinta icona i to al catàleg, on el tipus va escrit a la fila. A la fitxa el tipus és text pla sense marca pròpia, així que allà tots els tipus comparteixen una icona neutra. |
 | *Les meves reserves* en una altra pàgina del lloc | La pestanya de l'activitat, enllaçada directament: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Els codis curts del plugin necessiten la versió de pagament. |
 | Amagar el logotip del fabricant | Paràmetre de pagament, i es queda visible a propòsit: és l'atribució del programari lliure sobre el qual funciona la plataforma. El tema només li dóna aire i un to discret. |
-| Que només reservi el personal | Retirar *Reservar opcions* (`mod/booking:choose`) al rol d'estudiant **a l'activitat**: per defecte qualsevol matriculat pot reservar. |
+| Que reservi qualsevol, amb aprovació prèvia | Pot reservar qualsevol usuari identificat: `enrol_autoenrol` el matricula al curs quan l'obre i el rol d'estudiant conserva *Reservar opcions* (`mod/booking:choose`). Totes les opcions tenen *Reservar sempre només després de confirmació* (`waitforconfirmation`), així que la reserva queda pendent fins que la confirma a *Gestionar respostes* qui té `mod/booking:bookforothers` a l'activitat (Gestor del lloc, Formador del curs) o `mod/booking:alwayscanapprove` (admin), mitjançant `bookingextension_confirmation_trainer`. |
 
 ## 🗑️ Desinstal·lació
 

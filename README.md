@@ -579,7 +579,7 @@ that map**, so if a label is renamed the map has to follow.
 | An icon per equipment type on the **option page** | The theme paints icon and tint in the catalogue, where the type is written on the row. On the option page the type is plain text with no marker of its own, so all types share one neutral icon there. |
 | *My bookings* elsewhere on the site | The tab of the activity, linked directly: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. The short codes of the plugin need the paid version. |
 | Hide the manufacturer's logo | Paid setting, and it stays visible on purpose: it is the attribution of the free software the platform runs on. The theme only gives it room and a quiet tone. |
-| Only staff may book | Remove *Book booking options* (`mod/booking:choose`) from the student role **in the activity**: by default every enrolled user can book. |
+| Anyone may book, with prior approval | Any signed-in user may book: `enrol_autoenrol` enrols them in the course when they open it and the student role keeps *Book booking options* (`mod/booking:choose`). Every option has *Book always only after confirmation* (`waitforconfirmation`) on, so a booking stays pending until someone with `mod/booking:bookforothers` in the activity (site Manager, course Trainer) or `mod/booking:alwayscanapprove` (admin) confirms it under *Manage responses*, through `bookingextension_confirmation_trainer`. |
 
 ## 🗑️ Uninstalling
 

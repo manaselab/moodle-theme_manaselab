@@ -72,7 +72,9 @@ class hook_callbacks {
         }
 
         if ($page->pagetype === 'login-signup') {
-            $page->requires->js_call_amd('theme_manaselab/a11y', 'enhanceSignup');
+            $page->requires->js_call_amd('theme_manaselab/a11y', 'enhanceSignup', [
+                get_string('choose') . '...',
+            ]);
         }
 
         if (str_starts_with($page->pagetype, 'mod-booking-')) {

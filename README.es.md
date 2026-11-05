@@ -615,7 +615,7 @@ actualizar el mapa.
 | Un icono por tipo de equipo en la **ficha** | El tema pinta icono y tono en el catálogo, donde el tipo va escrito en la fila. En la ficha el tipo es texto plano sin marca propia, así que ahí todos los tipos comparten un icono neutro. |
 | *Mis reservas* en otra página del sitio | La pestaña de la actividad, enlazada directamente: `/mod/booking/view.php?id=<cmid>&whichview=mybooking`. Los códigos cortos del plugin necesitan la versión de pago. |
 | Ocultar el logotipo del fabricante | Ajuste de pago, y se queda visible a propósito: es la atribución del software libre sobre el que corre la plataforma. El tema solo le da aire y un tono discreto. |
-| Que solo reserve el personal | Retirar *Reservar opciones* (`mod/booking:choose`) al rol de estudiante **en la actividad**: por defecto cualquier matriculado puede reservar. |
+| Que reserve cualquiera, con aprobación previa | Puede reservar cualquier usuario identificado: `enrol_autoenrol` lo matricula en el curso al abrirlo y el rol de estudiante conserva *Reservar opciones* (`mod/booking:choose`). Todas las opciones tienen *Reservar siempre solo tras confirmación* (`waitforconfirmation`), así que la reserva queda pendiente hasta que la confirma en *Gestionar respuestas* quien tiene `mod/booking:bookforothers` en la actividad (Gestor del sitio, Formador del curso) o `mod/booking:alwayscanapprove` (admin), mediante `bookingextension_confirmation_trainer`. |
 
 ## 🗑️ Desinstalación
 

@@ -19,7 +19,9 @@
  * The sign-up form is a form of the core and the search of the booking catalogue
  * is a template of local_wunderbyte_table. The theme overrides neither: it only
  * adds attributes once the page is there, and it never changes a value, a name or
- * the behaviour of a control.
+ * the behaviour of a control. The one exception is the empty choice of the
+ * required profile menus of the sign-up form, which the core loses (see
+ * {@link addEmptyChoice}).
  *
  * @module     theme_manaselab/a11y
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -60,10 +62,41 @@ export const labelSearch = (label) => {
     new MutationObserver(apply).observe(document.body, {childList: true, subtree: true});
 };
 
+/** @var {string} Required menus of the custom profile fields of the sign-up form. */
+const REQUIRED_MENU_SELECTOR = 'select[name^="profile_field_"][aria-required="true"]';
+
+/**
+ * Puts back the empty choice of the required profile menus of the sign-up form.
+ *
+ * The core builds it ("Choose...") but profile_get_signup_fields() drops it again when
+ * it reads the settings of the field (profile_field_menu::get_field_config_for_external()),
+ * so the menu comes with its first option chosen and whoever does not open it sends that
+ * option. With the empty choice back, the required rule of Moodle asks for a real answer.
+ * A menu the server drew with a chosen option (the form came back with an error) is left
+ * as it is.
+ *
+ * @param {string} label Text of the empty choice, already translated.
+ */
+const addEmptyChoice = (label) => {
+    document.querySelectorAll(REQUIRED_MENU_SELECTOR).forEach((menu) => {
+        const options = Array.from(menu.options);
+        if (options.some((option) => option.value === '' || option.defaultSelected)) {
+            return;
+        }
+        menu.insertBefore(new Option(label, '', true, true), menu.firstChild);
+    });
+};
+
 /**
  * Tells a phone what each field of the sign-up form is for, and ties the password rules to the password.
+ *
+ * @param {string} chooseLabel Text of the empty choice of the required profile menus, already translated.
  */
-export const enhanceSignup = () => {
+export const enhanceSignup = (chooseLabel) => {
+    if (chooseLabel) {
+        addEmptyChoice(chooseLabel);
+    }
+
     Object.entries(SIGNUP_FIELDS).forEach(([id, attributes]) => {
         const field = document.getElementById(id);
         if (!field) {

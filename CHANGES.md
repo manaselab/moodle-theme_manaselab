@@ -2,6 +2,21 @@
 
 All notable changes to this plugin are documented here.
 
+## Unreleased
+
+### Fixed
+
+- **Required profile menus on the sign-up form** — they came with their first
+  option chosen, so whoever did not open the menu sent that option (for
+  `university`, the Manas university, which also decides the dynamic cohort).
+  The core builds the empty "Choose..." choice but `profile_get_signup_fields()`
+  drops it again (`profile_field_menu::get_field_config_for_external()`).
+  `theme_manaselab/a11y::enhanceSignup` now puts it back, chosen, on every
+  required `profile_field_*` menu, so the required rule of Moodle asks for a real
+  answer. A menu that comes back from the server with a chosen option (the form
+  had an error) is left as it is. The text is the `choose` string of the core,
+  passed by the hook (task 31).
+
 ## 1.2.0 — 26 October 2026
 
 The fixes of the accessibility audit of task 24 (`AUDITORIA-ACCESIBILIDAD.md`)

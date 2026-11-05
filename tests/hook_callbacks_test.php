@@ -123,7 +123,8 @@ final class hook_callbacks_test extends advanced_testcase {
     }
 
     /**
-     * The sign-up form asks for the module that adds the purpose of its fields.
+     * The sign-up form asks for the module that adds the purpose of its fields,
+     * with the text of the empty choice of its required menus.
      */
     public function test_the_sign_up_form_gets_the_accessibility_module(): void {
         global $PAGE;
@@ -133,7 +134,9 @@ final class hook_callbacks_test extends advanced_testcase {
 
         $this->call_before_http_headers();
 
-        $this->assertStringContainsString('enhanceSignup', $PAGE->requires->get_end_code());
+        $code = $PAGE->requires->get_end_code();
+        $this->assertStringContainsString('enhanceSignup', $code);
+        $this->assertStringContainsString(json_encode(get_string('choose') . '...'), $code);
     }
 
     /**
