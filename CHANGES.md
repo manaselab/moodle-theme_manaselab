@@ -4,6 +4,20 @@ All notable changes to this plugin are documented here.
 
 ## Unreleased
 
+### Changed
+
+- **Menu items with children open on hover** — the main menu now has items with a
+  second level (Training › Training, Mentoring). On a device with a mouse the
+  submenu opens when the pointer is over the item; a click and the keyboard open
+  it as before, and touch screens keep the click (`scss/manaselab/_navbar.scss`).
+
+### Added
+
+- **Video panel on the front page** — a block whose content is wrapped in
+  `.manaselab-video` shows the video the media filter embeds at the width of the
+  panel, in 16:9, instead of the fixed size of the player, so it does not overflow
+  on a phone (`scss/manaselab/_frontpage.scss`).
+
 ### Fixed
 
 - **Required profile menus on the sign-up form** — they came with their first

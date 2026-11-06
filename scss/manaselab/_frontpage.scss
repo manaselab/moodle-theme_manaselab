@@ -161,6 +161,25 @@ body.pagelayout-frontpage #page.drawers .manaselab-main-content {
     color: var(--manaselab-neutral-0);
 }
 
+// A video embedded by the media filter in a front page block takes the width of
+// the panel and keeps its proportion, instead of the fixed size of the player.
+.manaselab-video .mediaplugin,
+.manaselab-video .mediaplugin > div {
+    display: block;
+    width: 100%;
+    max-width: none;
+}
+
+.manaselab-video iframe,
+.manaselab-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--manaselab-radius-lg);
+}
+
 .manaselab-feature {
     display: flex;
     flex-direction: column;

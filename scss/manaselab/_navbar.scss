@@ -71,6 +71,15 @@
     border-bottom-color: var(--manaselab-blue-600);
 }
 
+// A menu item with children opens on hover too; a click or the keyboard still opens it.
+@media (hover: hover) and (pointer: fine) {
+    .primary-navigation .navigation .dropdown:hover > .dropdown-menu {
+        display: block;
+        top: 100%;
+        margin-top: 0;
+    }
+}
+
 #usernavigation .usermenu .dropdown-toggle {
     font-size: var(--manaselab-fs-300);
     font-weight: var(--manaselab-fw-medium);
