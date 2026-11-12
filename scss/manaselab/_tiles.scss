@@ -1,0 +1,25 @@
+// Course page of format_tiles.
+
+// The row that holds section 0 and the controls button makes the page scroll sideways
+// on narrow screens: its negative gutter margins go past the course content, and from
+// 576px to 767px the button does not fit in its .col-sm-1. Drop the gutter, size the
+// button column to its content and give the rest of the row to section 0.
+.format-tiles #section-zero-container > .row {
+    --bs-gutter-x: 0;
+}
+
+@include media-breakpoint-up(sm) {
+    .format-tiles #section-zero-container > .row {
+        > .col-sm-11 {
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+        }
+
+        > .col-sm-1 {
+            flex: 0 0 auto;
+            width: auto;
+            padding-left: map-get($spacers, 2);
+        }
+    }
+}
