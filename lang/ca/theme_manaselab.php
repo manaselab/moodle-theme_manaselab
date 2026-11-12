@@ -35,6 +35,7 @@ $string['card_call_action'] = 'Llegir la convocatòria';
 $string['card_call_action_name'] = 'Llegir la convocatòria: {$a}';
 $string['card_call_closes'] = 'Tanca el {$a}';
 $string['card_call_opens'] = 'Obre el {$a}';
+$string['card_course_field'] = '{$a->name}: {$a->value}';
 $string['card_space_action'] = 'Obrir l\'espai';
 $string['card_space_action_name'] = 'Obrir l\'espai: {$a}';
 $string['card_space_languages'] = 'Idiomes:';

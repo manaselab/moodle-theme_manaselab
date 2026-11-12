@@ -57,6 +57,7 @@ $manaselabmentored = [];
 $manaselabreviews = [];
 $manaselabbookings = [];
 $manaselabtoday = [];
+$manaselabprogrammes = programme::find_of_user($manaselabuserid, $manaselablimit);
 
 if ($manaselabvariant === variant::PROJECT) {
     $manaselabprojects = enrolment::find_by_type($manaselabuserid, course_fields::TYPE_PROJECT, $manaselablimit);
@@ -96,4 +97,6 @@ echo $OUTPUT->render(new dashboard_view(
     reviews: $manaselabreviews,
     bookings: $manaselabbookings,
     today: $manaselabtoday,
+    programmes: $manaselabprogrammes,
+    featured: $manaselabprogrammes === [] ? programme::find_featured() : null,
 ));

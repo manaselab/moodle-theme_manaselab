@@ -1,0 +1,109 @@
+// Course listing of a category page as a grid of cards.
+//
+// The grid is a list, so a screen reader announces how many courses the page holds.
+// The card reuses the card of the front page; only what is proper to a course is here.
+
+.manaselab-coursecat {
+    margin-block: var(--manaselab-space-5);
+}
+
+.manaselab-coursecat__grid {
+    display: grid;
+    gap: var(--manaselab-grid-gap);
+    grid-template-columns: 1fr;
+    margin: var(--manaselab-space-4) 0;
+    padding: 0;
+}
+
+@include media-breakpoint-up(md) {
+    .manaselab-coursecat__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@include media-breakpoint-up(xl) {
+    .manaselab-coursecat__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.manaselab-coursecat__item {
+    min-width: 0;
+}
+
+.manaselab-coursecard .manaselab-card__media img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--manaselab-neutral-50);
+}
+
+.manaselab-coursecard .manaselab-card__body {
+    gap: var(--manaselab-space-3);
+}
+
+.manaselab-coursecard .manaselab-card__title {
+    font-size: var(--manaselab-fs-400);
+}
+
+.manaselab-coursecard__category {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--manaselab-space-2);
+    margin: 0;
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-medium);
+    color: var(--manaselab-blue-700);
+}
+
+.manaselab-coursecard__summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.manaselab-coursecard__hidden {
+    margin: 0;
+}
+
+// The name stretches over the card, so the ring goes on the card, the target the
+// reader sees, and the link itself draws none.
+.manaselab-coursecard__link:focus-visible {
+    outline: 0;
+    box-shadow: none;
+}
+
+.manaselab-coursecard:has(.manaselab-coursecard__link:focus-visible) {
+    outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+    outline-offset: var(--manaselab-focus-offset);
+}
+
+.manaselab-coursecard--dimmed .manaselab-card__media img {
+    opacity: .6;
+}
+
+.manaselab-coursecard--dimmed .manaselab-card__title {
+    color: var(--manaselab-neutral-600);
+}
+
+// The enrolment icons of the core keep their tooltip: they sit above the stretched link.
+.manaselab-coursecard__footer {
+    position: relative;
+    z-index: 2;
+    justify-content: flex-start;
+}
+
+.manaselab-coursecard__footer .enrolmenticons {
+    display: flex;
+    gap: var(--manaselab-space-2);
+}
+
+.manaselab-coursecard__footer .icon {
+    margin: 0;
+    color: var(--manaselab-neutral-600);
+}
+
+.manaselab-coursecat .paging {
+    margin-block: var(--manaselab-space-4);
+}

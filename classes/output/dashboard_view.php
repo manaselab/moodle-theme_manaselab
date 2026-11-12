@@ -32,6 +32,7 @@ use theme_manaselab\models\course_fields;
 use theme_manaselab\models\enrolment;
 use theme_manaselab\models\mentoring;
 use theme_manaselab\models\nextstep;
+use theme_manaselab\models\programme;
 use theme_manaselab\models\project;
 use theme_manaselab\models\reservation;
 use theme_manaselab\models\variant;
@@ -79,6 +80,8 @@ class dashboard_view implements named_templatable, renderable, templatable {
      * @param  array         $reviews  Work waiting to be reviewed, each a reviewqueue model, in reading order.
      * @param  array         $bookings Bookings of the user, each a reservation model, in reading order.
      * @param  array         $today    Bookings of the laboratory today, each a reservation model, in reading order.
+     * @param  array         $programmes Programmes the user is allocated to, each a programme model, in reading order.
+     * @param  programme|null $featured  Public programme to invite the user to when the user has none.
      * @throws coding_exception When the variant is not one of the five.
      */
     public function __construct(
@@ -102,6 +105,10 @@ class dashboard_view implements named_templatable, renderable, templatable {
         private readonly array $bookings = [],
         /** @var array Bookings of the laboratory today, each a reservation model, in reading order. */
         private readonly array $today = [],
+        /** @var array Programmes the user is allocated to, each a programme model, in reading order. */
+        private readonly array $programmes = [],
+        /** @var programme|null Public programme to invite the user to when the user has none. */
+        private readonly ?programme $featured = null,
     ) {
         if (!in_array($this->variant, variant::VARIANTS, true)) {
             throw new coding_exception("Unknown dashboard variant: {$this->variant}");
@@ -165,9 +172,12 @@ class dashboard_view implements named_templatable, renderable, templatable {
      */
     private function render_sections(renderer_base $output): string {
         return match ($this->variant) {
-            variant::NOTHING => $this->render_start_here($output) . $this->render_spaces($output),
-            variant::TRAINING => $this->render_spaces($output),
-            variant::PROJECT => $this->render_next_step($output)
+            variant::NOTHING => $this->render_programmes($output)
+                . $this->render_start_here($output)
+                . $this->render_spaces($output),
+            variant::TRAINING => $this->render_programmes($output) . $this->render_spaces($output),
+            variant::PROJECT => $this->render_programmes($output)
+                . $this->render_next_step($output)
                 . $this->render_projects($output)
                 . $this->render_spaces($output),
             variant::MENTOR => $this->render_mentored($output)
@@ -611,6 +621,73 @@ class dashboard_view implements named_templatable, renderable, templatable {
             content: html_writer::div(html_writer::div($body, 'card-body'), 'card manaselab-card manaselab-card--accent'),
             id: 'manaselab-dashboard-start',
         ));
+    }
+
+    /**
+     * The programmes of the user, or the invitation to the featured one.
+     *
+     * Startup Journey is the main path of the platform, so the section leads the
+     * column: the user either sees the programmes already joined or a card that
+     * opens the featured programme in the catalogue, where access is requested.
+     * Without either, the section is left out.
+     *
+     * @param  renderer_base $output The renderer.
+     * @return string                HTML of the section.
+     */
+    private function render_programmes(renderer_base $output): string {
+        $component = manaselab::COMPONENT;
+
+        if ($this->programmes !== []) {
+            $cards = '';
+            foreach ($this->programmes as $programme) {
+                $cards .= $output->render($this->build_programme_card($programme));
+            }
+            $content = html_writer::div($cards, 'manaselab-card-grid manaselab-card-grid--2');
+        } else if ($this->featured !== null) {
+            $content = html_writer::div(
+                $output->render($this->build_programme_card($this->featured)),
+                'manaselab-card-grid manaselab-card-grid--2',
+            );
+        } else {
+            return '';
+        }
+
+        return $output->render(new dashboard_section(
+            title: get_string('dashboard_programmes_title', $component),
+            content: $content,
+            id: 'manaselab-dashboard-programmes',
+            actionlabel: get_string('dashboard_programmes_all', $component),
+            actionurl: new url('/enrol/programs/my/index.php'),
+        ));
+    }
+
+    /**
+     * The card of one programme.
+     *
+     * @param  programme  $programme The programme.
+     * @return card_space            The card of that programme.
+     */
+    private function build_programme_card(programme $programme): card_space {
+        $component = manaselab::COMPONENT;
+        $name = $programme->get_name();
+        $key = match (true) {
+            !$programme->allocated => 'request',
+            $programme->completed => 'completed',
+            default => 'open',
+        };
+
+        return new card_space(
+            title: $name,
+            summary: $programme->get_summary(),
+            url: $programme->get_url(),
+            actionlabel: get_string("dashboard_programme_action_{$key}", $component),
+            actionname: get_string("dashboard_programme_action_{$key}_name", $component, $name),
+            imageurl: $programme->get_image_url()?->out(false) ?? '',
+            meta: [[
+                'icon' => $programme->completed ? 'fa-solid fa-circle-check' : 'fa-solid fa-route',
+                'text' => get_string("dashboard_programme_status_{$key}", $component),
+            ]],
+        );
     }
 
     /**

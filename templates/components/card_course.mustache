@@ -1,0 +1,105 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/card_course
+
+    Card of one course of the listing of a category page.
+
+    The heading is an h3: the grid sits under the h2 of the course listing. The name
+    of the course is the only link of the card and stretches over the whole card, so
+    the card is one target; the focus ring is drawn on the card, which is what the
+    reader sees as the target. The image is decorative because the name already says
+    which course this is, so it takes an empty text alternative. The summary is cut
+    at three lines by the clamp of the theme, never in PHP. The category and the
+    contacts are text, not links, so no second link competes with the name.
+
+    Context variables required for this template:
+    * courseid - Identifier of the course.
+    * title - Name of the course, already formatted.
+    * url - Page of the course.
+    * hasimage - Whether the card has an image.
+    * imageurl - Address of the image, or of the generated pattern.
+    * category - Name of the category, already formatted.
+    * summary - Summary of the course, as plain text.
+    * hastags - Whether the card carries field tags.
+    * tags - Field tags, each with its HTML already rendered.
+    * hascontacts - Whether the card names course contacts.
+    * contacts - Course contacts, each with the names of its roles and its name.
+    * icons - HTML of the enrolment icons of the core, already rendered.
+    * dimmed - Whether the course is hidden from students.
+
+    Example context (json):
+    {
+        "courseid": 31,
+        "title": "Prototyping in the Makers Lab",
+        "url": "https://example.org/course/view.php?id=31",
+        "hasimage": true,
+        "imageurl": "https://example.org/pluginfile.php/1/course/overviewfiles/cover.jpg",
+        "category": "Training",
+        "summary": "Turn a sketch into a working prototype with the tools of the lab.",
+        "hastags": true,
+        "tags": [{"html": "<span class=\"manaselab-tag manaselab-tag--brand\">Training</span>"}],
+        "hascontacts": true,
+        "contacts": [{"roles": "Teacher", "name": "Aigerim Sadykova"}],
+        "icons": "",
+        "dimmed": false
+    }
+}}
+<article class="card manaselab-card manaselab-card--interactive manaselab-coursecard h-100{{#dimmed}} manaselab-coursecard--dimmed{{/dimmed}}"
+        data-courseid="{{courseid}}">
+    {{#hasimage}}
+        <div class="manaselab-card__media">
+            <img src="{{imageurl}}" alt="" loading="lazy">
+        </div>
+    {{/hasimage}}
+    <div class="manaselab-card__body">
+        {{#category}}
+            <p class="manaselab-coursecard__category">
+                <i class="fa-regular fa-folder" aria-hidden="true"></i>
+                <span class="visually-hidden">{{#str}} category {{/str}}:</span>
+                <span>{{{ category }}}</span>
+            </p>
+        {{/category}}
+        <h3 class="manaselab-card__title">
+            <a class="manaselab-coursecard__link stretched-link" href="{{ url }}">{{{ title }}}</a>
+        </h3>
+        {{#dimmed}}
+            <p class="manaselab-coursecard__hidden">
+                <span class="badge bg-secondary text-dark">{{#str}} hiddenfromstudents {{/str}}</span>
+            </p>
+        {{/dimmed}}
+        {{#summary}}<p class="manaselab-card__text manaselab-coursecard__summary">{{.}}</p>{{/summary}}
+        {{#hastags}}
+            <ul class="manaselab-tag-row list-unstyled mb-0">
+                {{#tags}}<li>{{{ html }}}</li>{{/tags}}
+            </ul>
+        {{/hastags}}
+        {{#hascontacts}}
+            <ul class="manaselab-card__meta manaselab-card__meta--stacked list-unstyled mb-0">
+                {{#contacts}}
+                    <li>
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        <span><span class="fw-bold">{{roles}}:</span> {{name}}</span>
+                    </li>
+                {{/contacts}}
+            </ul>
+        {{/hascontacts}}
+    </div>
+    {{#icons}}
+        <div class="manaselab-card__footer manaselab-coursecard__footer">{{{ icons }}}</div>
+    {{/icons}}
+</article>

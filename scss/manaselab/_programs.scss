@@ -1,0 +1,45 @@
+// Programs plugin (enrol_programs): images of the catalogue and of My programs.
+//
+// The plugin gives these images and cards a fixed height (15em for the programme,
+// 12rem for the course images, 25em to 36em for the course cards), so the pictures
+// stretch or squash as the column changes width. They keep a 16:9 frame instead,
+// the picture fills it without distortion and the card grows with its content.
+// The selectors repeat the page ids of the plugin so they win over its styles.
+// Upload programme and course images in 16:9 (for example 1200 x 675).
+
+@mixin manaselab-programs-image {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+.programbox .programimage img,
+#page-admin-enrol-programs-management-program .programimage img {
+    @include manaselab-programs-image;
+}
+
+#page-enrol-programs-my-program,
+#page-enrol-programs-catalogue-program,
+#page-enrol-programs-my-index,
+#page-enrol-programs-catalogue-index {
+    .course-card,
+    .program-card {
+        height: auto;
+        min-height: 0;
+
+        .card-img-top {
+            @include manaselab-programs-image;
+        }
+    }
+}
+
+// The My programs block, wherever it is placed.
+.block_myprograms {
+    .program-card .card-img-top,
+    .course-card .card-img-top {
+        @include manaselab-programs-image;
+    }
+}

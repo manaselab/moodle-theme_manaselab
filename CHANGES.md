@@ -13,6 +13,41 @@ All notable changes to this plugin are documented here.
 
 ### Added
 
+- **My programmes on the dashboard** — a section leads the dashboard of learners,
+  project teams and accounts with nothing yet: the programmes of the Programs plugin
+  the user is allocated to, each as a card with its state, or, when the user has
+  none, a card that opens the public programme (Startup Journey) in the catalogue to
+  request access. The theme only reads the tables of `enrol_programs` and leaves the
+  section out when the plugin is missing (`classes/models/programme.php`,
+  `classes/output/dashboard_view.php`, `layout/dashboard.php`, strings in every
+  language).
+- **Startup Journey highlight on the front page** — styles for an HTML block whose
+  content is wrapped in `.manaselab-sj`: eyebrow, lead, the five phases as numbered
+  pills and two buttons (`scss/manaselab/_frontpage.scss`).
+- **Programme and course images in 16:9** — the Programs plugin fixed the height of
+  the programme image (15em) and of the course images of a programme (12rem, cards of
+  25em to 36em), so pictures stretched as the column changed width. They now keep a
+  16:9 frame with `object-fit: cover` and the cards grow with their content, in the
+  catalogue, My programs and the My programs block (`scss/manaselab/_programs.scss`).
+- **Course cards on the category pages** — the courses of a category page
+  (`/course/index.php?categoryid=…`) are now a grid of cards like the ones on the
+  front page (one column on a phone, two on a tablet, three on a wide screen)
+  instead of the plain list of Boost. Each card shows the course image (the first
+  image of the overview files, or the pattern the core draws for a course without
+  one), the category, the name as the only link of the card, the summary cut at
+  three lines, the custom fields the core list shows as tags, the course contacts
+  and the enrolment icons. Select fields use the words of the theme for their
+  options (space type, call status, project stage, sector), and the languages of
+  a space are written each in its own language. Unticked checkboxes and text
+  areas are left out of the card; they stay on the course page. The name
+  stretches over the card, the image has an empty text alternative, the heading
+  is an h3 under a hidden "Courses" h2, and the keyboard focus ring is drawn on
+  the card. Paging and "view more" are unchanged. Search results, the front page
+  and the dashboard keep the core list, as do the courses of a subcategory
+  expanded inside the tree. New: `classes/output/core/course_renderer.php`,
+  `classes/output/components/card_course.php`,
+  `templates/components/card_course.mustache`, `scss/manaselab/_coursecat.scss`
+  and the `card_course_field` string.
 - **Video panel on the front page** — a block whose content is wrapped in
   `.manaselab-video` shows the video the media filter embeds at the width of the
   panel, in 16:9, instead of the fixed size of the player, so it does not overflow

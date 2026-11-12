@@ -243,3 +243,58 @@ body.pagelayout-frontpage #page.drawers .manaselab-main-content {
 .manaselab-frontpage__site .manaselab-main-content > br {
     display: none;
 }
+
+// Startup Journey highlight of the front page (HTML block of the about region).
+// The list of phases wraps as numbered pills, so it reads in order on any width.
+.manaselab-sj__eyebrow {
+    margin: 0 0 var(--manaselab-space-2);
+    font-size: var(--manaselab-fs-200);
+    font-weight: var(--manaselab-fw-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--manaselab-blue-700);
+}
+
+.manaselab-sj__lead {
+    max-width: 60rem;
+    margin: 0 0 var(--manaselab-space-4);
+    font-size: var(--manaselab-fs-300);
+    line-height: var(--manaselab-lh-body);
+}
+
+.manaselab-sj__phases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    margin: 0 0 var(--manaselab-space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.manaselab-sj__phase {
+    display: flex;
+    align-items: center;
+    gap: var(--manaselab-space-2);
+    padding: var(--manaselab-space-2) var(--manaselab-space-3) var(--manaselab-space-2) var(--manaselab-space-2);
+    border-radius: 999px;
+    background-color: var(--manaselab-blue-50);
+    color: var(--manaselab-neutral-900);
+    font-weight: var(--manaselab-fw-medium);
+
+    .manaselab-medallion {
+        width: 32px;
+        height: 32px;
+        font-size: var(--manaselab-fs-200);
+    }
+}
+
+.manaselab-sj__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--manaselab-space-3);
+    margin: 0;
+
+    .btn {
+        min-height: var(--manaselab-target-min);
+    }
+}
