@@ -34,6 +34,7 @@ use theme_manaselab\models\course_fields;
 use theme_manaselab\models\enrolment;
 use theme_manaselab\models\mentoring;
 use theme_manaselab\models\nextstep;
+use theme_manaselab\models\programme;
 use theme_manaselab\models\reservation;
 use theme_manaselab\models\reviewqueue;
 use theme_manaselab\models\variant;
