@@ -21,6 +21,61 @@
     @include manaselab-programs-image;
 }
 
+// List view of the catalogue: the plugin floats the image to the right of each
+// programme box, so a large image pushes the text aside and breaks the layout.
+// The plugin writes the box in PHP with the image, title, tags, summary and
+// allocation as loose siblings, so the theme cannot wrap the text. The box becomes
+// a grid instead (a grid item ignores the float):
+// - phones and tablets: one column, the image first at full width, the text below;
+// - from the lg breakpoint (992 px): two columns, the image on the left at most half
+//   of the box, and every text part stacked in the right column, from the top.
+.programs .programbox {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: var(--manaselab-space-3);
+
+    > * {
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    .programimage {
+        grid-row: 1;
+        width: 100%;
+        margin: 0;
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        // Four rows for the text parts (title, tags, summary, allocation) and a last
+        // flexible row that takes whatever height the image needs beyond the text,
+        // so a tall image never spreads the text apart.
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: repeat(4, auto) 1fr;
+        column-gap: var(--manaselab-space-5);
+        row-gap: 0;
+
+        > * {
+            grid-column: 2;
+        }
+
+        > :not(.programimage) + :not(.programimage) {
+            margin-top: var(--manaselab-space-2);
+        }
+
+        .programimage {
+            grid-column: 1;
+            grid-row: 1 / -1;
+            align-self: start;
+        }
+    }
+}
+
 #page-enrol-programs-my-program,
 #page-enrol-programs-catalogue-program,
 #page-enrol-programs-my-index,

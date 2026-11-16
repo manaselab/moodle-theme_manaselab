@@ -11,6 +11,18 @@ All notable changes to this plugin are documented here.
   submenu opens when the pointer is over the item; a click and the keyboard open
   it as before, and touch screens keep the click (`scss/manaselab/_navbar.scss`).
 
+### Fixed
+
+- **Programme image in the catalogue list** (`/enrol/programs/catalogue/index.php`) —
+  the plugin floated the image to the right, so a large image pushed the title and
+  summary aside. The plugin writes the box in PHP with the image and the text parts
+  as loose siblings (no template or renderer to override), so each box is now a CSS
+  grid: from the `lg` breakpoint (992 px) up, two columns, the image on the left at
+  most 50 % of the box and the title, tags, summary and allocation stacked on the
+  right from the top (a last flexible row takes the extra height of a tall image);
+  on phones and tablets, one column with the image first at full width
+  (`scss/manaselab/_programs.scss`).
+
 ### Added
 
 - **My programmes on the dashboard** — a section leads the dashboard of learners,
