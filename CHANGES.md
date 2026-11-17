@@ -10,11 +10,16 @@ All notable changes to this plugin are documented here.
   second level (Training › Training, Mentoring). On a device with a mouse the
   submenu opens when the pointer is over the item; a click and the keyboard open
   it as before, and touch screens keep the click (`scss/manaselab/_navbar.scss`).
-- **Project cards on the home page link to their course** — the title of each card
-  in the projects band now opens the course that holds the project, like the
-  project cards of the dashboard. A visitor who cannot enter the course gets the
-  usual login or enrolment page (`classes/models/project.php` gets `get_url()`,
-  `classes/output/frontpage_view.php`).
+- **Project cards on the home page link to their course** — each card in the
+  projects band ends with an "Open project" button (outline, as on the space
+  cards; strings `card_project_action` and `card_project_action_name` in every
+  language) that opens the course holding the project. The button is the only link
+  of the card and its accessible name carries the project name; the sector tag moves
+  from the footer to the end of the body (`.manaselab-card__sector`). A visitor who cannot
+  enter the course gets the usual login or enrolment page. The dashboard project
+  cards keep the link on the title (`classes/models/project.php` gets `get_url()`,
+  `classes/output/components/card_project.php`, `templates/components/card_project.mustache`,
+  `classes/output/frontpage_view.php`, `scss/manaselab/components/_card.scss`).
 
 ### Fixed
 

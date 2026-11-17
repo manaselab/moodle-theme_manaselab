@@ -57,6 +57,12 @@
     padding: var(--manaselab-space-5);
 }
 
+// Sector tag of a project card: last in the body, pushed to its bottom so the tags
+// line up across cards of different height.
+.manaselab-card__sector {
+    margin-top: auto;
+}
+
 .manaselab-card__title {
     margin: 0;
     font-family: var(--manaselab-font-display);

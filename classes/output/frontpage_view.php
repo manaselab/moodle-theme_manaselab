@@ -347,7 +347,8 @@ class frontpage_view implements named_templatable, renderable, templatable {
     /**
      * The card of one project of the showcase.
      *
-     * The title links to the course that holds the project. A visitor who cannot enter
+     * A button "Open the project" at the foot of the card opens the course that holds
+     * the project, as on the space cards. A visitor who cannot enter
      * the course meets the usual login or enrolment page there. Stage and sector are
      * dropped when the site has not filled them in, rather than shown empty.
      *
@@ -366,6 +367,8 @@ class frontpage_view implements named_templatable, renderable, templatable {
                 : new taxonomy_tag(get_string("sector_{$item->sector}", $component), 'brand'),
             url: $item->get_url(),
             imageurl: $item->get_image_url(),
+            actionlabel: get_string('card_project_action', $component),
+            actionname: get_string('card_project_action_name', $component, $item->get_name()),
         );
     }
 

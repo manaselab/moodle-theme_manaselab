@@ -33,6 +33,10 @@
     * hassector - Whether the card carries the sector of the project.
     * sector - HTML of the sector tag, already rendered.
     * url - Page of the project, null when there is none.
+    * titlelink - Whether the title carries the link to the project.
+    * hasaction - Whether the card ends with a button to the project instead.
+    * actionlabel - Label of that button, already translated.
+    * actionname - Accessible name of that button, which names the project.
     * hasimage - Whether the project has an image.
     * imageurl - Address of the image.
     * imagealt - Text alternative of the image, empty when decorative.
@@ -48,6 +52,10 @@
         "hassector": false,
         "sector": "",
         "url": null,
+        "titlelink": false,
+        "hasaction": false,
+        "actionlabel": "",
+        "actionname": "",
         "hasimage": false,
         "imageurl": "",
         "imagealt": ""
@@ -72,12 +80,15 @@
             <div class="manaselab-card__role">{{{ role }}}</div>
         {{/hasrole}}
         <h3 class="manaselab-card__title">
-            {{#url}}<a href="{{ url }}">{{{ title }}}</a>{{/url}}
-            {{^url}}{{{ title }}}{{/url}}
+            {{#titlelink}}<a href="{{ url }}">{{{ title }}}</a>{{/titlelink}}
+            {{^titlelink}}{{{ title }}}{{/titlelink}}
         </h3>
         {{#need}}<p class="manaselab-card__text clamp-2">{{{ . }}}</p>{{/need}}
+        {{#hassector}}<div class="manaselab-card__sector">{{{ sector }}}</div>{{/hassector}}
     </div>
-    {{#hassector}}
-        <div class="manaselab-card__footer">{{{ sector }}}</div>
-    {{/hassector}}
+    {{#hasaction}}
+        <div class="manaselab-card__footer">
+            <a class="btn btn-outline-primary" href="{{ url }}" aria-label="{{actionname}}">{{actionlabel}}</a>
+        </div>
+    {{/hasaction}}
 </article>

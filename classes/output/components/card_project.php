@@ -29,6 +29,10 @@ use core\url;
  * stage vocabulary (R3.4) nor the list of sectors (R3.5) is confirmed yet, so the
  * card holds no vocabulary of its own.
  *
+ * With an action label the link to the project is a button at the foot of the card,
+ * the only link of the card, whose accessible name carries the name of the project
+ * (as on the space cards). Without one, the link sits on the title.
+ *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -45,6 +49,8 @@ class card_project implements named_templatable, renderable, templatable {
      * @param string            $imageurl Address of the image of the project.
      * @param string            $imagealt Text alternative of the image, empty when decorative.
      * @param taxonomy_tag|null $role     Relation of the reader to the project, on the dashboard.
+     * @param string            $actionlabel Label of the button to the project, already translated.
+     * @param string            $actionname  Accessible name of that button, which names the project.
      */
     public function __construct(
         /** @var string Name of the project, as plain text. */
@@ -63,6 +69,10 @@ class card_project implements named_templatable, renderable, templatable {
         private readonly string $imagealt = '',
         /** @var taxonomy_tag|null Relation of the reader to the project, on the dashboard. */
         private readonly ?taxonomy_tag $role = null,
+        /** @var string Label of the button to the project, already translated. */
+        private readonly string $actionlabel = '',
+        /** @var string Accessible name of that button, which names the project. */
+        private readonly string $actionname = '',
     ) {
     }
 
@@ -83,6 +93,9 @@ class card_project implements named_templatable, renderable, templatable {
      * @return array                 Template context.
      */
     public function export_for_template(renderer_base $output): array {
+        $target = $this->url?->out(false);
+        $hasaction = $target !== null && $this->actionlabel !== '';
+
         return [
             'title' => $this->title,
             'need' => $this->need,
@@ -90,8 +103,11 @@ class card_project implements named_templatable, renderable, templatable {
             'stage' => $this->stage === null ? '' : $output->render($this->stage),
             'hassector' => $this->sector !== null,
             'sector' => $this->sector === null ? '' : $output->render($this->sector),
-            'url' => $this->url?->out(false),
-            'hasimage' => $this->imageurl !== '',
+            'url' => $target,
+            'titlelink' => $target !== null && !$hasaction,
+            'hasaction' => $hasaction,
+            'actionlabel' => $this->actionlabel,
+            'actionname' => $this->actionname,            'hasimage' => $this->imageurl !== '',
             'imageurl' => $this->imageurl,
             'imagealt' => $this->imagealt,
             'hasrole' => $this->role !== null,
