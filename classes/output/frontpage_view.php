@@ -347,11 +347,9 @@ class frontpage_view implements named_templatable, renderable, templatable {
     /**
      * The card of one project of the showcase.
      *
-     * The card carries no link. The page of a project is the project space of phases
-     * two and three, which does not exist, and the course behind it is not open to a
-     * visitor: sending anonymous readers to a course they cannot enter is worse than
-     * showing them a card that only reads. Stage and sector are dropped when the site
-     * has not filled them in, rather than shown empty.
+     * The title links to the course that holds the project. A visitor who cannot enter
+     * the course meets the usual login or enrolment page there. Stage and sector are
+     * dropped when the site has not filled them in, rather than shown empty.
      *
      * @param  project      $item The project.
      * @return card_project       Its card.
@@ -366,6 +364,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
             sector: $item->sector === null
                 ? null
                 : new taxonomy_tag(get_string("sector_{$item->sector}", $component), 'brand'),
+            url: $item->get_url(),
             imageurl: $item->get_image_url(),
         );
     }

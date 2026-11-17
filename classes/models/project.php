@@ -17,6 +17,7 @@
 namespace theme_manaselab\models;
 
 use core\context\course as context_course;
+use core\url;
 use core_collator;
 use core_course\external\course_summary_exporter;
 
@@ -251,6 +252,15 @@ class project {
         }
 
         return format_string($this->need, true, ['context' => context_course::instance($this->courseid)]);
+    }
+
+    /**
+     * The page of the project.
+     *
+     * @return url The course that holds the project.
+     */
+    public function get_url(): url {
+        return new url('/course/view.php', ['id' => $this->courseid]);
     }
 
     /**
