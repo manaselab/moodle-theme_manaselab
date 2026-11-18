@@ -1,0 +1,11 @@
+// Enrolment page of a course (/enrol/index.php).
+//
+// The course box at the top of the page lists every course custom field that is
+// visible to everyone. Those fields feed the cards of the theme (stage, sector,
+// need of a project, state of a call...), and here they would read as a raw list of
+// internal data, so the page hides them. Their visibility setting stays as it is,
+// because the theme and the course listings still read them.
+
+#page-enrol-index .coursebox .customfields-container {
+    display: none;
+}

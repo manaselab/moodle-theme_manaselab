@@ -20,6 +20,11 @@ All notable changes to this plugin are documented here.
   cards keep the link on the title (`classes/models/project.php` gets `get_url()`,
   `classes/output/components/card_project.php`, `templates/components/card_project.mustache`,
   `classes/output/frontpage_view.php`, `scss/manaselab/components/_card.scss`).
+- **Course custom fields hidden on the enrolment page** — the course box of
+  `/enrol/index.php` listed every course custom field visible to everyone (space
+  type, project stage and sector, project profile...) as raw data. The page now hides
+  that list; the fields keep their visibility because the theme cards and the
+  course listings still read them (`scss/manaselab/_enrol.scss`).
 
 ### Fixed
 
