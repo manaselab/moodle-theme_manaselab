@@ -214,7 +214,7 @@ portada es redueix a l'institucional.
 | URL de comunitat | L'àrea de comunitat (fòrums, grups). |
 | URL de convocatòries | El llistat de convocatòries. |
 | URL de formació | El llistat d'espais de formació. |
-| URL de reserva d'espais | L'activitat de reserves del Manas Makers Lab. |
+| URL de reserva d'espais | L'aparador d'espais reservables, `/local/tipbooking/index.php`. |
 | URL de la política de privacitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
 | URL de la declaració d'accessibilitat | Enllaçada des de la fila legal. Buida amaga l'enllaç. |
 | URL de la pàgina de contacte | Enllaçada des de la fila legal. Buida fa que l'enllaç escrigui a l'adreça de correu de contacte. |
@@ -390,7 +390,7 @@ aquest ordre:
 
 | El compte | Veu |
 |---|---|
-| Administra el lloc, o té un rol de l'arquetip *gestor* | Avui al laboratori, les activitats que esperen revisió i el plafó que obre la gestió d'espais |
+| Administra el lloc, pot gestionar els espais reservables (`local/tipbooking:manage` al lloc), o té un rol de l'arquetip *gestor* al lloc | Avui al laboratori (totes les reserves de tots els espais d'aquell dia, amb qui les ha fet), les activitats que esperen revisió i el plafó que obre la gestió d'espais |
 | Fa classe en un espai de tipus *projecte* | Els projectes que acompanya amb com va cada un, la feina que l'espera i les seves pròpies reserves |
 | Està matriculat en un espai de tipus *projecte* | Les etapes del projecte amb la que és en curs, l'activitat que l'espera, els seus projectes i els seus espais de formació |
 | Només està matriculat en espais de formació | Els seus espais de formació |
@@ -406,10 +406,10 @@ i `event`. Un camp de tipus *Llista* desa la **posició** de l'opció, així que
 opcions noves s'afegeixen al **final** de la llista i mai pel mig: inserir-ne una
 desplaça tots els espais ja classificats.
 
-**El paràmetre.** Pestanya *Escriptori* dels paràmetres del tema: l'**activitat de
-reserves del laboratori**, amb l'`id` que apareix a l'adreça d'aquesta activitat.
-L'escriptori en llegeix les reserves, i mentre valgui zero les seccions i la peça
-del calaix que mostren reserves simplement no hi són.
+**Les reserves.** L'escriptori i el calaix llegeixen les reserves de
+`local_tipbooking`, sense cap paràmetre: les reserves del lector que encara no han
+acabat i, per als gestors, totes les reserves del dia. Sense el plugin instal·lat, les
+seccions i la peça del calaix que mostren reserves simplement no hi són.
 
 **Què ha de configurar el lloc un cop.** L'escriptori de Moodle porta quatre blocs
 propis (*Vista general de cursos*, *Línia de temps*, *Calendari* i *Elements

@@ -226,7 +226,7 @@ install.
 | Community URL | The community area (forums, groups). |
 | Calls URL | The listing of calls. |
 | Training URL | The listing of training spaces. |
-| Space bookings URL | The booking activity of the Manas Makers Lab. |
+| Space bookings URL | The showcase of bookable spaces, `/local/tipbooking/index.php`. |
 | Privacy policy URL | Linked from the legal row. Empty hides the link. |
 | Accessibility statement URL | Linked from the legal row. Empty hides the link. |
 | Contact page URL | Linked from the legal row. Empty falls back to writing to the contact email address. |
@@ -399,7 +399,7 @@ in this order:
 
 | The account | Sees |
 |---|---|
-| Administers the site, can administer the booking activity of the laboratory, or holds a role of the *manager* archetype at the level of the site | Today in the laboratory, the activities waiting to be reviewed, and the panel that opens the management of spaces |
+| Administers the site, can manage the bookable spaces (`local/tipbooking:manage` at site level), or holds a role of the *manager* archetype at the level of the site | Today in the laboratory (every booking of every space that day, with who made it), the activities waiting to be reviewed, and the panel that opens the management of spaces |
 | Teaches a space of type *project* | The projects they accompany with how each one is doing, the work waiting for them, and their own bookings |
 | Is enrolled in a space of type *project* | The stages of the project with the one it is in, the activity waiting for them, their projects and their learning spaces |
 | Is enrolled in a learning space only | Their learning spaces |
@@ -409,12 +409,11 @@ The line under the greeting changes with each of the five, and every section tha
 can be empty carries its own empty state with a way out.
 
 **Who runs the hub.** A manager role held in one course or in one category does
-not make anybody a manager of the hub: the manager dashboard shows the agenda of
-the laboratory and the way into its administration, so what it asks for is
-`mod/booking:updatebooking` on the booking activity named in the *Dashboard* tab
-— which a role assigned in the category above it also grants. Whoever holds a
-manager role only at the level of the site is a manager of the hub too. Everybody
-else keeps the dashboard of their own situation.
+not make anybody a manager of the hub: the manager dashboard shows the bookings of
+the spaces and the way into their management, so what it asks for is
+`local/tipbooking:manage` at the level of the site. Whoever holds a manager role
+only at the level of the site is a manager of the hub too. Everybody else keeps the
+dashboard of their own situation.
 
 **The addresses of the mentors.** The *My mentors* piece of the drawer offers a
 way to write to each mentor only when the reader may see the address: the mentor
@@ -429,10 +428,10 @@ theme reads by their neutral key: `call`, `training`, `project`, `mentoring`,
 new options are added at the **end** of the list and never in the middle: inserting
 one shifts every space that was already classified.
 
-**The setting.** *Dashboard* tab of the theme settings: the **booking activity of
-the laboratory**, as the `id` in the address of that activity. The dashboard reads
-its bookings from there, and while it is zero the sections and the drawer piece
-that show bookings are simply not there.
+**The bookings.** The dashboard and the drawer read the bookings from
+`local_tipbooking`, with no setting: the bookings of the reader that have not ended,
+and for the managers every booking of the day. Without the plugin installed, the
+sections and the drawer piece that show bookings are simply not there.
 
 **What the site has to set once.** The dashboard of Moodle comes with four blocks
 of its own (*Course overview*, *Timeline*, *Calendar* and *Recently accessed

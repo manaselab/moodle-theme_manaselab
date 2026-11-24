@@ -169,11 +169,30 @@ final class variant_test extends advanced_testcase {
     }
 
     /**
+     * Whoever can manage the bookable spaces at site level runs the hub, whatever the role.
+     */
+    public function test_whoever_manages_the_spaces_is_a_manager_of_the_hub(): void {
+        if (!reservation::is_available()) {
+            $this->markTestSkipped('local_tipbooking is not installed on this site.');
+        }
+        $this->create_manaselab_fields();
+        $user = $this->getDataGenerator()->create_user();
+        $systemid = context_system::instance()->id;
+        $roleid = $this->getDataGenerator()->create_role(['shortname' => 'spacesmanager']);
+        assign_capability('local/tipbooking:manage', CAP_ALLOW, $roleid, $systemid);
+        role_assign($roleid, $user->id, $systemid);
+        $this->manaselab_reset();
+
+        $this->assertTrue(variant::is_manager((int) $user->id));
+        $this->assertSame(variant::MANAGER, variant::resolve((int) $user->id));
+    }
+
+    /**
      * A manager role held in one course does not run the hub.
      *
-     * The manager dashboard shows the agenda of the laboratory and the way into its
-     * administration, so it belongs to whoever administers the laboratory and not to
-     * whoever holds a manager role anywhere on the site.
+     * The manager dashboard shows the bookings of the spaces and the way into their
+     * management, so it belongs to whoever manages the spaces and not to whoever holds
+     * a manager role anywhere on the site.
      */
     public function test_a_manager_of_one_course_is_not_a_manager_of_the_hub(): void {
         $this->create_manaselab_fields();

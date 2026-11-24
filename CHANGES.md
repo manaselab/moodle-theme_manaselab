@@ -6,6 +6,22 @@ All notable changes to this plugin are documented here.
 
 ### Changed
 
+- **The dashboard reads the bookings from `local_tipbooking`** — the bookings of the
+  reader, the bookings of the day for the managers and the *My bookings* piece of the
+  drawer no longer read the booking activity of `mod_booking` but the bookable spaces
+  of `local_tipbooking`, when it is installed (`classes/models/reservation.php`). A row
+  shows the space, the day and the hours; *Today in the laboratory* adds who booked,
+  and the places of the old options are gone. The links lead to the showcase, to *My
+  bookings* and to the management of the spaces. The manager dashboard is for whoever
+  holds `local/tipbooking:manage` at site level instead of
+  `mod/booking:updatebooking` on the activity (`classes/models/variant.php`).
+- **The *Dashboard* setting is gone** — the booking activity of the laboratory
+  (`dashboard_booking_cmid`) is no longer needed: its settings page, its strings in
+  every language and the string of the places are removed. The upgrade to 2026112400
+  deletes the stored value and, when the *Space bookings URL* still points to
+  `mod_booking`, moves it to the showcase (`db/upgrade.php`). The accessibility fixes of
+  the pages of `mod_booking` stay until the module is uninstalled.
+
 - **Menu items with children open on hover** — the main menu now has items with a
   second level (Training › Training, Mentoring). On a device with a mouse the
   submenu opens when the pointer is over the item; a click and the keyboard open

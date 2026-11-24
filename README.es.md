@@ -214,7 +214,7 @@ se reduce al institucional.
 | URL de comunidad | El área de comunidad (foros, grupos). |
 | URL de convocatorias | El listado de convocatorias. |
 | URL de formación | El listado de espacios de formación. |
-| URL de reserva de espacios | La actividad de reservas del Manas Makers Lab. |
+| URL de reserva de espacios | El escaparate de espacios reservables, `/local/tipbooking/index.php`. |
 | URL de la política de privacidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
 | URL de la declaración de accesibilidad | Enlazada desde la fila legal. Vacía oculta el enlace. |
 | URL de la página de contacto | Enlazada desde la fila legal. Vacía hace que el enlace escriba a la dirección de correo de contacto. |
@@ -393,7 +393,7 @@ usuario, en este orden:
 
 | La cuenta | Ve |
 |---|---|
-| Administra el sitio, o tiene un rol del arquetipo *gestor* | Hoy en el laboratorio, las actividades que esperan revisión y el panel que abre la gestión de espacios |
+| Administra el sitio, puede gestionar los espacios reservables (`local/tipbooking:manage` en el sitio), o tiene un rol del arquetipo *gestor* en el sitio | Hoy en el laboratorio (todas las reservas de todos los espacios ese día, con quién las hizo), las actividades que esperan revisión y el panel que abre la gestión de espacios |
 | Da clase en un espacio de tipo *proyecto* | Los proyectos que acompaña con cómo va cada uno, el trabajo que la espera y sus propias reservas |
 | Está matriculada en un espacio de tipo *proyecto* | Las etapas del proyecto con la que está en curso, la actividad que la espera, sus proyectos y sus espacios de formación |
 | Solo está matriculada en espacios de formación | Sus espacios de formación |
@@ -409,10 +409,10 @@ y `event`. Un campo de tipo *Lista* guarda la **posición** de la opción, así 
 opciones nuevas se añaden al **final** de la lista y nunca por el medio: insertar
 una desplaza todos los espacios ya clasificados.
 
-**El ajuste.** Pestaña *Escritorio* de los ajustes del tema: la **actividad de
-reservas del laboratorio**, con el `id` que aparece en la dirección de esa
-actividad. El escritorio lee de ahí sus reservas, y mientras valga cero las
-secciones y la pieza del cajón que muestran reservas simplemente no están.
+**Las reservas.** El escritorio y el cajón leen las reservas de `local_tipbooking`,
+sin ningún ajuste: las reservas del lector que aún no han terminado y, para los
+gestores, todas las reservas del día. Sin el plugin instalado, las secciones y la
+pieza del cajón que muestran reservas simplemente no están.
 
 **Lo que el sitio tiene que configurar una vez.** El escritorio de Moodle trae
 cuatro bloques propios (*Vista general de cursos*, *Línea de tiempo*, *Calendario* y

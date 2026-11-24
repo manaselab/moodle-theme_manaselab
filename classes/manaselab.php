@@ -77,9 +77,6 @@ class manaselab {
     /** @var string Setting that holds how many projects the showcase of the front page shows. */
     public const SETTING_PROJECT_LIMIT = 'frontpage_project_limit';
 
-    /** @var string Setting that holds the booking activity of the laboratory the dashboard reads. */
-    public const SETTING_BOOKING_CMID = 'dashboard_booking_cmid';
-
     /** @var string Page type of the dashboard, the only page the dashboard layout of the theme paints. */
     public const DASHBOARD_PAGETYPE = 'my-index';
 
@@ -269,17 +266,6 @@ class manaselab {
         $limit = (int) get_config(self::COMPONENT, self::SETTING_PROJECT_LIMIT);
 
         return $limit > 0 ? $limit : project::DEFAULT_LIMIT;
-    }
-
-    /**
-     * The booking activity of the laboratory the dashboard reads its bookings from.
-     *
-     * @return int|null The course module identifier, or null when the site has not set it.
-     */
-    public static function get_dashboard_booking_cmid(): ?int {
-        $cmid = (int) get_config(self::COMPONENT, self::SETTING_BOOKING_CMID);
-
-        return $cmid > 0 ? $cmid : null;
     }
 
     /**

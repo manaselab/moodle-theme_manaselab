@@ -16,239 +16,189 @@
 
 namespace theme_manaselab\models;
 
+use context_system;
 use core\url;
-use mod_booking\booking;
-use mod_booking\singleton_service;
+use core_component;
+use core_user\fields;
+use local_tipbooking\booking_manager;
+use local_tipbooking\models\booking;
+use local_tipbooking\models\space;
 use stdClass;
-use theme_manaselab\manaselab;
 
 /**
- * The bookings of the equipment of the laboratory the dashboard shows.
+ * The bookings of spaces the dashboard shows, read from local_tipbooking.
  *
- * The rows are read with the query builder of the booking module itself, the one
- * its own free tab uses, so the theme reads its API and touches none of its code.
- * Everything here answers with nothing when the module is not installed or when
- * the activity of the laboratory is not set in the settings of the theme.
+ * The theme reads the public API and the tables of the plugin and touches none of its
+ * code. Everything here answers with nothing when the plugin is not installed, so the
+ * theme works on a site without it.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class reservation {
-    /** @var string View of the booking activity that lists the bookings of the reader. */
-    public const VIEW_MINE = 'mybooking';
+    /** @var string Component that stores the bookings. */
+    public const COMPONENT = 'local_tipbooking';
 
-    /** @var int How many times the day reads over its own limit before it drops what nobody booked. */
-    private const DAY_OVERSCAN = 3;
+    /** @var string View of the bookings of the reader. */
+    public const VIEW_MINE = 'mine';
+
+    /** @var string View of the management of the spaces. */
+    public const VIEW_MANAGE = 'manage';
+
+    /** @var string[] Page of each view; the empty view is the showcase. */
+    private const VIEW_PAGES = [
+        '' => '/local/tipbooking/index.php',
+        self::VIEW_MINE => '/local/tipbooking/mybookings.php',
+        self::VIEW_MANAGE => '/local/tipbooking/manage.php',
+    ];
 
     /**
      * Constructor.
      *
-     * @param string   $name     Name of the equipment, ready to print.
-     * @param int|null $start    When the booking starts, or null when it has no date.
-     * @param int|null $end      When the booking ends, or null when it has no date.
-     * @param string   $location Where the equipment is, ready to print.
-     * @param int      $places   How many places the option has.
-     * @param int      $booked   How many people have booked the option.
+     * @param string $name   Name of the space, ready to print.
+     * @param int    $start  When the booking starts.
+     * @param int    $end    When the booking ends.
+     * @param string $person Who booked, ready to print; empty in the bookings of the reader.
      */
     private function __construct(
-        /** @var string Name of the equipment, ready to print. */
+        /** @var string Name of the space, ready to print. */
         public readonly string $name,
-        /** @var int|null When the booking starts, or null when it has no date. */
-        public readonly ?int $start,
-        /** @var int|null When the booking ends, or null when it has no date. */
-        public readonly ?int $end,
-        /** @var string Where the equipment is, ready to print. */
-        public readonly string $location,
-        /** @var int How many places the option has. */
-        public readonly int $places,
-        /** @var int How many people have booked the option. */
-        public readonly int $booked = 0,
+        /** @var int When the booking starts. */
+        public readonly int $start,
+        /** @var int When the booking ends. */
+        public readonly int $end,
+        /** @var string Who booked, ready to print; empty in the bookings of the reader. */
+        public readonly string $person = '',
     ) {
     }
 
     /**
      * Whether the dashboard can read bookings at all.
      *
-     * @return bool True when the module is installed and the settings name its activity.
+     * @return bool True when local_tipbooking is installed.
      */
     public static function is_available(): bool {
-        return class_exists(booking::class) && manaselab::get_dashboard_booking_cmid() !== null;
+        return core_component::get_component_directory(self::COMPONENT) !== null;
     }
 
     /**
-     * The bookings of one user that are still to come, the soonest first.
-     *
-     * A booking the reader has already used is not what the dashboard is for: it
-     * offers the whole list behind its own link. An option with no date at all is
-     * kept, because there is nothing that says it has passed.
+     * The bookings of one user that have not ended, the soonest first.
      *
      * @param  int    $userid Identifier of the user.
      * @param  int    $limit  How many to return at most. Zero returns none.
      * @return self[]         The bookings.
      */
     public static function find_of_user(int $userid, int $limit): array {
-        return self::query(
-            $limit,
-            $userid,
-            '(coursestarttime IS NULL OR coursestarttime = 0 OR coursestarttime >= :manaselabfrom)',
-            ['manaselabfrom' => time()],
+        if ($limit < 1 || !self::is_available()) {
+            return [];
+        }
+
+        $bookings = booking_manager::get_user_bookings($userid, true, $limit);
+        $names = self::space_names(array_map(static fn(booking $item): int => $item->spaceid, $bookings));
+
+        return array_map(
+            static fn(booking $item): self => new self($names[$item->spaceid] ?? '', $item->timestart, $item->timeend),
+            $bookings,
         );
     }
 
     /**
-     * Every booking of the laboratory on one day, the soonest first.
+     * Every active booking of every space that starts on one day, the soonest first.
      *
-     * The query builder of the module only filters by who booked when it is given a
-     * user, so reading the laboratory as a whole returns every option published for
-     * the day, booked or not. The ones nobody booked are dropped here, which is why
-     * the day reads more rows than it shows.
+     * The day is the one of the reader, as the rest of the dashboard.
      *
      * @param  int    $timestamp Any moment of the day to read.
      * @param  int    $limit     How many to return at most. Zero returns none.
      * @return self[]            The bookings.
      */
     public static function find_of_day(int $timestamp, int $limit): array {
-        if ($limit < 1) {
-            return [];
-        }
-
-        $start = usergetmidnight($timestamp);
-        $options = self::query(
-            $limit * self::DAY_OVERSCAN,
-            null,
-            '(coursestarttime >= :manaselabfrom AND coursestarttime < :manaselabto)',
-            ['manaselabfrom' => $start, 'manaselabto' => $start + DAYSECS],
-            true,
-        );
-
-        $booked = array_values(array_filter($options, static fn(self $item): bool => $item->booked > 0));
-
-        return array_slice($booked, 0, $limit);
-    }
-
-    /**
-     * The page of the booking activity of the laboratory.
-     *
-     * @param  string   $view Optional view of the activity, such as the one of the reader.
-     * @return url|null       The page, or null when the settings do not name the activity.
-     */
-    public static function get_url(string $view = ''): ?url {
-        $cmid = manaselab::get_dashboard_booking_cmid();
-
-        if ($cmid === null) {
-            return null;
-        }
-
-        $params = ['id' => $cmid];
-        if ($view !== '') {
-            $params['whichview'] = $view;
-        }
-
-        return new url('/mod/booking/view.php', $params);
-    }
-
-    /**
-     * Reads the options of the activity of the laboratory.
-     *
-     * @param  int      $limit         How many to return at most.
-     * @param  int|null $userid        Identifier of the user whose bookings are read, null for everybody.
-     * @param  string   $additional    Extra condition of the query, already parenthesised.
-     * @param  array    $window        Parameters of that condition.
-     * @param  bool     $countbookings Whether each option carries how many people booked it.
-     * @return self[]                  The bookings.
-     */
-    private static function query(
-        int $limit,
-        ?int $userid = null,
-        string $additional = '',
-        array $window = [],
-        bool $countbookings = false,
-    ): array {
         global $DB;
 
         if ($limit < 1 || !self::is_available()) {
             return [];
         }
 
-        $cmid = manaselab::get_dashboard_booking_cmid();
-        $instance = singleton_service::get_instance_of_booking_by_cmid($cmid);
-
-        if ($instance === null) {
-            return [];
-        }
-
-        [$fields, $sqlfrom, $where, $params] = booking::get_options_filter_sql(
-            0,
-            0,
-            '',
-            null,
-            $instance->context,
-            [],
-            ['bookingid' => (int) $instance->id],
-            $userid,
-            [MOD_BOOKING_STATUSPARAM_BOOKED],
-            $additional,
-        );
-
+        $start = usergetmidnight($timestamp);
+        $namefields = fields::for_name()->get_sql('u')->selects;
         $records = $DB->get_records_sql(
-            "SELECT $fields FROM $sqlfrom WHERE $where ORDER BY coursestarttime ASC",
-            array_merge($params, $window),
+            "SELECT b.id, b.spaceid, b.timestart, b.timeend $namefields
+               FROM {" . booking::TABLE . "} b
+               JOIN {user} u ON u.id = b.userid
+              WHERE b.status = :active AND b.timestart >= :from AND b.timestart < :to
+           ORDER BY b.timestart ASC, b.id ASC",
+            ['active' => booking::STATUS_ACTIVE, 'from' => $start, 'to' => $start + DAYSECS],
             0,
             $limit,
         );
+        $names = self::space_names(array_map(static fn(stdClass $row): int => (int) $row->spaceid, $records));
 
-        $options = array_values($records);
-        $booked = $countbookings
-            ? self::count_bookings(array_map(static fn(stdClass $option): int => (int) $option->id, $options))
-            : [];
-
-        return array_map(
-            static fn(stdClass $option): self => self::from_record($option, (int) ($booked[$option->id] ?? 0)),
-            $options,
-        );
+        return array_values(array_map(
+            static fn(stdClass $row): self => new self(
+                $names[(int) $row->spaceid] ?? '',
+                (int) $row->timestart,
+                (int) $row->timeend,
+                fullname($row),
+            ),
+            $records,
+        ));
     }
 
     /**
-     * How many people have booked each of a set of options.
+     * A page of the bookings.
      *
-     * @param  int[] $optionids Identifiers of the options.
-     * @return array            The number of bookings by option identifier.
+     * @param  string   $view Empty for the showcase, VIEW_MINE for the bookings of the reader or
+     *                        VIEW_MANAGE for the management of the spaces.
+     * @return url|null       The page, or null when the plugin is not installed.
      */
-    private static function count_bookings(array $optionids): array {
+    public static function get_url(string $view = ''): ?url {
+        if (!self::is_available()) {
+            return null;
+        }
+
+        return new url(self::VIEW_PAGES[$view] ?? self::VIEW_PAGES['']);
+    }
+
+    /**
+     * The day and the hours of the booking, as one line.
+     *
+     * @return string "Thursday, 3 December 2026 · 10:00-12:00", in the time zone of the reader.
+     */
+    public function get_window(): string {
+        return userdate($this->start, get_string('strftimedaydate', 'langconfig')) . ' · ' . $this->get_time();
+    }
+
+    /**
+     * The hours of the booking.
+     *
+     * @return string "10:00-12:00", in the time zone of the reader.
+     */
+    public function get_time(): string {
+        $format = get_string('strftimetime24', 'langconfig');
+
+        return userdate($this->start, $format) . '-' . userdate($this->end, $format);
+    }
+
+    /**
+     * Names of some spaces, ready to print.
+     *
+     * @param  int[] $spaceids Identifiers of the spaces.
+     * @return array           Name by space identifier.
+     */
+    private static function space_names(array $spaceids): array {
         global $DB;
 
-        if ($optionids === []) {
+        $spaceids = array_unique($spaceids);
+        if ($spaceids === []) {
             return [];
         }
 
-        [$insql, $params] = $DB->get_in_or_equal($optionids, SQL_PARAMS_NAMED, 'manaselabopt');
-        $params['manaselabbooked'] = MOD_BOOKING_STATUSPARAM_BOOKED;
+        $context = context_system::instance();
+        $names = $DB->get_records_list(space::TABLE, 'id', $spaceids, '', 'id, name');
 
-        return $DB->get_records_sql_menu(
-            "SELECT optionid, COUNT(1)
-               FROM {booking_answers}
-              WHERE optionid $insql AND waitinglist = :manaselabbooked
-           GROUP BY optionid",
-            $params,
-        );
-    }
-
-    /**
-     * Turns one option of the booking module into a booking of the dashboard.
-     *
-     * @param  stdClass $record The option, as the query builder of the module returned it.
-     * @param  int      $booked How many people have booked it.
-     * @return self             The booking.
-     */
-    private static function from_record(stdClass $record, int $booked = 0): self {
-        return new self(
-            name: format_string($record->text ?? ''),
-            start: empty($record->coursestarttime) ? null : (int) $record->coursestarttime,
-            end: empty($record->courseendtime) ? null : (int) $record->courseendtime,
-            location: format_string($record->location ?? ''),
-            places: (int) ($record->maxanswers ?? 0),
-            booked: $booked,
+        return array_map(
+            static fn(stdClass $row): string => format_string($row->name, true, ['context' => $context]),
+            $names,
         );
     }
 }

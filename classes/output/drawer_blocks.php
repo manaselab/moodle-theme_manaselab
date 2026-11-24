@@ -126,7 +126,7 @@ class drawer_blocks {
      *
      * @param  renderer_base $output   The renderer.
      * @param  array         $bookings Bookings of the reader, each a reservation model.
-     * @return string|null             HTML of the piece, or null when the site has no laboratory activity set.
+     * @return string|null             HTML of the piece, or null when local_tipbooking is not installed.
      */
     private static function bookings(renderer_base $output, array $bookings): ?string {
         $component = manaselab::COMPONENT;
@@ -148,7 +148,7 @@ class drawer_blocks {
             foreach ($bookings as $booking) {
                 $content .= $output->render(new list_row(
                     title: $booking->name,
-                    lines: [$booking->location],
+                    lines: [$booking->get_window()],
                     state: status_pill::for_task_state('confirmed'),
                 ));
             }

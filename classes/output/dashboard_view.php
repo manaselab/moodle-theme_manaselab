@@ -291,7 +291,7 @@ class dashboard_view implements named_templatable, renderable, templatable {
      * The bookings of the user.
      *
      * @param  renderer_base $output The renderer.
-     * @return string                HTML of the section, empty when the site has no laboratory activity set.
+     * @return string                HTML of the section, empty when local_tipbooking is not installed.
      */
     private function render_bookings(renderer_base $output): string {
         $component = manaselab::COMPONENT;
@@ -312,7 +312,7 @@ class dashboard_view implements named_templatable, renderable, templatable {
             foreach ($this->bookings as $booking) {
                 $rows .= $output->render(new list_row(
                     title: $booking->name,
-                    lines: [self::format_window($booking), $booking->location],
+                    lines: [$booking->get_window()],
                     state: status_pill::for_task_state('confirmed'),
                 ));
             }
@@ -329,10 +329,10 @@ class dashboard_view implements named_templatable, renderable, templatable {
     }
 
     /**
-     * The bookings of the laboratory today.
+     * The bookings of every space today, with who made them.
      *
      * @param  renderer_base $output The renderer.
-     * @return string                HTML of the section, empty when the site has no laboratory activity set.
+     * @return string                HTML of the section, empty when local_tipbooking is not installed.
      */
     private function render_today(renderer_base $output): string {
         $component = manaselab::COMPONENT;
@@ -363,12 +363,9 @@ class dashboard_view implements named_templatable, renderable, templatable {
             foreach ($this->today as $booking) {
                 $rows .= $output->render(new list_row(
                     title: $booking->name,
-                    lines: [
-                        $booking->location,
-                        get_string('dashboard_booking_places', $component, $booking->places),
-                    ],
+                    lines: [$booking->person],
                     state: status_pill::for_task_state('confirmed'),
-                    chip: self::format_time($booking),
+                    chip: $booking->get_time(),
                 ));
             }
             $content = $lead . html_writer::div($rows, 'manaselab-rows');
@@ -382,14 +379,14 @@ class dashboard_view implements named_templatable, renderable, templatable {
     }
 
     /**
-     * The panel that leads to the tools of the laboratory.
+     * The panel that leads to the management of the spaces and their bookings.
      *
      * @param  renderer_base $output The renderer.
      * @return string                HTML of the panel, empty when there is nowhere to send the reader.
      */
     private function render_management(renderer_base $output): string {
         $component = manaselab::COMPONENT;
-        $url = reservation::get_url() ?? manaselab::get_navigation_url('booking');
+        $url = reservation::get_url(reservation::VIEW_MANAGE) ?? manaselab::get_navigation_url('booking');
 
         if ($url === null) {
             return '';
@@ -401,40 +398,6 @@ class dashboard_view implements named_templatable, renderable, templatable {
             actionlabel: get_string('dashboard_management_action', $component),
             actionurl: $url,
         ));
-    }
-
-    /**
-     * The day and the hours of one booking, as one line.
-     *
-     * @param  reservation $booking The booking.
-     * @return string               The line, empty when the booking carries no dates.
-     */
-    private static function format_window(reservation $booking): string {
-        if ($booking->start === null) {
-            return '';
-        }
-
-        $day = userdate($booking->start, get_string('strftimedaydate', 'langconfig'));
-        $time = self::format_time($booking);
-
-        return $time === '' ? $day : "{$day} · {$time}";
-    }
-
-    /**
-     * The hours of one booking.
-     *
-     * @param  reservation $booking The booking.
-     * @return string               The range, or the start alone, or nothing.
-     */
-    private static function format_time(reservation $booking): string {
-        if ($booking->start === null) {
-            return '';
-        }
-
-        $format = get_string('strftimetime24', 'langconfig');
-        $start = userdate($booking->start, $format);
-
-        return $booking->end === null ? $start : $start . '-' . userdate($booking->end, $format);
     }
 
     /**

@@ -16,9 +16,7 @@
 
 namespace theme_manaselab\models;
 
-use core\context\module as context_module;
 use core\context\system as context_system;
-use theme_manaselab\manaselab;
 
 /**
  * Which of the five dashboards a user gets.
@@ -27,9 +25,9 @@ use theme_manaselab\manaselab;
  * first, because a manager or a mentor works on the platform instead of taking
  * part in it, and the spaces of the user afterwards.
  *
- * A manager of the hub is whoever can administer the booking activity of the
- * laboratory, which is what the manager dashboard is about, and not whoever
- * happens to hold a manager role somewhere on the site.
+ * A manager of the hub is whoever can manage the bookable spaces, which is what the
+ * manager dashboard is about, and not whoever happens to hold a manager role
+ * somewhere on the site.
  *
  * @package    theme_manaselab
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
@@ -66,8 +64,8 @@ class variant {
     /** @var string Archetype of the roles that make a user a manager of the hub, at system level. */
     private const MANAGER_ARCHETYPE = 'manager';
 
-    /** @var string Capability that makes a user a manager of the laboratory. */
-    private const MANAGER_CAPABILITY = 'mod/booking:updatebooking';
+    /** @var string Capability, at system level, that makes a user a manager of the spaces. */
+    private const MANAGER_CAPABILITY = 'local/tipbooking:manage';
 
     /**
      * The variant of the dashboard of one user.
@@ -101,19 +99,18 @@ class variant {
      * Whether the user runs the hub.
      *
      * A manager role held in one course or in one category does not make anybody a
-     * manager of the hub: what does is being able to administer the booking activity
-     * of the laboratory, which a role assigned anywhere above it also grants.
+     * manager of the hub: what does is being able to manage the bookable spaces, which
+     * is checked at system level.
      *
      * @param  int  $userid Identifier of the user.
-     * @return bool         True when the user administers the site, the laboratory or holds a manager role of the site.
+     * @return bool         True when the user administers the site, manages the spaces or holds a manager role of the site.
      */
     public static function is_manager(int $userid): bool {
         if (is_siteadmin($userid)) {
             return true;
         }
 
-        $laboratory = self::laboratory_context();
-        if ($laboratory !== null && has_capability(self::MANAGER_CAPABILITY, $laboratory, $userid)) {
+        if (reservation::is_available() && has_capability(self::MANAGER_CAPABILITY, context_system::instance(), $userid)) {
             return true;
         }
 
@@ -144,21 +141,5 @@ class variant {
         }
 
         return false;
-    }
-
-    /**
-     * The context of the booking activity of the laboratory.
-     *
-     * @return context_module|null The context, or null when the module is not installed,
-     *                             the settings do not name the activity or it no longer exists.
-     */
-    private static function laboratory_context(): ?context_module {
-        if (!reservation::is_available()) {
-            return null;
-        }
-
-        $context = context_module::instance(manaselab::get_dashboard_booking_cmid(), IGNORE_MISSING);
-
-        return $context === false ? null : $context;
     }
 }
