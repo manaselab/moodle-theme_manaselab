@@ -6,6 +6,16 @@ All notable changes to this plugin are documented here.
 
 ### Changed
 
+- **Front page bands turn into a slider when they overflow** — the open calls,
+  learning spaces and project showcase bands keep their cards per row (three, three
+  and four). When a band has more cards than fit in one row, it becomes a row that
+  scrolls sideways with an arrow on each side, one view at a time; otherwise it stays
+  a grid. Without JavaScript the row scrolls by hand. Each card is announced with its
+  position ("2 of 7") (`classes/output/components/card_slider.php`,
+  `amd/src/card_slider.js`, `scss/manaselab/components/_slider.scss`).
+- **My bookings in every dashboard** — the central *My bookings* section, which
+  reads `local_tipbooking`, is no longer only for mentors: every variant of the
+  dashboard shows it. The *My bookings* piece of the drawer stays.
 - **The dashboard reads the bookings from `local_tipbooking`** — the bookings of the
   reader, the bookings of the day for the managers and the *My bookings* piece of the
   drawer no longer read the booking activity of `mod_booking` but the bookable spaces

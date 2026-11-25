@@ -174,17 +174,22 @@ class dashboard_view implements named_templatable, renderable, templatable {
         return match ($this->variant) {
             variant::NOTHING => $this->render_programmes($output)
                 . $this->render_start_here($output)
-                . $this->render_spaces($output),
-            variant::TRAINING => $this->render_programmes($output) . $this->render_spaces($output),
+                . $this->render_spaces($output)
+                . $this->render_bookings($output),
+            variant::TRAINING => $this->render_programmes($output)
+                . $this->render_spaces($output)
+                . $this->render_bookings($output),
             variant::PROJECT => $this->render_programmes($output)
                 . $this->render_next_step($output)
                 . $this->render_projects($output)
-                . $this->render_spaces($output),
+                . $this->render_spaces($output)
+                . $this->render_bookings($output),
             variant::MENTOR => $this->render_mentored($output)
                 . $this->render_reviews($output, 'mentor')
                 . $this->render_bookings($output),
             variant::MANAGER => $this->render_today($output)
                 . $this->render_reviews($output, 'manager')
+                . $this->render_bookings($output)
                 . $this->render_management($output),
             default => '',
         };

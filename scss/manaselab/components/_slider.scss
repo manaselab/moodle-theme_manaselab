@@ -1,0 +1,126 @@
+// Slider: a row of cards that scrolls sideways, with an arrow on each side.
+//
+// Each view holds as many cards as the card grid puts in a row (one, two, then
+// three or four), so a band keeps its look when it turns into a slider.
+
+.manaselab-slider {
+    --manaselab-slider-columns: 1;
+    --manaselab-slider-arrow-size: 2.75rem;
+    position: relative;
+}
+
+@include media-breakpoint-up(sm) {
+    .manaselab-slider {
+        --manaselab-slider-columns: 2;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .manaselab-slider--3 {
+        --manaselab-slider-columns: 3;
+    }
+
+    .manaselab-slider--4 {
+        --manaselab-slider-columns: 4;
+    }
+}
+
+.manaselab-slider__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(
+        (100% - (var(--manaselab-slider-columns) - 1) * var(--manaselab-grid-gap)) / var(--manaselab-slider-columns)
+    );
+    gap: var(--manaselab-grid-gap);
+    margin: 0;
+    // Room for the shadow of the cards, which the scroll container would clip.
+    padding: var(--manaselab-space-2) 0 var(--manaselab-space-4);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+}
+
+// The arrows replace the scrollbar once they drive the row.
+.manaselab-slider--ready .manaselab-slider__track {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.manaselab-slider__slide {
+    display: flex;
+    min-width: 0;
+    scroll-snap-align: start;
+
+    > * {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.manaselab-slider__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--manaselab-slider-arrow-size);
+    height: var(--manaselab-slider-arrow-size);
+    padding: 0;
+    border: 1px solid var(--manaselab-neutral-200);
+    border-radius: var(--manaselab-radius-circle);
+    background-color: var(--manaselab-neutral-0);
+    box-shadow: var(--manaselab-shadow-2);
+    color: var(--manaselab-blue-700);
+    transform: translateY(-50%);
+    transition: opacity .15s ease-in-out, background-color .15s ease-in-out;
+
+    &:hover:not(:disabled) {
+        background-color: var(--manaselab-blue-50);
+        color: var(--manaselab-blue-800);
+    }
+
+    &:focus-visible {
+        outline: var(--manaselab-focus-width) solid var(--manaselab-focus-color);
+        outline-offset: var(--manaselab-focus-offset);
+    }
+
+    &:disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+// Over the edge of the row, in the gutter of the band. The gutter of a phone is
+// narrower than half an arrow, so there the arrow stays inside the page.
+.manaselab-slider {
+    --manaselab-slider-arrow-offset: calc(var(--manaselab-space-3) * -1);
+}
+
+@include media-breakpoint-up(sm) {
+    .manaselab-slider {
+        --manaselab-slider-arrow-offset: calc(var(--manaselab-slider-arrow-size) / -2);
+    }
+}
+
+.manaselab-slider__arrow--prev {
+    inset-inline-start: var(--manaselab-slider-arrow-offset);
+}
+
+.manaselab-slider__arrow--next {
+    inset-inline-end: var(--manaselab-slider-arrow-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .manaselab-slider__arrow {
+        transition: none;
+    }
+}

@@ -21,6 +21,7 @@ use coding_exception;
 use core\output\renderer_base;
 use core\url;
 use theme_manaselab\output\components\band;
+use theme_manaselab\output\components\card_slider;
 use theme_manaselab\output\components\empty_state;
 use theme_manaselab\output\components\status_pill;
 use theme_manaselab\output\components\taxonomy_tag;
@@ -33,6 +34,7 @@ use theme_manaselab\output\components\taxonomy_tag;
  * @copyright  2026 3iPunt (contacte@tresipunt.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \theme_manaselab\output\components\band
+ * @covers     \theme_manaselab\output\components\card_slider
  * @covers     \theme_manaselab\output\components\empty_state
  * @covers     \theme_manaselab\output\components\status_pill
  * @covers     \theme_manaselab\output\components\taxonomy_tag
@@ -175,5 +177,31 @@ final class components_test extends advanced_testcase {
 
         $this->expectException(coding_exception::class);
         new band('Open calls', '', '', '', '', null, 'neon');
+    }
+
+    /**
+     * A slider passes each card through and says where it sits.
+     */
+    public function test_a_slider_announces_the_position_of_each_card(): void {
+        $this->resetAfterTest();
+
+        $slider = new card_slider('Learning spaces', ['<p>One</p>', '<p>Two</p>', '<p>Three</p>', '<p>Four</p>'], 3);
+        $context = $slider->export_for_template($this->get_renderer());
+
+        $this->assertSame('Learning spaces', $context['label']);
+        $this->assertSame(3, $context['columns']);
+        $this->assertCount(4, $context['slides']);
+        $this->assertSame('<p>Two</p>', $context['slides'][1]['content']);
+        $this->assertSame('2 of 4', $context['slides'][1]['position']);
+    }
+
+    /**
+     * A number of cards per view the styles do not lay out is a coding error.
+     */
+    public function test_an_unsupported_slider_width_is_rejected(): void {
+        $this->resetAfterTest();
+
+        $this->expectException(coding_exception::class);
+        new card_slider('Learning spaces', ['<p>One</p>'], 5);
     }
 }

@@ -33,6 +33,7 @@ use theme_manaselab\models\space;
 use theme_manaselab\output\components\band;
 use theme_manaselab\output\components\card_call;
 use theme_manaselab\output\components\card_project;
+use theme_manaselab\output\components\card_slider;
 use theme_manaselab\output\components\card_space;
 use theme_manaselab\output\components\empty_state;
 use theme_manaselab\output\components\status_pill;
@@ -378,7 +379,7 @@ class frontpage_view implements named_templatable, renderable, templatable {
      * @param  renderer_base $output      The renderer.
      * @param  string        $key         calls, spaces or projects.
      * @param  array         $cards       Cards of the band, empty until the data layer exists.
-     * @param  string        $columns     Modifier of the card grid, which is the number of columns.
+     * @param  string        $columns     Cards in one row, the modifier of the grid; past it the band is a slider.
      * @param  string        $actionlabel Label of the action of the band, already translated.
      * @param  url|null      $actionurl   Target of that action.
      * @return string                     HTML of the band.
@@ -400,11 +401,15 @@ class frontpage_view implements named_templatable, renderable, templatable {
                 icon: self::EMPTY_ICONS[$key],
             ));
         } else {
-            $items = '';
-            foreach ($cards as $card) {
-                $items .= $output->render($card);
-            }
-            $content = html_writer::div($items, "manaselab-card-grid manaselab-card-grid--{$columns}");
+            $items = array_map(static fn(renderable $card): string => $output->render($card), $cards);
+            // A band that fits in one row keeps the grid; only the overflow earns the arrows.
+            $content = count($items) > (int) $columns
+                ? $output->render(new card_slider(
+                    label: get_string("frontpage_{$key}_title", $component),
+                    cards: $items,
+                    columns: (int) $columns,
+                ))
+                : html_writer::div(implode('', $items), "manaselab-card-grid manaselab-card-grid--{$columns}");
         }
 
         return $output->render(new band(

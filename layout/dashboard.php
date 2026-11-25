@@ -56,7 +56,8 @@ $manaselabprojects = [];
 $manaselabnextstep = null;
 $manaselabmentored = [];
 $manaselabreviews = [];
-$manaselabbookings = [];
+// Every variant shows the bookings of the reader in the central column.
+$manaselabbookings = reservation::find_of_user($manaselabuserid, $manaselablimit);
 $manaselabtoday = [];
 $manaselabprogrammes = programme::find_of_user($manaselabuserid, $manaselablimit);
 
@@ -73,7 +74,6 @@ if ($manaselabvariant === variant::MENTOR) {
         array_map(fn(enrolment $item): int => $item->courseid, $manaselabmentored),
         $manaselablimit,
     );
-    $manaselabbookings = reservation::find_of_user($manaselabuserid, $manaselablimit);
 }
 
 if ($manaselabvariant === variant::MANAGER) {

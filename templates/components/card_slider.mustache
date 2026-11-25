@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_manaselab/components/card_slider
+
+    A row of cards that scrolls sideways, with an arrow on each side.
+
+    The arrows start hidden and theme_manaselab/card_slider shows them once it
+    drives the row; until then, or without JavaScript, the row scrolls by hand.
+
+    Context variables required for this template:
+    * label - Accessible name of the slider, already translated.
+    * columns - Cards in one view on a wide screen: 3 or 4.
+    * slides - Cards of the slider, each with:
+        * content - HTML of the card, already rendered.
+        * position - Where the card sits, already translated ("2 of 7").
+
+    Example context (json):
+    {
+        "label": "Learning spaces",
+        "columns": 3,
+        "slides": [
+            {"content": "<article>One</article>", "position": "1 of 4"},
+            {"content": "<article>Two</article>", "position": "2 of 4"},
+            {"content": "<article>Three</article>", "position": "3 of 4"},
+            {"content": "<article>Four</article>", "position": "4 of 4"}
+        ]
+    }
+}}
+<div class="manaselab-slider manaselab-slider--{{columns}}" id="{{uniqid}}-manaselab-slider"
+        role="region" aria-roledescription="{{#str}}slider_roledescription, theme_manaselab{{/str}}" aria-label="{{label}}">
+    <button type="button" class="manaselab-slider__arrow manaselab-slider__arrow--prev" data-action="prev"
+            aria-controls="{{uniqid}}-manaselab-slider-track" hidden>
+        <i class="fa-solid fa-chevron-left dir-rtl-hide" aria-hidden="true"></i>
+        <i class="fa-solid fa-chevron-right dir-ltr-hide" aria-hidden="true"></i>
+        <span class="visually-hidden">{{#str}}slider_previous, theme_manaselab{{/str}}</span>
+    </button>
+    <ul class="manaselab-slider__track" id="{{uniqid}}-manaselab-slider-track" data-region="track">
+        {{#slides}}
+            <li class="manaselab-slider__slide" role="group"
+                    aria-roledescription="{{#str}}slider_slide, theme_manaselab{{/str}}" aria-label="{{position}}">
+                {{{ content }}}
+            </li>
+        {{/slides}}
+    </ul>
+    <button type="button" class="manaselab-slider__arrow manaselab-slider__arrow--next" data-action="next"
+            aria-controls="{{uniqid}}-manaselab-slider-track" hidden>
+        <i class="fa-solid fa-chevron-right dir-rtl-hide" aria-hidden="true"></i>
+        <i class="fa-solid fa-chevron-left dir-ltr-hide" aria-hidden="true"></i>
+        <span class="visually-hidden">{{#str}}slider_next, theme_manaselab{{/str}}</span>
+    </button>
+</div>
+{{#js}}
+require(['theme_manaselab/card_slider'], function(slider) {
+    slider.init('{{uniqid}}-manaselab-slider');
+});
+{{/js}}
