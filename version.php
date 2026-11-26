@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026112500;
+$plugin->version = 2026112600;
 $plugin->requires = 2026041000;
 $plugin->supported = [502, 503];
 $plugin->component = 'theme_manaselab';
