@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 ## Unreleased
 
+### Compatibility
+
+- **Moodle 5.3** - `supported` widened to [502, 503] after checking the theme on Moodle
+  5.3.1+ (USJMANAS-78): upgrade, PHPUnit and the main pages. The Boost dark mode is not
+  supported: keep `theme_boost/enablecolourmodes` off.
+
 ### Changed
 
 - **Front page bands turn into a slider when they overflow** — the open calls,
